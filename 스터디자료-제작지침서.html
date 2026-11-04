@@ -415,6 +415,7 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td><code>day2.py</code></td><td>2일차 지도 6장. 새 일차는 이 파일을 복사해 <code>dayN.py</code>로 만듭니다.</td></tr>
       <tr><td><code>day4.py</code></td><td>4일차 지도 1장(메소포타미아와 약속의 땅, FULL 투영)</td></tr>
       <tr><td><code>day5.py</code></td><td>5일차 지도 1장(아라랏에서 애굽까지, NORTH 투영)</td></tr>
+      <tr><td><code>day6.py</code></td><td>6일차 지도 2장(출애굽기 줄 세 개, 민수기 세 지점, ZOOM 투영)</td></tr>
       <tr><td><code>guide.py</code></td><td>이 절의 표준 베이스맵</td></tr>
       <tr><td><code>preview.py</code></td><td>지도를 한 장씩 라이트·다크로 캡처해 겹침을 확인합니다(헤드리스 Chrome).</td></tr>
     </tbody>
@@ -457,6 +458,11 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td>고센(애굽)</td><td>30.600</td><td>31.900</td><td>나일 삼각주 동쪽 와디 투밀라트. 야곱 가족 70명이 정착</td></tr>
       <tr><td>미디안</td><td>28.400</td><td>35.150</td><td>아라비아 북서부. 모세가 40년 지낸 곳</td></tr>
       <tr><td>아라랏산</td><td>39.700</td><td>44.300</td><td>튀르키예 동부. 방주가 머문 곳. NORTH 투영으로 그립니다</td></tr>
+      <tr><td>마라</td><td>29.300</td><td>32.980</td><td>시나이 서해안(전통적 위치). 여호와 라파(출 15장)</td></tr>
+      <tr><td>신 광야</td><td>28.950</td><td>33.320</td><td>시나이 서해안 평야(전통적 위치). 만나와 메추라기(출 16장)</td></tr>
+      <tr><td>르비딤</td><td>28.700</td><td>33.630</td><td>와디 페이란(전통적 위치). 반석의 물, 아말렉 전투(출 17장)</td></tr>
+      <tr><td>하세롯</td><td>28.890</td><td>34.420</td><td>아인 후드라(전통적 위치). 시내산에서 가데스로 가는 길(민 11~12장)</td></tr>
+      <tr><td>여리고</td><td>31.871</td><td>35.444</td><td>요단강 서편. 모압 평지 맞은편</td></tr>
     </tbody>
   </table>
   </div>
@@ -598,6 +604,35 @@ mlx_whisper --model mlx-community/whisper-large-v3-turbo \
       <tr><td class="wrong">아보람 / 갈대와 우루 / 하라로</td><td class="right">아브람 / 갈대아 우르 / 하란</td></tr>
       <tr><td class="wrong">맨파오</td><td class="right">맨파워</td></tr>
       <tr><td class="wrong">천천 년설</td><td class="right">전천년설</td></tr>
+      <tr><td class="wrong">주례국기 / 주래국 / 초대국기 / 7국</td><td class="right">출애굽기 / 출애굽</td></tr>
+      <tr><td class="wrong">민숙이 / 쇠리복귀 민숙이</td><td class="right">민수기 / 출애굽기 · 민수기</td></tr>
+      <tr><td class="wrong">뇌위기</td><td class="right">레위기</td></tr>
+      <tr><td class="wrong">신해산 / 신의 산 / 시래사 / 시련산</td><td class="right">시내산</td></tr>
+      <tr><td class="wrong">호래옵산 / 호랩산 / 호립</td><td class="right">호렙산</td></tr>
+      <tr><td class="wrong">투투모스 / 두툼 모스 / 두툰 보스</td><td class="right">투트모세</td></tr>
+      <tr><td class="wrong">하세수트 / 하세스투 / 하스스트</td><td class="right">하트셉수트</td></tr>
+      <tr><td class="wrong">힉스수족 / 히스스족 / 미츠가임</td><td class="right">힉소스족 / 미스라임</td></tr>
+      <tr><td class="wrong">아멘 호텔 2세 / 아메노테 2세</td><td class="right">아멘호텝 2세</td></tr>
+      <tr><td class="wrong">기부리사람 / 희불인 / 히블린</td><td class="right">히브리 사람 / 히브리인</td></tr>
+      <tr><td class="wrong">시뻐로와 부하</td><td class="right">십브라와 부아</td></tr>
+      <tr><td class="wrong">스대반 집사</td><td class="right">스데반 집사</td></tr>
+      <tr><td class="wrong">샤탠 / 샤퀸 / 샷헨 / 샤키 / 자케나</td><td class="right">샤칸</td></tr>
+      <tr><td class="wrong">야회 / 엘엘리온</td><td class="right">야훼 / 엘 엘욘</td></tr>
+      <tr><td class="wrong">경혈 / 격렬 지점</td><td class="right">경혈</td></tr>
+      <tr><td class="wrong">6월절</td><td class="right">유월절</td></tr>
+      <tr><td class="wrong">적과 꿀 / 적과 구리</td><td class="right">젖과 꿀</td></tr>
+      <tr><td class="wrong">가데스 바니아 / 가리스 바리스</td><td class="right">가데스바네아</td></tr>
+      <tr><td class="wrong">모아평지 / 모하평지 / 모합당</td><td class="right">모압 평지 / 모압 땅</td></tr>
+      <tr><td class="wrong">안악자손 / 내필임 / 매두기</td><td class="right">아낙 자손 / 네피림 / 메뚜기</td></tr>
+      <tr><td class="wrong">요소하라 / 요사우 / 갈레비</td><td class="right">여호수아 / 갈렙</td></tr>
+      <tr><td class="wrong">애동 / 애돔 / 모아 / 암만</td><td class="right">에돔 / 모압 / 암몬</td></tr>
+      <tr><td class="wrong">발락 선지자 / 무하왕</td><td class="right">발람 선지자 / 모압 왕</td></tr>
+      <tr><td class="wrong">발 부을 / 바흘불 / 시띠베이</td><td class="right">바알브올 / 싯딤에</td></tr>
+      <tr><td class="wrong">비나하스 / 엘리아사</td><td class="right">비느하스 / 엘르아살</td></tr>
+      <tr><td class="wrong">MR산</td><td class="right">에발산</td></tr>
+      <tr><td class="wrong">고빌설교</td><td class="right">고별 설교</td></tr>
+      <tr><td class="wrong">두 집합안</td><td class="right">두 지파 반</td></tr>
+      <tr><td class="wrong">요와 라파</td><td class="right">여호와 라파</td></tr>
     </tbody>
   </table>
   </div>
@@ -608,6 +643,7 @@ mlx_whisper --model mlx-community/whisper-large-v3-turbo \
     <br><code>ffmpeg -i rec.wav -ss 600 -t 120 chunk.wav</code> 로 잘라서 재시도.
     <br>4일차 녹음 180·181에서는 "마", "70" 같은 한 글자가 30분 넘게 반복되었습니다. 4분 단위로 잘라 <code>--condition-on-previous-text False</code> 옵션을 주고 다시 전사하면 해결됩니다.
     <br>5일차 녹음 184·185는 처음부터 4분 단위로 잘라 같은 옵션으로 전사했고, 반복 구간이 생기지 않았습니다.
+    <br>6일차 녹음 188·189도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다.
   </div>
 
   <h3>인용할 때</h3>

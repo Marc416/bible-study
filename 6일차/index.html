@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6일차 국민, 법, 영토</title>
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#fffdf9; --surface-2:#f0ebe1; --ink:#2b2724; --ink-soft:#5f574e;
+  --line:#ddd4c5; --accent:#0f6f63; --accent-soft:#d8ebe7; --warn:#b3541e; --warn-soft:#f7e7da;
+  --gold:#a67c00; --gold-soft:#f6eccd; --blue:#2f5f8f; --blue-soft:#dde7f2;
+  --shadow:0 1px 2px rgba(43,39,36,.06),0 8px 24px rgba(43,39,36,.06); --radius:14px;
+  --map-sea:#cfe3ea; --map-land:#eee6d4; --map-desert:#f2e3c6; --map-river:#7fb3c4; --map-stroke:#b9ac94;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16161a; --surface:#1e1e24; --surface-2:#26262e; --ink:#ece7de; --ink-soft:#a9a195;
+    --line:#393942; --accent:#5ec5b4; --accent-soft:#12332f; --warn:#e2925c; --warn-soft:#3a2416;
+    --gold:#d9b75a; --gold-soft:#332a14; --blue:#7ba7d7; --blue-soft:#1b2838;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    --map-sea:#1d3a44; --map-land:#2c2a22; --map-desert:#34301f; --map-river:#4b8ea3; --map-stroke:#4d4738;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16161a; --surface:#1e1e24; --surface-2:#26262e; --ink:#ece7de; --ink-soft:#a9a195;
+  --line:#393942; --accent:#5ec5b4; --accent-soft:#12332f; --warn:#e2925c; --warn-soft:#3a2416;
+  --gold:#d9b75a; --gold-soft:#332a14; --blue:#7ba7d7; --blue-soft:#1b2838;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  --map-sea:#1d3a44; --map-land:#2c2a22; --map-desert:#34301f; --map-river:#4b8ea3; --map-stroke:#4d4738;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:17px; line-height:1.78; word-break:keep-all; overflow-wrap:anywhere;
+}
+.wrap{max-width:920px; margin:0 auto; padding:0 16px 100px}
+header.hero{
+  padding:60px 16px 36px; text-align:center; border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface) 0%,var(--bg) 100%);
+}
+.hero .kicker{font-size:13px; letter-spacing:.16em; color:var(--accent); font-weight:700; margin:0 0 10px}
+.hero h1{font-size:clamp(27px,6vw,40px); line-height:1.25; margin:0 0 14px; letter-spacing:-.02em}
+.hero .sub{margin:0 auto; max-width:600px; color:var(--ink-soft); font-size:16px}
+.meta{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:22px}
+.meta span{font-size:13px; padding:5px 12px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-weight:600}
+
+.onesent{
+  margin:36px 0 8px; padding:30px 28px; border-radius:var(--radius);
+  background:var(--accent); color:#fff; box-shadow:var(--shadow); text-align:center;
+}
+:root[data-theme="dark"] .onesent, :root:not([data-theme="light"]) .onesent{color:#0b1f1c}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .onesent{color:#fff}}
+.onesent .lbl{font-size:12.5px; letter-spacing:.16em; opacity:.85; font-weight:700; margin-bottom:10px}
+.onesent p{margin:0; font-size:clamp(18px,3.6vw,23px); font-weight:700; line-height:1.6}
+
+nav.toc{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin:28px 0; box-shadow:var(--shadow)}
+nav.toc h2{font-size:14px; margin:0 0 12px; color:var(--ink-soft); letter-spacing:.08em}
+nav.toc ol{margin:0; padding-left:20px; columns:2; column-gap:28px}
+@media (max-width:640px){nav.toc ol{columns:1}}
+nav.toc li{margin:4px 0}
+nav.toc a{color:var(--ink); text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+
+section{margin:56px 0 0; scroll-margin-top:20px}
+h2.sec{font-size:clamp(21px,4.2vw,28px); margin:0 0 6px; letter-spacing:-.01em; display:flex; gap:12px; align-items:baseline}
+h2.sec .num{font-size:14px; font-weight:800; color:var(--accent); background:var(--accent-soft); min-width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; flex:none}
+.sec-lead{color:var(--ink-soft); margin:0 0 20px; font-size:15.5px}
+h3{font-size:19px; margin:34px 0 8px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+h4{font-size:16px; margin:22px 0 6px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px; padding-left:22px}
+li{margin:7px 0}
+b.hl{color:var(--accent)}
+.ts{font-size:11.5px; font-weight:700; letter-spacing:.03em; padding:3px 9px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); color:var(--ink-soft); white-space:nowrap; flex:none}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin:16px 0; box-shadow:var(--shadow)}
+.card h4{margin-top:0}
+.grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid3{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.note{border-left:4px solid var(--accent); background:var(--accent-soft); padding:14px 18px; border-radius:0 10px 10px 0; margin:18px 0; font-size:15.5px}
+.note.warn{border-left-color:var(--warn); background:var(--warn-soft)}
+.note.gold{border-left-color:var(--gold); background:var(--gold-soft)}
+.note.blue{border-left-color:var(--blue); background:var(--blue-soft)}
+.note strong{display:block; margin-bottom:5px}
+.quote{border-left:4px solid var(--gold); background:var(--gold-soft); padding:16px 20px; border-radius:0 10px 10px 0; margin:18px 0; font-size:16px; line-height:1.8}
+.quote .who{display:block; margin-top:8px; font-size:13px; color:var(--ink-soft); font-weight:600}
+table{width:100%; border-collapse:collapse; margin:16px 0; font-size:15px}
+th,td{padding:9px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+th{background:var(--surface-2); font-weight:700; font-size:13.5px}
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+figure{margin:22px 0; padding:0}
+figure svg{width:100%; height:auto; display:block; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius)}
+figcaption{font-size:13.5px; color:var(--ink-soft); text-align:center; margin-top:8px}
+details{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:10px 0}
+details summary{cursor:pointer; font-weight:600; font-size:15.5px}
+details[open] summary{margin-bottom:10px; color:var(--accent)}
+details p:last-child{margin-bottom:0}
+.term{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.term .t{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; box-shadow:var(--shadow)}
+.term .t b{display:block; font-size:16px; color:var(--accent); margin-bottom:4px}
+.term .t span{font-size:14.5px; color:var(--ink-soft); line-height:1.6}
+footer{margin-top:70px; padding-top:24px; border-top:1px solid var(--line); color:var(--ink-soft); font-size:14px; text-align:center}
+.theme-toggle{position:fixed; right:14px; bottom:14px; z-index:10; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:9px 15px; font-size:13px; cursor:pointer; box-shadow:var(--shadow); font-family:inherit}
+@media print{.theme-toggle,nav.toc{display:none}}
+.lie{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin:16px 0}
+.lie .l{background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--warn); border-radius:12px; padding:14px 16px; box-shadow:var(--shadow)}
+.lie .l .n{font-size:12px; font-weight:800; color:var(--warn); letter-spacing:.06em}
+.lie .l b{display:block; font-size:17px; margin:2px 0 6px}
+.lie .l span{font-size:14.5px; color:var(--ink-soft); line-height:1.6}
+.verse{font-size:15.5px; background:var(--surface-2); border-radius:10px; padding:12px 16px; margin:14px 0; line-height:1.8}
+.verse .ref{display:block; font-size:12.5px; font-weight:700; color:var(--ink-soft); margin-top:4px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="kicker"><a href="../" style="color:inherit">← 목록으로</a> · 성경이 읽어지네 · 구약</p>
+  <h1>6일차<br>국민을 만들었으니 법도 제정하고 영토도 주겠다</h1>
+  <p class="sub">애굽에서 노예가 된 250만 명. 하나님은 떨기나무 불꽃 속에서 모세에게 "나는 스스로 있는 자"라고 이름을 알려 주십니다. 시내산에서 법을 주시고, 가데스바네아와 모압 평지를 지나 약속의 땅 앞까지 백성을 이끄십니다.</p>
+  <div class="meta">
+    <span>교재 5과 · 75~82쪽</span>
+    <span>녹음 188 (68분)</span>
+    <span>녹음 189 (53분)</span>
+    <span>범위: 출애굽기 · 민수기</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="onesent">
+  <div class="lbl">오늘의 한 문장</div>
+  <p>창세기에서 국민을 만드신 하나님은 출애굽기에서 법을 주어 그 나라의 왕이 되시고, 민수기에서 그 백성을 약속의 땅 앞까지 이끄신다.<br>역사 밖에 계시지 않고 백성 가운데 함께하시는 "스스로 있는 자"를 믿음으로 붙드는 사람만 그 땅에 들어간다.</p>
+</div>
+
+<nav class="toc">
+  <h2>차례</h2>
+  <ol start="0">
+    <li><a href="#s0">들어가며 — 창세기를 한 번에 정리하면</a></li>
+    <li><a href="#s1">오늘의 큰 그림 — 국민, 법, 영토</a></li>
+    <li><a href="#s2">하나님은 현실이셨다 — 250만 명과 13개월</a></li>
+    <li><a href="#s3">출애굽기의 경혈 — 떨기나무</a></li>
+    <li><a href="#s4">모세는 왜 쫓겨났나 ① 정권이 바뀌었다</a></li>
+    <li><a href="#s5">모세는 왜 쫓겨났나 ② 여왕의 아들</a></li>
+    <li><a href="#s6">모세는 왜 쫓겨났나 ③ 나는 누구인가</a></li>
+    <li><a href="#s7">떨기나무 앞에서 — 보고, 듣고, 알고</a></li>
+    <li><a href="#s8">"나는 스스로 있는 자"</a></li>
+    <li><a href="#s9">하나님을 만나야 내가 누구인지 안다</a></li>
+    <li><a href="#s10">애굽에서 시내산까지 — 출애굽기 1~18장</a></li>
+    <li><a href="#s11">출애굽기 핵심 ① 시내산 언약</a></li>
+    <li><a href="#s12">출애굽기 핵심 ② 언약법과 언약식</a></li>
+    <li><a href="#s13">출애굽기 핵심 ③ 성막</a></li>
+    <li><a href="#s14">민수기 — 땅을 찾아가는 책</a></li>
+    <li><a href="#s15">첫 번째 지점 — 시내산 아래</a></li>
+    <li><a href="#s16">두 번째 지점 — 가데스바네아</a></li>
+    <li><a href="#s17">메뚜기 신앙과 먹다 죽는 인생</a></li>
+    <li><a href="#s18">가데스를 떠나 — 에돔, 아모리, 발람</a></li>
+    <li><a href="#s19">세 번째 지점 — 모압 평지</a></li>
+    <li><a href="#s20">정리 — 하나님이 다스리시는 나라</a></li>
+    <li><a href="#s21">한 장으로 보는 오늘 강의</a></li>
+    <li><a href="#s22">핵심 용어 카드</a></li>
+    <li><a href="#s23">목사님 말씀 그대로</a></li>
+    <li><a href="#s24">직접 그려보기</a></li>
+    <li><a href="#s25">스스로 점검 · 다음 시간 예고</a></li>
+  </ol>
+</nav>
+
+<!-- ══════════ 들어가며 ══════════ -->
+<section id="s0">
+  <h2 class="sec"><span class="num">0</span>들어가며 — 창세기를 한 번에 정리하면</h2>
+  <p class="sec-lead">오늘은 교재 5과입니다. 목사님은 먼저 지난 시간까지 본 창세기를 몇 분 만에 다시 정리합니다. <span class="ts">188 · 00:49</span></p>
+
+  <h3>홍수에서 아브라함까지 <span class="ts">188 · 00:55</span></h3>
+  <ul>
+    <li><b>창세기 4~5장</b> — 인류는 가인 계열과 셋 계열로 나뉩니다. 5장의 족보는 아담에서 셋을 거쳐 <b>노아</b>를 찾아냅니다.</li>
+    <li><b>창세기 6장</b> — "하나님의 아들들"(셋 계열)이 "사람의 딸들"(가인 계열)의 아름다움을 보고 아내로 삼습니다. 하나님의 왕권을 인정해야 할 사람들이 가인의 후손 라멕처럼 살았습니다. 하나님은 물로 심판하셨습니다.</li>
+    <li><b>창세기 10~11장</b> — 홍수 뒤에도 <b>니므롯</b>이 나와 자기 나라 바벨을 세웁니다. 훗날 바벨론 제국으로 이어지는 고대 국가입니다.</li>
+    <li><b>창세기 12~50장</b> — 하나님은 그 세상 한가운데서 <b>아브람</b> 한 사람을 불러내어 하나님의 나라를 시작하십니다. 아브라함, 이삭, 야곱, 그리고 70명의 가족이 애굽으로 옮겨 가면서 창세기가 끝납니다.</li>
+  </ul>
+
+  <div class="note">
+    <strong>복은 하나님의 통치를 받는 것 <span class="ts">188 · 03:13</span></strong>
+    하나님 나라 백성은 복 있는 사람들입니다. 복은 하나님의 통치를 받는 것, 그 통치를 인정하는 것 자체입니다. 목사님은 "믿어진다는 게 복이고, 믿어진다는 게 은혜"라고 말합니다. 믿음은 저절로 생기지 않기 때문입니다. <span class="ts">188 · 03:40</span>
+  </div>
+</section>
+
+<!-- ══════════ 큰 그림 ══════════ -->
+<section id="s1">
+  <h2 class="sec"><span class="num">1</span>오늘의 큰 그림 — 국민, 법, 영토</h2>
+  <p class="sec-lead">교재 75쪽의 제목을 함께 읽습니다. <b>"국민을 만들었으니 법도 제정하고 영토도 주겠다."</b> <span class="ts">188 · 04:04</span></p>
+
+  <p>지난 시간에 나라를 이루는 가장 기초적인 요소 세 가지를 배웠습니다. <b>국민, 주권, 영토</b>입니다. 하나님은 아브라함·이삭·야곱으로 국민을 만들어 오셨습니다. 야곱의 이름은 이스라엘로 바뀌었고, 그 열두 아들은 각각 <b>지파</b>(한 조상에서 나온 큰 가족 집단)가 되었습니다. 이제 남은 것은 <b>법</b>과 <b>영토</b>입니다. <span class="ts">188 · 04:13</span></p>
+
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-labelledby="f1t">
+      <title id="f1t">국가의 세 요소와 모세오경 — 창세기는 국민, 출애굽기는 법과 주권, 민수기는 영토</title>
+      <rect width="900" height="330" fill="var(--surface)"/>
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-soft)"/></marker></defs>
+      <text x="450" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink-soft)" letter-spacing="2">나라를 이루는 세 가지 = 하나님 나라를 세우는 순서</text>
+      <g text-anchor="middle">
+        <rect x="30" y="62" width="250" height="160" rx="14" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2"/>
+        <text x="155" y="94" font-size="12.5" font-weight="800" fill="var(--ink-soft)" letter-spacing="2">지난 시간까지</text>
+        <text x="155" y="130" font-size="24" font-weight="800" fill="var(--ink)">국민</text>
+        <text x="155" y="160" font-size="15" font-weight="700" fill="var(--ink-soft)">창세기</text>
+        <text x="155" y="190" font-size="13" fill="var(--ink-soft)">아브라함 · 이삭 · 야곱</text>
+        <text x="155" y="209" font-size="13" fill="var(--ink-soft)">→ 열두 지파, 70명</text>
+
+        <rect x="325" y="62" width="250" height="160" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="450" y="94" font-size="12.5" font-weight="800" fill="var(--accent)" letter-spacing="2">오늘 · 녹음 188</text>
+        <text x="450" y="130" font-size="24" font-weight="800" fill="var(--ink)">법 (주권)</text>
+        <text x="450" y="160" font-size="15" font-weight="700" fill="var(--accent)">출애굽기</text>
+        <text x="450" y="190" font-size="13" fill="var(--ink-soft)">하나님이 왕이심을 선포하고</text>
+        <text x="450" y="209" font-size="13" fill="var(--ink-soft)">어떻게 다스리실지 알려 주심</text>
+
+        <rect x="620" y="62" width="250" height="160" rx="14" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2.5"/>
+        <text x="745" y="94" font-size="12.5" font-weight="800" fill="var(--warn)" letter-spacing="2">오늘 · 녹음 189</text>
+        <text x="745" y="130" font-size="24" font-weight="800" fill="var(--ink)">영토</text>
+        <text x="745" y="160" font-size="15" font-weight="700" fill="var(--warn)">민수기</text>
+        <text x="745" y="190" font-size="13" fill="var(--ink-soft)">비어 있지 않은 땅,</text>
+        <text x="745" y="209" font-size="13" fill="var(--ink-soft)">싸워서 얻어야 하는 땅</text>
+      </g>
+      <g stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#a1)">
+        <path d="M282,142 L321,142"/><path d="M577,142 L616,142"/>
+      </g>
+      <rect x="220" y="250" width="460" height="56" rx="12" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="450" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">레위기 · 신명기는 다음 시간에</text>
+      <text x="450" y="294" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">약속의 땅에 들어가기 직전, 모압 평지에서 살펴봅니다</text>
+    </svg>
+    <figcaption>그림 1. 오늘은 모세오경 가운데 출애굽기와 민수기를 봅니다. 레위기는 시내산 아래에서 받은 법이지만 다음 시간에 공부합니다. <span class="ts">189 · 00:28</span></figcaption>
+  </figure>
+
+  <h3>이번에는 꼭 통독해 보자 <span class="ts">188 · 04:55</span></h3>
+  <p>목사님은 지금부터 속도가 붙는다고 하면서 통독 방법 하나를 권합니다. 유튜브에는 성경을 읽어 주는 영상이 있습니다. 1.5배속이나 2배속으로 틀어 놓고, <b>눈으로 성경 본문을 따라가면서</b> 듣습니다. 출애굽기 정도는 하루 저녁에 끝낼 수 있습니다.</p>
+  <p>성경을 펴지 않고 듣기만 하면 빨라서 잘 들리지 않습니다. 눈이 본문을 따라가면 빨라도 들립니다. 조금만 익숙해지면 영화를 보는 것처럼 사건이 살아 움직이기 시작합니다. 목사님은 이번 통독에서 창세기·출애굽기·민수기처럼 <b>큰 줄거리가 이어지는 책</b>은 다 읽자고 합니다. 역대기처럼 앞 이야기를 다시 정리한 책은 빼도 됩니다. 그래야 메인 스토리를 이해할 수 있습니다. <span class="ts">188 · 05:44</span></p>
+
+  <h3>오늘 공부의 네 가지 목표 <span class="ts">188 · 06:07</span></h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:24%">책</th><th>알아야 할 것</th><th style="width:26%">이 자료</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2"><b>출애굽기</b></td><td>① 출애굽기 전체 구조</td><td>2, 10, 13번</td></tr>
+      <tr><td>② 출애굽기 <b>세 가지 핵심</b> — 언약, 법, 성막</td><td>11~13번</td></tr>
+      <tr><td rowspan="2"><b>민수기</b></td><td>③ 민수기 전체 구조</td><td>14번</td></tr>
+      <tr><td>④ 민수기 <b>세 지점</b> — 시내산, 가데스바네아, 모압 평지</td><td>15~19번</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>그리고 이 둘을 푸는 열쇠가 하나 더 있습니다. 출애굽기 3장, 모세가 떨기나무에서 하나님을 만나는 장면입니다. 목사님은 이 장면이 풀려야 출애굽기와 민수기뿐 아니라 구약과 신약 전체가 이해된다고 말합니다. <span class="ts">188 · 06:46</span></p>
+</section>
+
+<!-- ══════════ 현실 ══════════ -->
+<section id="s2">
+  <h2 class="sec"><span class="num">2</span>하나님은 현실이셨다 — 250만 명과 13개월</h2>
+  <p class="sec-lead">교재 75~76쪽을 함께 읽습니다. <span class="ts">188 · 08:15</span></p>
+
+  <h3>70명이 250만 명으로 <span class="ts">188 · 08:22</span></h3>
+  <p>야곱의 열두 아들로 이루어진 70명은 430년이 지나자 20세 이상 남자만 <b>60만 3,550명</b>이 되었습니다(민 1:46). 싸울 수 있는 남자가 약 60만이니, 여자와 아이와 노인까지 합치면 <b>약 250만 명</b>입니다. 요즘 대도시 하나가 통째로 움직인 셈입니다. 국민 만들기는 이렇게 이루어졌습니다.</p>
+  <p>다음은 <b>법 만들기</b>입니다. 하나님이 이 나라의 왕이라는 사실을 선포하고, 왕으로서 어떻게 다스리실지를 알려 주는 일입니다. 250만 명을 다스리려면 아주 구체적인 법이 있어야 합니다. 교재는 이것을 한 문장으로 적습니다.</p>
+  <div class="quote">"하나님은 현실이셨습니다."<span class="who">교재 76쪽 · 188 · 09:09</span></div>
+
+  <h3>"현실"에 집중하자 <span class="ts">188 · 11:04</span></h3>
+  <p>250만 명이 움직이는 일은 보통 일이 아닙니다. 그것도 광야를 지나야 합니다. 430년 동안 애굽에서 종살이하던 사람들이 광야로 나와 질서 있게 행진하는 일은 쉽지 않았습니다. 하나님 나라가 이 땅에 세워지는 일은 "정말 가능한가" 하고 물을 만큼 현실적인 일입니다. 그래서 하나님은 법을 주셨습니다.</p>
+
+  <h3>출애굽기를 한 문장으로 <span class="ts">188 · 11:49</span></h3>
+  <div class="note gold">
+    <strong>교재 76쪽</strong>
+    이스라엘 백성들이 노예로 있던 애굽을 탈출해서 <b>2개월</b> 동안 이동한 후 도착한 시내 광야, 그곳에서 <b>약 11개월</b> 동안 생활한 이야기입니다.
+  </div>
+  <p>2개월 동안 이동하고 시내산 아래에서 11개월을 머뭅니다. 출애굽한 날부터 모두 <b>13개월</b>이 지나야 시내산을 떠나 약속의 땅으로 출발합니다. <span class="ts">188 · 12:08</span></p>
+  <p>많은 사람이 출애굽기가 끝나면 이스라엘이 약속의 땅에 들어갔다고 생각합니다. 그렇지 않습니다. <b>출애굽기가 끝나도 이스라엘 백성은 시내산 아래에 있습니다.</b> 민수기를 펴도 아직 시내산 아래입니다. <span class="ts">188 · 12:50</span></p>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-labelledby="f2t">
+      <title id="f2t">출애굽 뒤 13개월의 시간표 — 2개월 이동, 시내산 아래 11개월, 출애굽기와 민수기가 겹치는 구간</title>
+      <rect width="900" height="300" fill="var(--surface)"/>
+      <!-- 눈금: 0개월 x=60, 1개월 = 52px, 13개월 x=736 -->
+      <g font-size="11.5" fill="var(--ink-soft)" text-anchor="middle">
+        <line x1="60" y1="150" x2="736" y2="150" stroke="var(--line)" stroke-width="1"/>
+        <text x="60" y="172">0</text><text x="164" y="172">2개월</text><text x="320" y="172">5</text><text x="476" y="172">8</text>
+        <text x="632" y="172">11</text><text x="684" y="172">12</text><text x="736" y="172">13개월</text>
+      </g>
+      <rect x="60" y="112" width="104" height="34" rx="6" fill="var(--warn)" opacity=".85"/>
+      <text x="112" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="var(--surface)">이동</text>
+      <rect x="164" y="112" width="572" height="34" rx="6" fill="var(--accent)" opacity=".85"/>
+      <text x="450" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--surface)">시내산 아래 약 11개월 — 언약 · 법 · 성막</text>
+      <rect x="736" y="112" width="40" height="34" rx="6" fill="var(--warn)" opacity=".5"/>
+      <text x="800" y="128" font-size="12.5" font-weight="700" fill="var(--warn)">출발 →</text>
+      <text x="800" y="144" font-size="11.5" fill="var(--ink-soft)">가데스로</text>
+
+      <!-- 책 범위 -->
+      <path d="M60,92 L60,80 L684,80 L684,92" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <text x="372" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent)">출애굽기 (1년째 1월 ~ 2년째 1월 1일 성막 세움)</text>
+      <path d="M684,206 L684,218 L860,218 L860,206" fill="none" stroke="var(--warn)" stroke-width="2"/>
+      <text x="772" y="240" text-anchor="middle" font-size="14" font-weight="800" fill="var(--warn)">민수기 (2년째 1월 ~ 40년째)</text>
+      <rect x="684" y="100" width="52" height="58" fill="var(--gold)" opacity=".18"/>
+      <text x="710" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--gold)">겹침</text>
+
+      <g font-size="12" fill="var(--ink)">
+        <circle cx="164" cy="150" r="5" fill="var(--warn)"/>
+        <text x="164" y="200" text-anchor="middle">시내산 도착 (출 19:1)</text>
+        <circle cx="684" cy="150" r="5" fill="var(--gold)"/>
+        <circle cx="736" cy="150" r="5" fill="var(--gold)"/>
+      </g>
+      <text x="450" y="280" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">2년째 1월: 성막을 세우고(출 40:17) 두 번째 유월절(민 9장) · 2년째 2월: 인구 조사(민 1장)와 출발(민 10:11)</text>
+    </svg>
+    <figcaption>그림 2. 출애굽기의 끝부분과 민수기의 앞부분은 시간이 겹칩니다. 둘 다 시내산 아래의 이야기입니다. <span class="ts">189 · 02:41</span></figcaption>
+  </figure>
+
+  <h3>성경은 친절한 책이 아니다 <span class="ts">188 · 09:46</span></h3>
+  <p>목사님은 성경이 "불친절한 책"이라고 말합니다. 앞뒤 사정을 다 설명해 주지 않기 때문입니다. 창세기 6장에 갑자기 네피림이 나오는데, 왜 나오는지 설명이 없습니다. 게다가 우리는 성경과 문화도, 시대도, 지역도 다릅니다. 그래서 <b>앞뒤 문맥</b>을 잘 살펴야 합니다. 출애굽기와 민수기도 마찬가지입니다. 상상력만으로 채우면 한계가 있습니다.</p>
+</section>
+
+<!-- ══════════ 경혈 ══════════ -->
+<section id="s3">
+  <h2 class="sec"><span class="num">3</span>출애굽기의 경혈 — 떨기나무</h2>
+  <p class="sec-lead">교재는 출애굽기에도 <b>경혈</b>이 있다고 말합니다. 경혈은 한의학에서 누르면 몸 전체에 반응이 오는 급소를 말합니다. 그 장면을 이해하면 출애굽기 전체를 한눈에 볼 수 있습니다. <span class="ts">188 · 09:30</span></p>
+
+  <p>출애굽기의 경혈은 <b>떨기나무에서 하나님을 만나는 장면</b>(출 3장)입니다. 교재는 이 장면을 세 단계로 살핍니다. <span class="ts">188 · 13:16</span></p>
+  <div class="lie">
+    <div class="l" style="border-top-color:var(--warn)"><div class="n">단계 ①</div><b>떨기나무 앞에 오기까지</b><span>모세는 왜 애굽에서 쫓겨났을까요? 그 시대 상황을 따라가 봅니다. (4~6번)</span></div>
+    <div class="l" style="border-top-color:var(--blue)"><div class="n" style="color:var(--blue)">단계 ②</div><b>모세는 누구인가</b><span>모세가 품고 있던 질문은 무엇이었을까요? (6번)</span></div>
+    <div class="l" style="border-top-color:var(--accent)"><div class="n" style="color:var(--accent)">단계 ③</div><b>떨기나무에서의 신 경험</b><span>하나님은 자신을 어떤 분이라고 알려 주셨을까요? (7~9번)</span></div>
+  </div>
+
+  <h3>창조 명령이 이루어지다 <span class="ts">188 · 13:43</span></h3>
+  <div class="verse">
+    이스라엘 자손은 생육하고 불어나 번성하고 매우 강하여 온 땅에 가득하게 되었더라
+    <span class="ref">출애굽기 1:7</span>
+  </div>
+  <p>하나님이 처음 사람을 지으실 때 "생육하고 번성하여 땅에 충만하라" 하셨습니다. 출애굽기를 펴면 그 말씀대로 된 모습이 나옵니다. 요셉과 형제들의 시대는 끝났습니다. 70명이 들어갔는데 430년 뒤에는 온 땅에 가득해졌습니다. 그중에서 성경은 <b>모세</b>라는 사람 하나를 찾아냅니다. 바로의 왕궁에서 살던 사람입니다. <span class="ts">188 · 14:32</span></p>
+</section>
+
+<!-- ══════════ 정권 ══════════ -->
+<section id="s4">
+  <h2 class="sec"><span class="num">4</span>모세는 왜 쫓겨났나 ① 정권이 바뀌었다</h2>
+  <p class="sec-lead">모세가 40세 때 일어난 사건부터 봅니다. 이 사건에는 이상한 점이 두 가지 있습니다. <span class="ts">188 · 19:01</span></p>
+
+  <h3>40세 모세에게 일어난 일 <span class="ts">188 · 19:06</span></h3>
+  <ol>
+    <li>모세가 밖에 나갔다가 애굽 사람이 히브리 사람을 치는 것을 봅니다. 모세는 그 애굽 사람을 쳐 죽이고 모래에 숨깁니다(출 2:11~12).</li>
+    <li>다음 날 나가 보니 이번에는 히브리 사람끼리 싸웁니다. 모세가 말리자 한 사람이 대듭니다. "누가 너를 우리를 다스리는 자와 재판관으로 삼았느냐? 네가 애굽 사람을 죽인 것처럼 나도 죽이려느냐?"(출 2:14)</li>
+    <li>그 말을 듣자 모세는 도망갑니다.</li>
+  </ol>
+  <div class="note warn">
+    <strong>여기서 생기는 두 가지 질문 <span class="ts">188 · 19:45</span></strong>
+    ① 모세는 왜 애굽 사람을 쳐 죽였을까요?<br>
+    ② 모세는 바로 왕궁의 왕자였습니다. 그 시대의 왕자가 사람 하나 죽였다고 광야로 도망가야 했을까요? 왕자라면 그럴 필요가 없었습니다.
+  </div>
+  <p>목사님은 이 질문의 답을 두 가지에서 찾습니다. <b>애굽의 정치 상황</b>과 <b>모세의 정체성</b>입니다. <span class="ts">188 · 20:30</span></p>
+
+  <h3>"요셉을 알지 못하는 새 왕" <span class="ts">188 · 20:34</span></h3>
+  <div class="verse">
+    요셉을 알지 못하는 새 왕이 일어나 애굽을 다스리더니
+    <span class="ref">출애굽기 1:8</span>
+  </div>
+  <p>강의는 이 구절을 <b>정권이 바뀌었다</b>는 뜻으로 풉니다. 노아의 세 아들 셈·함·야벳을 기억해 보세요.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-labelledby="f3t">
+      <title id="f3t">애굽을 다스린 세력의 변화 — 함의 후손, 셈 계열 힉소스, 다시 함의 후손</title>
+      <rect width="900" height="330" fill="var(--surface)"/>
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-soft)"/></marker></defs>
+      <text x="40" y="36" font-size="13" font-weight="800" fill="var(--ink-soft)" letter-spacing="1">누가 애굽을 다스렸나</text>
+      <g text-anchor="middle">
+        <rect x="40" y="52" width="240" height="120" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2"/>
+        <text x="160" y="82" font-size="13" font-weight="800" fill="var(--ink-soft)">원래 주인</text>
+        <text x="160" y="110" font-size="18" font-weight="700" fill="var(--ink)">함의 후손 미스라임</text>
+        <text x="160" y="136" font-size="13" fill="var(--ink-soft)">애굽 본토 사람들의 왕조</text>
+        <text x="160" y="156" font-size="12" fill="var(--ink-soft)">(창 10:6 "미스라임" = 애굽)</text>
+
+        <rect x="330" y="52" width="240" height="120" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="450" y="82" font-size="13" font-weight="800" fill="var(--accent)">밀고 들어온 세력</text>
+        <text x="450" y="110" font-size="18" font-weight="700" fill="var(--ink)">셈 계열 힉소스</text>
+        <text x="450" y="136" font-size="13" fill="var(--ink-soft)">강의: 약 150년 통치</text>
+        <text x="450" y="156" font-size="13" font-weight="700" fill="var(--accent)">이때 요셉이 총리</text>
+
+        <rect x="620" y="52" width="240" height="120" rx="12" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"/>
+        <text x="740" y="82" font-size="13" font-weight="800" fill="var(--warn)">다시 차지함</text>
+        <text x="740" y="110" font-size="18" font-weight="700" fill="var(--ink)">함의 후손 재집권</text>
+        <text x="740" y="136" font-size="13" fill="var(--ink-soft)">"요셉을 알지 못하는</text>
+        <text x="740" y="156" font-size="13" fill="var(--ink-soft)">새 왕" (출 1:8)</text>
+      </g>
+      <g stroke="var(--ink-soft)" stroke-width="2.5" fill="none" marker-end="url(#a3)">
+        <path d="M282,112 L326,112"/><path d="M572,112 L616,112"/>
+      </g>
+      <text x="40" y="214" font-size="13" font-weight="800" fill="var(--ink-soft)" letter-spacing="1">히브리인의 처지</text>
+      <rect x="330" y="226" width="240" height="40" rx="8" fill="var(--accent)" opacity=".85"/>
+      <text x="450" y="251" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">고센 땅의 자유민 · 목축</text>
+      <rect x="620" y="226" width="240" height="40" rx="8" fill="var(--warn)" opacity=".85"/>
+      <text x="740" y="251" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">노예 · 벽돌 굽기 · 남아 살해</text>
+      <text x="740" y="296" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">"셈 쪽과 손잡고 반란을 일으킬지 모른다"</text>
+      <text x="740" y="314" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">→ 세력을 꺾으려고 강제 노동을 시킴</text>
+    </svg>
+    <figcaption>그림 3. 강의가 설명하는 애굽의 정권 변화. 히브리인이 갑자기 노예가 된 까닭을 정권 교체로 풉니다.</figcaption>
+  </figure>
+
+  <ol>
+    <li>애굽 땅은 원래 <b>함의 후손 미스라임</b>이 다스렸습니다. <span class="ts">188 · 20:52</span></li>
+    <li>요셉 시대에는 <b>셈 계열의 힉소스족</b>이 애굽을 점령해 약 150년 동안 다스렸습니다. 그 셈 계열 정권의 총리가 요셉이었습니다. 그래서 요셉의 가족인 히브리인은 존경을 받았습니다. <span class="ts">188 · 21:09</span></li>
+    <li>그 뒤 힉소스가 쫓겨나고 <b>함의 후손이 다시</b> 애굽을 차지합니다. 와서 보니 히브리인이 생육하고 번성해 세력이 커져 있었습니다. <span class="ts">188 · 21:43</span></li>
+    <li>새 정권은 히브리인이 셈 쪽 세력과 손잡고 다시 반란을 일으킬까 두려웠습니다. 그래서 세력을 꺾으려고 벽돌 굽기와 농사 같은 고된 노동을 시켰습니다. 히브리 산파 십브라와 부아에게는 아들이 태어나면 다 죽이라고 명령했습니다. <span class="ts">188 · 22:16</span></li>
+  </ol>
+  <p>목사님은 실제 애굽 역사와 견주면 연대가 잘 맞지 않는다고 인정합니다. 그 까닭으로, 애굽 역사가들이 자기 왕조를 높이려고 왕조의 햇수를 늘려 적었다는 연구를 소개합니다. 늘어난 햇수를 다시 정리하면, 요셉이 총리였을 때 애굽을 다스린 쪽은 셈의 후손이었다는 것입니다. <span class="ts">188 · 22:48</span></p>
+  <div class="note">
+    <strong>배경 지식 — 힉소스와 출애굽 연대</strong>
+    힉소스는 "외국 땅의 통치자들"이라는 뜻으로, 주전 17~16세기에 북쪽 하애굽을 다스린 아시아 출신 세력입니다. 학자들은 대개 그 통치 기간을 100여 년으로 봅니다. 요셉을 힉소스 시대와 연결하는 해석은 오래전부터 있었지만, 출애굽 연대를 언제로 보느냐에 따라 학자마다 의견이 다릅니다. 이 자료는 강의의 해석을 따릅니다.
+  </div>
+
+  <h3>오늘 우리에게 — 노예였던 우리 <span class="ts">188 · 25:08</span></h3>
+  <p>하나님은 430년 뒤 노예가 된 이스라엘을 열 가지 재앙으로 건져 내십니다. 목사님은 이것이 우리의 구원을 보여 준다고 말합니다. 우리는 인정하지 않아도 <b>죄의 종, 사망의 종, 공중 권세 잡은 자의 종</b>이었습니다. 다만 그것을 느끼지 못했을 뿐입니다.</p>
+  <p>그래서 이스라엘은 출애굽한 뒤에도 자꾸 애굽을 그리워합니다. 롯도 그랬습니다. 애굽에 다녀온 롯의 눈에 소돔과 고모라 근처 요단 들판은 "애굽 땅과 같았습니다"(창 13:10). 사람은 끊임없이 세상을 향한 욕망을 품습니다. 출애굽은 죄 아래 지배받던 우리를 하나님이 구원해 주셨다는 상징입니다. <span class="ts">188 · 25:48</span></p>
+</section>
+
+<!-- ══════════ 여왕의 아들 ══════════ -->
+<section id="s5">
+  <h2 class="sec"><span class="num">5</span>모세는 왜 쫓겨났나 ② 여왕의 아들</h2>
+  <p class="sec-lead">두 번째 답은 왕궁 안의 사정입니다. 모세는 "바로의 딸"(출 2:5)에게 <b>입양</b>되었습니다. 양자로 들어간 것입니다. 강의는 이 "바로의 딸"을 애굽의 여왕 <b>하트셉수트</b>로 봅니다. <span class="ts">188 · 15:08</span></p>
+
+  <figure>
+    <svg viewBox="0 0 900 420" role="img" aria-labelledby="f4t">
+      <title id="f4t">모세가 입양된 왕실의 가계도 — 투트모세 1세, 하트셉수트, 투트모세 2세와 3세</title>
+      <rect width="900" height="420" fill="var(--surface)"/>
+      <g fill="none" stroke="var(--ink-soft)" stroke-width="2">
+        <path d="M450,78 L450,100 L245,100 L245,122"/>
+        <path d="M450,100 L655,100 L655,122"/>
+        <path d="M320,152 L580,152" stroke-width="3" stroke="var(--ink)"/>
+        <path d="M450,152 L450,190 L360,190 L360,222"/>
+        <path d="M655,182 L655,222"/>
+      </g>
+      <path d="M245,182 Q170,250 165,300" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="8 5"/>
+      <g text-anchor="middle">
+        <rect x="350" y="30" width="200" height="48" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2"/>
+        <text x="450" y="60" font-size="16" font-weight="700" fill="var(--ink)">투트모세 1세</text>
+        <text x="245" y="96" font-size="12" fill="var(--ink-soft)">본처에게서 아들 둘 · 딸 둘</text>
+        <text x="655" y="96" font-size="12" fill="var(--ink-soft)">후처에게서</text>
+
+        <rect x="140" y="122" width="210" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="245" y="148" font-size="17" font-weight="800" fill="var(--ink)">하트셉수트</text>
+        <text x="245" y="170" font-size="12" fill="var(--ink-soft)">홀로 남은 딸 · "바로의 딸"</text>
+
+        <rect x="560" y="122" width="190" height="60" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2"/>
+        <text x="655" y="148" font-size="16" font-weight="700" fill="var(--ink)">투트모세 2세</text>
+        <text x="655" y="170" font-size="12" fill="var(--ink-soft)">이복 남매끼리 결혼</text>
+        <text x="450" y="144" font-size="12" fill="var(--ink-soft)">결혼</text>
+
+        <rect x="290" y="222" width="140" height="44" rx="10" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2"/>
+        <text x="360" y="250" font-size="14" font-weight="700" fill="var(--ink)">딸 하나</text>
+
+        <rect x="560" y="222" width="190" height="60" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2.5"/>
+        <text x="655" y="248" font-size="16" font-weight="800" fill="var(--ink)">투트모세 3세</text>
+        <text x="655" y="270" font-size="12" fill="var(--ink-soft)">투트모세 2세와 후궁의 아들</text>
+        <text x="665" y="207" font-size="12" fill="var(--ink-soft)" text-anchor="start">후궁에게서</text>
+
+        <rect x="80" y="300" width="170" height="60" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2.5"/>
+        <text x="165" y="326" font-size="17" font-weight="800" fill="var(--ink)">모세</text>
+        <text x="165" y="348" font-size="12" fill="var(--ink-soft)">물에서 건진 히브리 아이</text>
+        <text x="212" y="262" font-size="12" font-weight="700" fill="var(--accent)" text-anchor="start">입양</text>
+      </g>
+      <path d="M252,330 L555,262" fill="none" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="4 5"/>
+      <rect x="318" y="300" width="214" height="56" rx="8" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.5"/>
+      <text x="425" y="323" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--warn)">누가 다음 왕이 될 것인가</text>
+      <text x="425" y="343" text-anchor="middle" font-size="12" fill="var(--ink-soft)">투트모세 3세가 모세보다 10살 위</text>
+      <text x="450" y="396" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">하트셉수트는 23년 동안 남장을 하고 강력하게 다스렸습니다(강의).</text>
+    </svg>
+    <figcaption>그림 4. 강의가 설명한 가계도. 모세와 투트모세 3세 사이에 왕위 다툼이 생길 수 있는 구조입니다. <span class="ts">188 · 15:24</span></figcaption>
+  </figure>
+
+  <h3>복잡한 가계도 <span class="ts">188 · 15:24</span></h3>
+  <ul>
+    <li><b>투트모세 1세</b>는 본처에게서 아들 둘, 딸 둘을 낳았습니다. 역사 자료를 보면 아들 둘과 딸 하나는 죽고 딸 하나만 남습니다. 그 딸이 <b>하트셉수트</b>입니다.</li>
+    <li>투트모세 1세가 후처에게서 낳은 아들이 <b>투트모세 2세</b>입니다. 이 시대에는 왕족끼리 결혼했습니다. 하트셉수트는 투트모세 2세와 결혼했지만 딸 하나만 낳았습니다.</li>
+    <li>투트모세 2세가 후궁에게서 낳은 아들이 <b>투트모세 3세</b>입니다. 투트모세 3세는 모세보다 10살 위입니다. <span class="ts">188 · 16:22</span></li>
+  </ul>
+  <p>하트셉수트 쪽에서 보면 투트모세 3세는 마음에 드는 후계자가 아니었습니다. 하트셉수트는 23년 동안 <b>남장을 하고</b> 강력하게 나라를 다스렸습니다. 목사님은 그가 모세를 지지했고, 투트모세 3세 쪽에도 그를 미는 정치 세력이 있었을 것이라고 봅니다. 모세가 40세가 될 때까지 결혼했다는 기록이 없는 것도, 모세 안에 갈등이 있었다는 뜻으로 풉니다. <span class="ts">188 · 16:53</span></p>
+
+  <h3>왕을 정하던 아몬 신의 사제들 <span class="ts">188 · 17:48</span></h3>
+  <p>그 시대 애굽에서 가장 높은 신은 <b>아몬 신</b>이었습니다. 나일강을 따라 아몬 신전이 늘어서 있었고, 누구를 왕으로 세울지는 아몬 신의 사제들이 결정했습니다. 사제들이 왕권에 너무 깊이 끼어들자, 훗날 한 왕은 아몬 신전을 모두 부숴 버리기까지 합니다. 모세는 이런 권력 다툼 한가운데 놓여 있었습니다.</p>
+  <div class="note">
+    <strong>배경 지식 — 하트셉수트와 아몬 신전</strong>
+    하트셉수트는 주전 15세기에 20여 년 동안 애굽을 다스린 여왕입니다. 그의 장례 신전은 지금도 룩소르 맞은편 데이르 엘바하리에 남아 있습니다. 강의에서 보여 준 "무덤" 사진이 이 신전입니다. 아몬 신의 사제들을 누르고 신전을 닫은 왕은 투트모세 3세보다 몇 대 뒤의 <b>아케나텐</b>입니다. 성경은 "바로의 딸"의 이름을 밝히지 않습니다. 그를 하트셉수트로 보는 것은 출애굽을 주전 15세기로 보는 학자들의 해석 가운데 하나입니다.
+  </div>
+  <p>교재의 표에는 <b>아멘호텝 2세</b>도 나옵니다. 강의는 그를 열 가지 재앙 때의 바로로 봅니다. "바로"는 이름이 아니라 우리말의 "왕"과 같은 칭호입니다. <span class="ts">188 · 35:49</span></p>
+</section>
+
+<!-- ══════════ 나는 누구인가 ══════════ -->
+<section id="s6">
+  <h2 class="sec"><span class="num">6</span>모세는 왜 쫓겨났나 ③ 나는 누구인가</h2>
+  <p class="sec-lead">세 번째 답은 모세 자신입니다. 모세는 자기를 누구라고 생각했을까요? <span class="ts">188 · 27:32</span></p>
+
+  <h3>왕자 수업을 받은 히브리 아이 <span class="ts">188 · 27:03</span></h3>
+  <p>모세는 아주 어려서 왕궁에 들어갔습니다. 그런데 젖을 먹인 유모는 모세의 <b>친어머니</b>였습니다(출 2:7~9). 그러면서도 모세는 양어머니 하트셉수트 아래서 왕자로서 왕이 되는 수업을 받았습니다. 스데반은 "모세가 애굽 사람의 모든 지혜를 배웠다"고 설교합니다(행 7:22). 목사님은 두 가지 가능성을 놓고 묻습니다.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:12%"></th><th>모세의 자기 인식</th></tr></thead>
+    <tbody>
+      <tr><td>①</td><td>핏줄은 히브리인이지만, 애굽의 훈련을 받고 애굽의 왕자로서 왕 자리를 노리며 살았다.</td></tr>
+      <tr><td>② <b style="color:var(--accent)">강의의 답</b></td><td>어머니에게서 "너는 아브라함·이삭·야곱의 하나님을 섬기는 히브리인"이라는 세계관을 철저히 배웠다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>애굽의 왕자 수업과 어머니의 가르침이 모세 안에서 부딪혔습니다. 그래서 모세에게는 끊임없는 질문이 있었습니다. <b>"나는 도대체 누구인가? 나는 히브리인인데, 내 민족은 왜 애굽에서 종이 되어 있는가?"</b> <span class="ts">188 · 28:12</span></p>
+
+  <h3>창세기는 모세의 질문에 대한 답 <span class="ts">188 · 28:29</span></h3>
+  <p>모세오경 다섯 권 가운데 출애굽기·레위기·민수기·신명기는 모세가 직접 겪은 일입니다. 창세기만 모세가 겪지 않은 세계입니다. 목사님은 창세기 1~11장이 그냥 나온 것이 아니라 <b>모세의 질문</b>에서 나왔다고 봅니다.</p>
+  <ul>
+    <li><b>나의 기원은 어디인가?</b> — 애굽에도 창조 신화가 있었습니다. 신들이 나일강 공사를 할 일손이 없어서 사람을 만들었다는 이야기입니다. 한반도에 단군 신화가 있는 것과 같습니다. 모세는 물었을 것입니다. "애굽의 신화가 맞는가, 조상에게서 들은 하나님이 진짜 창조주이신가?" <span class="ts">188 · 28:54</span></li>
+    <li><b>하나님은 무엇을 하고 계신가?</b> — 아브라함·이삭·야곱의 하나님이 이 독특한 백성을 만드셨다면, 왜 그들을 노예 상태로 그냥 두고 계시는가? <span class="ts">188 · 29:46</span></li>
+  </ul>
+
+  <h3>"하나님이 나를 통해 구원하실지도" <span class="ts">188 · 30:18</span></h3>
+  <p>목사님은 신약에 나오는 스데반 집사의 마지막 설교(사도행전 7장)를 분석해 모세의 마음을 따라갑니다. 어릴 때는 애굽 생활이 좋았을 것입니다. 사춘기가 오면서 "나는 누구이며 왜 바로의 왕궁에 사는가" 하는 질문이 시작되었습니다. 그렇게 40세가 되었습니다.</p>
+  <p>모세 또래의 히브리 남자아이들은 모두 나일강에 던져져 죽었습니다. 모세 혼자 살아남아 왕자가 되었습니다. 모세는 "하나님이 나를 통해 이 백성을 구원하시려는 것 아닐까" 하고 생각했습니다. 스데반의 설교가 바로 그렇게 말합니다. <span class="ts">188 · 31:07</span></p>
+  <div class="verse">
+    그는 그의 형제들이 하나님께서 자기의 손을 통하여 구원해 주시는 것을 깨달으리라고 생각하였으나 그들이 깨닫지 못하였더라
+    <span class="ref">사도행전 7:25</span>
+  </div>
+
+  <h3>그래서 도망갈 수밖에 없었다 <span class="ts">188 · 31:47</span></h3>
+  <p>모세는 애굽 사람을 죽였습니다. 다음 날 히브리인 싸움에 끼어들 때, 모세는 히브리인들이 "이분이 우리 민족의 지도자구나" 하고 따라 주기를 기대했습니다. 그런데 반응은 정반대였습니다.</p>
+  <ul>
+    <li><b>왕궁으로 돌아가면</b> — 애굽 사람을 죽였다는 소문이 투트모세 3세 쪽 세력에 알려집니다. 그들은 "모세는 뼛속까지 히브리인이니 왕이 될 수 없다"고 공격할 것입니다. <span class="ts">188 · 32:16</span></li>
+    <li><b>히브리인 쪽에 서려면</b> — 250만 동족이 자기를 지지해 주어야 하는데, 동족은 모세를 받아들이지 않았습니다.</li>
+  </ul>
+  <p>이러지도 저러지도 못하게 된 모세는 애굽에 더 머물 수 없었습니다. 목사님은 여기서 중요한 점을 강조합니다. <b>하나님의 구원은 한 영웅의 힘으로 이루어지지 않습니다.</b> 하나님에게는 하나님의 방법과 때가 있습니다. <span class="ts">188 · 33:36</span></p>
+
+  <div class="note gold">
+    <strong>정리 — 모세가 떨기나무 앞에 오기까지 <span class="ts">188 · 34:55</span></strong>
+    ① <b>정권 교체</b> — 셈 계열 힉소스가 물러나고 함의 후손이 돌아와 히브리인을 노예로 만들었습니다.<br>
+    ② <b>왕궁의 권력 다툼</b> — 하트셉수트의 양자 모세와 투트모세 3세 사이에 정치적 경쟁이 있었습니다.<br>
+    ③ <b>자기 인식</b> — "나는 히브리인"이라는 생각 때문에 애굽 사람을 죽였고, 결국 애굽을 떠나야 했습니다.
+  </div>
+
+  <h3>또 40년 <span class="ts">188 · 33:56</span></h3>
+  <p>모세가 "장성한 후"(출 2:11) 일으킨 사건은 40세 때 일입니다. 그 뒤 모세는 미디안 광야에서 다시 40년을 보냅니다. 그동안 애굽 왕은 죽었고, 이스라엘 자손은 고된 노동 때문에 부르짖었습니다.</p>
+  <div class="verse">
+    하나님이 그들의 고통 소리를 들으시고 하나님이 아브라함과 이삭과 야곱에게 세운 그의 언약을 기억하사 하나님이 이스라엘 자손을 돌보셨고 하나님이 그들을 기억하셨더라
+    <span class="ref">출애굽기 2:24~25</span>
+  </div>
+  <p>하나님이 기억하신 방법은 무엇이었을까요? 3장 1절, 모세는 장인 이드로의 양 떼를 치다가 광야 서쪽 하나님의 산 <b>호렙</b>에 이릅니다. 이때 모세는 80세입니다.</p>
+</section>
+
+<!-- ══════════ 떨기나무 ══════════ -->
+<section id="s7">
+  <h2 class="sec"><span class="num">7</span>떨기나무 앞에서 — 보고, 듣고, 알고</h2>
+  <p class="sec-lead">모세는 정리하자면 이런 사람이었습니다. 아브라함·이삭·야곱의 하나님과, 40년 동안 왕궁에서 배운 애굽의 세계관이 부딪혀 "나는 누구이며, 하나님 당신은 누구십니까?"라고 묻던 사람입니다. <span class="ts">188 · 36:59</span></p>
+
+  <h3>불이 꺼지지 않는 떨기나무 <span class="ts">188 · 37:22</span></h3>
+  <p>호렙산에서 모세는 떨기나무에 불이 붙었는데 타 없어지지 않는 모습을 봅니다. 하나님은 "이리로 가까이 오지 말라. 네가 선 곳은 거룩한 땅이니 네 발에서 신을 벗으라"(3:5) 하시고, "나는 네 조상의 하나님이니 아브라함의 하나님, 이삭의 하나님, 야곱의 하나님이니라"(3:6) 하십니다.</p>
+  <div class="verse">
+    여호와께서 이르시되 내가 애굽에 있는 내 백성의 고통을 분명히 보고 그들이 그들의 감독자로 말미암아 부르짖음을 듣고 그 근심을 알고
+    <span class="ref">출애굽기 3:7</span>
+  </div>
+  <p>동사에 주목하세요. <b>보고, 듣고, 알고.</b> <span class="ts">188 · 38:03</span></p>
+
+  <h3>모세의 신관(하나님에 대한 생각) <span class="ts">188 · 38:12</span></h3>
+  <p>모세의 마음속 질문은 이랬을 것입니다. "좋습니다. 조상에게 들은 아브라함·이삭·야곱의 하나님이 계신다고 칩시다. 그 하나님이 이스라엘의 하나님이라면, 왜 이 백성을 400년 동안 종살이 속에 내버려 두십니까?"</p>
+  <p>모세에게 하나님은 계시더라도 <b>역사에 끼어들지 않는 하나님</b>이었습니다. 끼어드신다면 40세 때 자기를 통해서 일하실 줄 알았는데, 그렇게 되지도 않았습니다. 그런데 하나님은 처음부터 백성의 고통을 보고, 부르짖음을 듣고, 근심을 알고 계셨습니다. <span class="ts">188 · 38:46</span></p>
+  <p>하나님은 "젖과 꿀이 흐르는 땅"으로 데려가겠다 하시고(3:8), "내가 너를 바로에게 보내어 너에게 내 백성 이스라엘 자손을 애굽에서 인도하여 내게 하리라" 하십니다(3:10). 모세의 방법이 아니라 하나님의 방법으로 하시겠다는 뜻입니다. 백성을 애굽에서 이끌어 내면 먼저 이 산(호렙산)에 와서 하나님의 영광을 보이시고, 그다음 약속의 땅으로 데려가실 것입니다(3:12). <span class="ts">188 · 39:16</span></p>
+</section>
+
+<!-- ══════════ 스스로 있는 자 ══════════ -->
+<section id="s8">
+  <h2 class="sec"><span class="num">8</span>"나는 스스로 있는 자"</h2>
+  <p class="sec-lead">출애굽기의 경혈 가운데서도 가장 중요한 대목입니다. 모세는 하나님께 이름을 묻습니다. <span class="ts">188 · 39:28</span></p>
+
+  <div class="verse">
+    모세가 하나님께 아뢰되 내가 이스라엘 자손에게 가서 이르기를 너희의 조상의 하나님이 나를 너희에게 보내셨다 하면 그들이 내게 묻기를 그의 이름이 무엇이냐 하리니 내가 무엇이라고 그들에게 말하리이까
+    <span class="ref">출애굽기 3:13</span>
+  </div>
+
+  <h3>이미 알려 주셨는데 왜 또 묻나 <span class="ts">188 · 40:03</span></h3>
+  <p>하나님은 방금 "아브라함의 하나님, 이삭의 하나님, 야곱의 하나님"이라고 자신을 알려 주셨습니다. 그런데 모세는 또 이름을 묻습니다. 목사님은 이렇게 풉니다. 모세에게 그 하나님은 <b>"조상의 하나님"</b>, 조상에게서 들은 하나님이었지 <b>"내 하나님"</b>이 아니었습니다. 성경에서 이름은 그 존재 자체를 뜻합니다. 모세는 "당신은 실제로 어떤 분이십니까?"라고 묻고 있는 것입니다.</p>
+  <p>모세 안에는 두 질문이 늘 있었습니다. <b>"나는 누구인가?"</b>와 <b>"하나님 당신은 누구인가?"</b>입니다. 왜 나는 바로의 왕궁에 살아남았을까? 어머니에게 수없이 들었을 것입니다. "네 친구들은 다 나일강에 빠져 죽었는데 너 혼자 살아서 여기 있다." 하나님 나라를 세우시려면 차라리 모세를 애굽 왕으로 삼으시는 편이 쉬워 보입니다. 하지만 하나님의 방법은 그것이 아니었습니다. 답을 얻지 못한 채 80세가 된 모세가 호렙산에서 하나님을 만나 이름을 묻습니다. <span class="ts">188 · 40:44</span></p>
+
+  <div class="verse">
+    하나님이 모세에게 이르시되 나는 스스로 있는 자이니라 또 이르시되 너는 이스라엘 자손에게 이같이 이르기를 스스로 있는 자가 나를 너희에게 보내셨다 하라
+    <span class="ref">출애굽기 3:14</span>
+  </div>
+
+  <h3>스스로 있는 분은 하나님뿐 <span class="ts">188 · 42:22</span></h3>
+  <p>창조를 공부할 때 배웠습니다. 자연은 스스로 있는 것이 아니라 하나님이 만드신 것입니다. 스스로 있는 존재는 하나님밖에 없습니다. 그 말의 출처가 바로 이 구절입니다.</p>
+  <p>신약에서 예수님은 "나는 길이요 진리요 생명이니"처럼 <b>"나는 ~이다"</b>(헬라어 <b>에고 에이미</b>)라고 자주 말씀하십니다. 유대인들은 이 말을 받아들일 수 없었습니다. 사람은 자기를 스스로 증명할 수 없기 때문입니다(요 8:13). "진실로 진실로"(아멘 아멘)라는 말도 마찬가지입니다. 자기를 스스로 정의할 수 있는 분은 하나님뿐입니다. 그 모든 말의 기원이 여기 "스스로 있는 자"입니다. <span class="ts">188 · 43:03</span></p>
+
+  <h3>영어로 옮기면 <span class="ts">188 · 43:51</span></h3>
+  <div class="grid">
+    <div class="card"><h4 style="color:var(--accent)">I AM WHO I AM</h4><p style="margin:0">나는 나다. 나는 있는 그대로의 나다.</p></div>
+    <div class="card"><h4 style="color:var(--warn)">I WILL BE WHO I WILL BE</h4><p style="margin:0">나는 앞으로 될 그 나일 것이다. 강의가 강조하는 번역입니다.</p></div>
+  </div>
+  <p>이 문장은 해석의 가능성이 아주 많은 문장입니다. 목사님은 여기서 하나님의 다른 이름들과 비교합니다.</p>
+
+  <h3>초월에만 계신 하나님? <span class="ts">188 · 44:31</span></h3>
+  <p>하나님을 부르는 이름 가운데 <b>엘로힘, 엘 엘욘</b>(지극히 높으신 하나님), <b>엘 샤다이</b>(전능하신 하나님)처럼 "엘"이 붙은 이름이 많습니다. 강의는 이 이름들이 주로 <b>초월에 계신 하나님</b>, 곧 저 높이 계셔서 현실 세계에 끼어들지 않는 하나님으로 받아들여졌다고 설명합니다. 모세도 하나님을 그렇게 알고 있었습니다. 만들어 놓으시고는 끼어들지 않는 분입니다.</p>
+  <p>태양계를 생각해 보세요. 행성은 규칙대로 움직입니다. 시편은 그 규칙조차 하나님이 붙들고 계신다고 노래합니다. 가장 규칙 없이 움직이는 것은 <b>사람과 사람이 만드는 역사</b>입니다. 그리고 그 역사 속에는 하나님이 끼어들지 않으시는 것처럼 보입니다. <span class="ts">188 · 45:06</span></p>
+  <div class="note">
+    <strong>배경 지식 — 출애굽기 6장 3절</strong>
+    하나님은 조금 뒤에 이렇게 말씀하십니다. "내가 아브라함과 이삭과 야곱에게 전능의 하나님(엘 샤다이)으로 나타났으나 나의 이름을 여호와로는 그들에게 알리지 아니하였고." 족장들에게는 엘 샤다이로, 이제 출애굽 세대에게는 여호와라는 이름으로 자신을 알리신다는 말씀입니다.
+  </div>
+
+  <h3>샤칸 — 백성 가운데 머무시는 하나님 <span class="ts">188 · 46:00</span></h3>
+  <p>그러나 모세의 생각은 틀렸습니다. 하나님은 백성의 고통을 보고 듣고 알고 계셨습니다. 이제 하나님의 때가 되었습니다. 하나님은 이스라엘의 역사 속에 <b>샤칸</b>(히브리어로 "머물다, 거하다")하시고 <b>임재</b>(그 자리에 와 계심)하십니다. 역설적이게도 하나님은 애굽의 종살이 속에서도 이스라엘을 번성하게 하셔서 250만 명을 만드셨습니다.</p>
+  <p>이 이름 <b>여호와</b>(야훼)는 헬라어 성경에서 <b>"주"</b>(퀴리오스)로 옮겨졌습니다. 모세가 초월에만 계신다고 생각한 하나님은, 백성의 삶 가운데 샤칸하시고 임재하시는 하나님이셨습니다. 이것이 풀려야 앞으로 하나님이 이스라엘을 어떻게 이끄시는지가 이해됩니다. <span class="ts">188 · 46:26</span></p>
+
+  <figure>
+    <svg viewBox="0 0 900 360" role="img" aria-labelledby="f5t">
+      <title id="f5t">스스로 있는 자의 샤칸 — 성막과 성전, 말씀이 육신이 되신 예수, 보혜사 성령</title>
+      <rect width="900" height="360" fill="var(--surface)"/>
+      <defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+      <g text-anchor="middle">
+        <rect x="40" y="30" width="370" height="90" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="225" y="58" font-size="13" font-weight="800" fill="var(--ink-soft)">모세가 알던 하나님</text>
+        <text x="225" y="84" font-size="16" font-weight="700" fill="var(--ink)">초월에만 계신 하나님?</text>
+        <text x="225" y="106" font-size="12.5" fill="var(--ink-soft)">엘로힘 · 엘 엘욘 · 엘 샤다이 — "역사에 끼어들지 않으신다"</text>
+
+        <rect x="490" y="30" width="370" height="90" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="675" y="58" font-size="13" font-weight="800" fill="var(--accent)">떨기나무에서 만난 하나님</text>
+        <text x="675" y="84" font-size="16" font-weight="700" fill="var(--ink)">여호와 — 스스로 있는 자</text>
+        <text x="675" y="106" font-size="12.5" fill="var(--ink-soft)">보고 · 듣고 · 알고 → 역사 속에 샤칸하심</text>
+      </g>
+      <path d="M414,75 L484,75" stroke="var(--accent)" stroke-width="2.5" fill="none" marker-end="url(#a5)"/>
+      <g text-anchor="middle">
+        <rect x="40" y="180" width="250" height="120" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="165" y="208" font-size="12.5" font-weight="800" fill="var(--accent)">구약</text>
+        <text x="165" y="236" font-size="16" font-weight="700" fill="var(--ink)">성막 · 성전</text>
+        <text x="165" y="260" font-size="13" fill="var(--ink-soft)">선지자들의 말씀</text>
+        <text x="165" y="282" font-size="13" fill="var(--ink-soft)">특별한 때의 특별한 사람들</text>
+
+        <rect x="325" y="180" width="250" height="120" rx="12" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2.5"/>
+        <text x="450" y="208" font-size="12.5" font-weight="800" fill="var(--gold)">샤칸의 절정</text>
+        <text x="450" y="236" font-size="16" font-weight="700" fill="var(--ink)">예수 그리스도</text>
+        <text x="450" y="260" font-size="13" fill="var(--ink-soft)">말씀이 육신이 되어</text>
+        <text x="450" y="282" font-size="13" fill="var(--ink-soft)">우리 가운데 거하심 (요 1:14)</text>
+
+        <rect x="610" y="180" width="250" height="120" rx="12" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+        <text x="735" y="208" font-size="12.5" font-weight="800" fill="var(--blue)">지금</text>
+        <text x="735" y="236" font-size="16" font-weight="700" fill="var(--ink)">보혜사 성령</text>
+        <text x="735" y="260" font-size="13" fill="var(--ink-soft)">시간과 공간의 한계 없이</text>
+        <text x="735" y="282" font-size="13" fill="var(--ink-soft)">우리 가운데 임재하심</text>
+      </g>
+      <g stroke="var(--accent)" stroke-width="2.5" fill="none" marker-end="url(#a5)">
+        <path d="M675,124 L675,150 L165,150 L165,174"/>
+        <path d="M293,240 L319,240"/><path d="M578,240 L604,240"/>
+      </g>
+      <text x="450" y="336" text-anchor="middle" font-size="13" fill="var(--ink-soft)">스스로 계신 하나님은 지금도 역사 속에 들어와 우리를 다스리고 계십니다</text>
+    </svg>
+    <figcaption>그림 5. 강의가 설명하는 하나님의 샤칸(임재). 성막에서 시작해 예수 그리스도에서 절정에 이르고, 지금은 성령으로 이어집니다. <span class="ts">188 · 46:51</span></figcaption>
+  </figure>
+
+  <p>구약에서 하나님의 샤칸은 <b>성막과 성전</b>, 하나님의 말씀을 전하는 <b>선지자</b>, 특별한 때의 특별한 사람들로 나타났습니다. 그 절정은 <b>말씀이 육신이 되어 이 땅에 오신 예수 그리스도</b>입니다. 눈에 보이지 않던 하나님의 형상이 우리 눈에 보이는 모습으로 오셔서 임재하셨습니다. <span class="ts">188 · 47:12</span></p>
+  <div class="note">
+    <strong>배경 지식 — 샤칸과 미쉬칸</strong>
+    "성막"을 뜻하는 히브리어 <b>미쉬칸</b>은 샤칸과 같은 말에서 나왔습니다. 하나님이 "머무시는 곳"이라는 뜻입니다. 요한복음 1장 14절의 "우리 가운데 <b>거하시매</b>"는 헬라어로 "장막을 치다"라는 말입니다. 성막과 예수님을 같은 말로 표현한 셈입니다.
+  </div>
+
+  <h3>"앞으로 너는 내가 누구인지 알게 될 것이다" <span class="ts">188 · 47:49</span></h3>
+  <p>목사님은 히브리인에게는 <b>현재</b>라는 시제 개념이 없다고 설명합니다. "지금"이라고 말하는 순간 그것은 이미 과거가 되기 때문입니다. 그래서 히브리어 문장은 과거형이나 미래형으로 옮겨야 합니다. "스스로 있는 자"를 미래형으로 옮기면 이렇게 됩니다.</p>
+  <div class="quote">"앞으로 일어날 일들을 통해서 너희는 내가 누구인지를 알게 될 것이다."<span class="who">188 · 48:25</span></div>
+  <p>하나님은 역사 속에 들어오셔서, 모세를 통해 하실 일들을 보여 주십니다. 그 일을 보고 모세는 하나님이 누구신지 분명히 알게 될 것입니다. 이것이 "스스로 계신 하나님"의 뜻입니다.</p>
+  <div class="note">
+    <strong>배경 지식 — 히브리어 동사</strong>
+    히브리어 동사는 과거·현재·미래보다 <b>완료</b>(끝난 일)와 <b>미완료</b>(끝나지 않은 일)로 나뉩니다. "스스로 있는 자"의 원문 "에흐예 아셰르 에흐예"는 미완료형이라서 "나는 ~일 것이다"라는 미래로도 옮길 수 있습니다.
+  </div>
+
+  <h3>지금 내 삶에도 <span class="ts">188 · 48:55</span></h3>
+  <p>이스라엘 백성도, 모세도 하나님이 끼어들지 않으신다고 생각했습니다. 오늘 교회 안에도 "교회는 다니지만 하나님은 내 삶에 개입하지 않는다"고 생각하는 사람이 많습니다. 그러나 하나님이 역사에 개입하지 않으셨다면 성자 예수님은 오지 않으셨을 것입니다. 예수님은 떠나시면서 "내가 가는 것이 너희에게 유익이라" 하시고 또 다른 <b>보혜사</b>(곁에서 돕는 분), 곧 성령님을 보내셨습니다.</p>
+  <p>사람이 되신 예수님은 시간과 공간에 한계가 있으셨습니다. 그러나 성령님은 그 한계 없이 일하십니다. 우리의 고통을 보고 듣고 알고 계신 성령 하나님을 통해, 하나님은 지금도 역사 속에 샤칸하십니다. <span class="ts">188 · 49:50</span></p>
+</section>
+
+<!-- ══════════ 정체성과 사명 ══════════ -->
+<section id="s9">
+  <h2 class="sec"><span class="num">9</span>하나님을 만나야 내가 누구인지 안다</h2>
+  <p class="sec-lead">교재 77쪽의 지도를 봅니다. 출애굽기를 지도로 그리면 쉽습니다. <span class="ts">188 · 50:29</span></p>
+
+  <figure>
+    <svg viewBox="0 0 900 560" role="img" aria-labelledby="f6t">
+      <title id="f6t">출애굽기 지도 — 모세가 애굽에서 미디안으로, 호렙에서 애굽으로, 250만 명과 함께 시내산으로</title>
+  <defs>
+    <path id="z6-land" d="M-4.0,564.0 L-4.0,136.4 L-1.7,134.4 L-2.7,133.0 L-4.0,133.5 L-2.5,131.4 L-0.2,132.7 L6.2,126.7 L9.1,125.1 L11.3,122.0 L16.4,118.7 L15.6,117.8 L18.6,116.2 L18.3,119.8 L21.4,122.2 L29.9,124.0 L26.9,126.5 L27.7,127.5 L26.4,128.4 L29.1,130.9 L33.7,128.3 L33.1,129.7 L35.2,130.5 L38.9,126.5 L39.7,127.5 L40.5,124.8 L41.2,124.8 L41.3,127.2 L42.7,128.3 L44.2,124.0 L42.5,123.2 L37.4,124.8 L37.4,124.0 L38.9,124.0 L38.9,123.2 L30.7,124.0 L30.7,123.2 L34.7,122.1 L38.6,120.0 L45.3,114.0 L47.7,110.1 L49.2,105.0 L49.7,99.7 L48.7,95.3 L49.5,95.3 L51.0,100.1 L52.5,101.8 L54.7,102.2 L51.7,99.9 L50.0,96.2 L50.7,93.9 L61.1,99.8 L65.0,100.2 L69.8,99.6 L85.2,95.5 L117.9,84.1 L117.9,84.9 L106.1,88.9 L87.1,99.6 L84.1,100.5 L79.9,103.4 L72.2,104.9 L70.5,108.4 L72.8,109.0 L75.0,108.4 L76.7,109.3 L79.8,109.2 L82.7,108.3 L85.1,105.0 L87.3,105.6 L91.6,109.2 L94.0,104.8 L98.6,101.8 L102.9,104.0 L106.9,103.4 L108.2,104.0 L107.4,104.9 L108.9,105.3 L114.1,102.2 L113.4,102.0 L114.1,100.5 L118.6,103.1 L120.4,101.2 L121.6,98.7 L121.0,97.6 L123.1,95.3 L123.9,92.7 L128.6,92.9 L131.4,94.4 L131.9,96.0 L133.8,95.9 L134.9,94.5 L132.9,93.5 L135.0,92.9 L132.9,90.0 L128.5,86.8 L123.3,84.5 L118.3,84.4 L122.1,82.8 L131.4,81.4 L134.9,81.8 L145.0,84.9 L162.3,92.7 L166.8,96.2 L178.2,101.4 L181.8,102.2 L186.3,102.1 L202.9,97.4 L212.7,91.8 L216.7,90.5 L220.9,90.6 L224.4,92.4 L226.6,97.3 L233.2,107.7 L236.7,110.9 L241.9,112.6 L244.7,115.7 L252.4,121.0 L249.0,120.3 L238.2,113.6 L240.4,114.4 L239.7,112.9 L236.6,112.4 L231.2,108.3 L229.9,108.4 L228.9,105.1 L227.0,103.1 L229.8,102.9 L221.5,92.0 L218.4,91.0 L217.2,92.7 L215.7,91.8 L215.7,93.5 L214.1,92.7 L213.4,95.3 L215.7,95.3 L215.1,96.7 L216.8,99.7 L216.4,101.4 L217.2,101.4 L217.2,102.2 L216.4,102.2 L217.2,104.0 L216.4,104.0 L215.3,101.3 L212.7,100.5 L213.1,99.6 L211.9,100.3 L211.2,102.2 L212.7,101.4 L214.9,102.2 L214.9,103.1 L214.1,103.1 L214.6,104.8 L217.2,105.7 L215.3,106.8 L212.7,105.7 L211.9,106.6 L213.4,108.4 L211.6,111.7 L212.6,112.6 L214.9,112.6 L214.9,113.6 L211.3,112.7 L209.7,113.6 L208.2,112.9 L207.5,114.9 L208.8,116.4 L207.5,117.0 L208.1,119.0 L205.1,120.6 L204.9,122.3 L206.8,123.8 L208.1,123.2 L207.5,122.3 L210.8,123.2 L211.7,123.7 L212.3,126.5 L215.2,127.7 L217.9,130.1 L220.2,126.5 L219.6,128.5 L220.2,130.1 L218.7,130.1 L218.7,130.9 L220.2,130.9 L219.4,132.7 L220.9,131.7 L221.7,132.7 L221.7,131.7 L222.4,131.7 L221.9,133.5 L222.4,134.7 L223.3,134.6 L223.9,132.7 L225.2,132.5 L229.0,129.2 L231.5,130.1 L229.9,130.1 L229.9,130.9 L231.5,131.7 L233.0,130.1 L234.6,130.9 L233.7,134.4 L235.3,133.5 L234.9,135.3 L233.7,136.1 L234.5,139.4 L232.3,141.3 L232.3,142.2 L234.3,142.0 L236.0,140.5 L236.5,142.8 L238.2,143.9 L238.2,144.9 L236.3,145.6 L235.3,147.5 L236.7,148.3 L239.7,147.7 L240.4,148.3 L239.7,150.1 L242.2,151.7 L243.6,151.7 L245.0,150.1 L242.3,149.2 L241.2,146.6 L246.5,148.3 L245.7,146.6 L248.0,146.6 L247.3,144.9 L248.7,143.9 L248.8,144.7 L250.2,144.9 L249.8,143.5 L250.7,142.6 L251.9,142.5 L253.1,144.6 L256.2,145.1 L260.4,143.4 L261.6,141.1 L261.3,138.8 L259.3,136.9 L262.3,136.9 L262.9,131.4 L260.2,125.8 L261.5,124.8 L257.6,123.0 L254.0,123.2 L253.2,121.0 L263.5,122.8 L264.9,123.9 L266.9,124.0 L268.3,127.8 L273.3,129.7 L283.3,139.6 L286.4,144.9 L292.6,149.5 L296.5,150.7 L305.9,150.3 L314.1,148.1 L332.3,138.7 L332.3,139.7 L328.8,141.0 L322.6,145.6 L313.1,149.4 L303.6,151.8 L309.0,151.8 L309.0,152.6 L307.4,153.5 L310.8,153.5 L312.7,151.8 L314.9,152.6 L321.7,148.3 L328.5,145.6 L331.2,146.7 L330.0,147.5 L330.0,148.3 L331.2,147.9 L333.8,146.6 L333.8,145.6 L330.8,145.6 L330.8,144.9 L332.2,144.3 L334.1,144.7 L336.8,147.5 L337.5,150.1 L336.0,150.1 L341.3,151.3 L342.8,150.1 L342.8,149.1 L341.2,148.3 L341.2,147.5 L346.6,145.6 L346.0,144.7 L347.3,141.3 L343.6,143.9 L342.9,144.8 L343.6,145.6 L339.6,145.9 L335.2,144.9 L338.6,144.5 L343.6,137.9 L348.9,136.1 L352.2,133.5 L354.1,133.5 L354.1,134.4 L351.1,134.4 L351.1,135.2 L357.6,143.5 L354.1,145.6 L353.3,144.9 L356.1,148.6 L356.1,150.5 L354.9,152.6 L360.8,150.6 L364.5,150.8 L364.5,150.1 L363.0,149.1 L361.6,150.1 L361.6,149.1 L369.1,145.6 L369.9,145.6 L369.1,146.6 L369.9,147.5 L371.6,146.7 L372.8,148.3 L373.6,148.3 L373.5,145.8 L375.1,145.6 L370.7,144.9 L382.7,143.9 L381.7,141.6 L384.9,141.0 L384.9,138.7 L386.4,139.7 L388.6,139.3 L395.1,142.2 L403.1,143.0 L405.2,143.9 L405.2,143.0 L407.7,143.8 L411.4,143.6 L434.0,137.7 L455.2,129.4 L474.4,117.0 L480.9,110.7 L483.1,106.7 L488.2,103.0 L490.4,99.1 L498.7,90.7 L502.5,85.1 L516.9,61.4 L528.1,37.8 L531.6,26.6 L531.6,24.0 L533.1,23.2 L542.0,-4.0 L904.0,-4.0 L904.0,564.0 L598.5,564.0 L596.7,559.7 L596.2,556.1 L587.8,544.6 L579.7,538.3 L579.7,539.1 L578.9,539.1 L577.7,537.4 L583.5,533.9 L584.7,534.4 L583.5,531.7 L578.9,530.4 L577.5,531.3 L575.6,528.9 L571.9,528.6 L565.5,523.5 L564.4,524.3 L561.9,524.2 L563.1,526.1 L559.5,524.2 L552.9,527.1 L551.8,528.7 L551.1,528.7 L551.1,527.8 L544.4,527.8 L542.9,529.6 L542.1,528.7 L542.1,527.8 L542.9,527.8 L542.5,526.0 L545.1,524.3 L541.8,523.9 L540.6,524.3 L541.4,526.1 L539.4,527.4 L538.3,529.6 L536.9,528.7 L539.9,526.1 L539.9,524.3 L537.1,524.5 L536.1,526.8 L534.6,526.8 L534.6,525.2 L533.1,526.1 L532.0,524.4 L530.8,525.2 L529.8,524.4 L527.8,520.9 L526.3,522.6 L524.9,521.5 L524.0,524.3 L521.0,526.1 L521.0,526.8 L523.4,528.7 L523.4,529.6 L521.9,530.4 L521.0,529.6 L519.7,534.4 L517.3,534.8 L518.1,533.9 L516.8,531.2 L516.5,526.5 L515.7,525.5 L513.0,526.7 L513.5,525.2 L512.9,524.3 L514.5,521.9 L518.8,518.3 L518.1,517.4 L518.8,516.2 L520.3,515.7 L519.5,516.5 L522.2,517.0 L522.5,515.7 L521.9,515.7 L521.3,513.2 L523.4,512.1 L523.0,510.2 L524.0,504.3 L525.6,505.2 L525.6,503.5 L524.7,504.2 L524.0,503.5 L526.2,501.3 L528.5,497.1 L531.3,486.6 L533.5,483.3 L535.1,477.4 L538.2,471.8 L537.1,460.1 L535.4,454.4 L537.5,446.6 L540.6,439.2 L540.6,438.4 L539.9,438.4 L542.0,433.6 L541.4,431.4 L542.6,427.6 L542.4,425.9 L540.6,425.3 L540.6,424.5 L544.0,416.5 L544.8,411.1 L543.6,406.2 L545.9,401.1 L548.1,389.7 L549.8,385.3 L549.8,382.7 L553.4,380.1 L552.4,375.2 L552.8,373.4 L554.1,374.1 L554.9,373.2 L553.8,369.2 L554.2,367.3 L555.6,366.3 L556.4,354.8 L559.5,346.2 L559.4,344.2 L557.1,341.9 L555.6,341.9 L555.4,341.0 L550.0,349.8 L547.3,349.8 L544.4,352.1 L542.0,357.0 L540.6,357.6 L541.4,358.5 L539.7,359.7 L539.9,361.1 L538.4,361.6 L539.2,362.8 L535.3,368.0 L530.8,372.4 L531.8,375.0 L530.0,380.1 L530.0,386.7 L529.4,388.2 L526.3,391.0 L525.7,394.8 L524.0,398.4 L524.0,407.5 L525.4,410.3 L525.3,413.3 L521.0,416.0 L520.3,418.4 L521.0,429.3 L518.1,431.4 L518.7,435.1 L518.1,438.4 L519.5,441.0 L518.4,442.3 L518.5,445.3 L514.1,453.4 L512.6,459.3 L506.0,470.4 L507.5,474.3 L506.1,476.8 L501.5,480.9 L502.2,481.9 L500.7,482.6 L499.9,484.3 L498.4,491.3 L494.7,499.6 L496.2,506.2 L495.3,509.1 L500.0,516.5 L496.8,528.3 L498.7,531.8 L496.9,540.8 L497.7,541.7 L494.0,542.6 L490.7,548.3 L486.4,549.5 L487.2,550.5 L485.2,556.2 L484.2,557.4 L481.4,555.8 L480.7,556.6 L478.9,560.8 L479.8,562.4 L478.4,563.8 L458.6,563.9 L456.0,562.1 L448.6,553.0 L447.1,552.7 L439.5,546.0 L438.0,545.9 L436.8,546.9 L435.2,543.5 L434.5,544.3 L428.5,539.1 L427.4,537.0 L424.0,535.6 L424.1,532.4 L418.8,529.1 L418.8,526.8 L415.4,522.9 L414.1,520.1 L414.3,518.3 L412.7,516.5 L411.2,517.4 L409.9,515.6 L408.1,509.1 L407.5,508.1 L406.7,508.7 L402.2,501.0 L387.9,492.2 L380.8,481.9 L373.7,476.6 L370.8,471.8 L368.4,469.7 L369.1,468.7 L369.1,469.7 L369.9,469.7 L369.1,465.5 L367.3,465.2 L366.3,466.9 L368.4,468.7 L366.5,468.1 L365.3,466.5 L364.3,459.0 L361.6,453.1 L365.3,441.8 L363.3,439.1 L362.7,436.6 L360.1,434.9 L359.4,432.6 L358.6,424.5 L359.7,422.2 L358.4,414.9 L359.8,413.2 L359.0,411.5 L357.0,410.2 L356.2,407.9 L354.1,407.9 L348.9,403.7 L347.0,399.0 L335.6,386.3 L331.4,384.3 L327.7,381.1 L325.8,374.2 L322.6,371.8 L320.2,366.3 L320.2,359.4 L311.9,354.1 L312.7,354.1 L312.3,353.2 L310.4,352.4 L311.1,350.6 L310.4,350.6 L309.7,352.6 L310.4,354.1 L309.0,354.1 L310.0,343.5 L308.7,338.3 L305.2,335.9 L305.9,333.5 L305.2,328.1 L306.6,322.4 L306.3,318.9 L301.7,311.2 L299.1,308.6 L296.8,307.4 L299.1,304.6 L299.1,301.1 L297.7,298.6 L293.2,294.2 L294.6,292.9 L293.9,291.6 L294.7,291.2 L292.1,288.1 L293.9,287.2 L293.9,283.7 L293.2,283.7 L291.7,288.1 L293.2,292.4 L292.4,292.4 L291.3,290.0 L288.7,290.7 L286.8,290.0 L282.8,293.7 L281.8,295.9 L282.4,300.1 L283.9,301.4 L286.4,302.0 L284.4,303.6 L273.6,318.8 L270.4,324.7 L269.7,332.0 L267.5,336.8 L270.0,339.5 L273.0,345.3 L280.0,350.1 L285.1,356.1 L288.5,358.2 L291.6,361.5 L294.3,365.1 L296.9,374.9 L299.9,381.1 L299.5,384.1 L302.8,397.8 L302.9,400.6 L299.1,405.8 L299.9,407.1 L299.1,415.3 L304.4,421.8 L305.2,427.0 L312.7,436.6 L316.6,437.3 L319.0,440.0 L325.9,465.3 L332.3,468.7 L336.2,473.0 L337.3,475.3 L340.6,476.6 L341.7,479.9 L345.8,487.1 L345.0,487.8 L352.0,494.6 L351.8,497.4 L353.4,499.5 L354.1,502.2 L362.3,511.8 L363.5,514.6 L366.8,516.5 L367.6,520.5 L371.3,521.8 L375.0,526.4 L377.4,527.8 L377.1,531.4 L378.0,532.2 L380.4,532.2 L381.4,534.1 L388.7,536.5 L396.5,543.8 L399.0,549.2 L401.1,551.7 L405.1,564.0 L402.5,564.0 L401.7,562.3 L393.9,558.2 L393.2,558.2 L392.2,561.0 L393.8,564.0ZM337.9,148.1 L336.9,147.4 L338.4,147.0 L339.1,149.1ZM381.5,134.4 L387.8,136.6 L392.5,140.5 L373.0,131.5 L369.9,130.9 L373.3,131.1 L378.9,133.7ZM348.9,129.6 L351.7,128.0 L369.1,130.1 L367.0,130.6 L357.0,129.0 L353.3,130.1 L351.5,129.7 L335.4,137.7 L333.1,139.7 L334.4,137.7 L347.6,130.9ZM530.3,544.1 L530.4,548.9 L527.3,550.2 L524.7,549.4 L522.6,547.5 L524.8,543.9ZM514.2,544.3 L518.1,547.8 L518.1,548.7 L513.9,549.0 L510.1,548.8 L506.9,547.4 L504.5,544.3 L503.7,539.1 L506.8,536.5 L509.7,539.1 L505.6,540.4 L505.2,541.7 L506.2,542.7 L512.6,541.9 L514.1,544.0Z"/>
+    <path id="z6-lakes" d="M621.1,61.4 L624.1,63.0 L624.3,65.8 L623.2,69.5 L620.6,90.2 L622.1,95.5 L622.5,99.1 L619.5,113.6 L619.9,116.4 L617.2,119.1 L616.0,119.8 L615.0,119.6 L614.8,118.1 L616.0,113.5 L615.8,111.8 L613.7,111.9 L608.3,117.6 L605.3,117.0 L604.3,114.7 L603.0,103.2 L603.7,98.6 L602.9,93.3 L605.3,86.7 L604.5,80.5 L607.5,75.3 L612.1,65.8 L615.4,62.6 L620.3,61.4ZM615.8,133.1 L617.5,134.5 L618.0,136.9 L615.0,140.8 L616.6,144.4 L613.0,147.2 L612.0,147.5 L605.4,146.5 L603.7,145.6 L602.9,144.1 L602.4,140.5 L599.7,136.2 L599.1,131.8 L600.3,128.6 L603.7,129.2 L606.0,126.5 L612.0,131.7ZM292.0,262.4 L290.1,258.6 L289.4,259.4 L289.4,256.0 L288.8,256.1 L284.5,251.5 L283.9,251.3 L280.7,254.6 L278.5,253.5 L274.2,249.6 L268.3,247.3 L266.9,245.9 L263.0,241.2 L264.6,236.9 L264.0,234.5 L266.3,232.8 L271.3,230.8 L272.9,231.6 L273.6,233.4 L279.6,241.2 L279.7,244.6 L280.3,245.5 L279.9,246.8 L280.9,248.2 L284.2,249.9 L288.3,250.6 L289.5,251.4 L290.9,253.4 L291.7,252.5 L292.4,253.4 L292.4,254.0 L291.7,254.2 L293.2,255.2 L292.3,255.4 L293.4,258.3 L293.0,261.1Z"/>
+    <path id="z6-rivers" d="M146.7,269.5 L145.8,267.3 L139.0,265.4 L128.1,257.1 L123.9,258.6 L119.7,257.9 L118.4,256.6 L117.4,250.5 L112.7,248.2 L111.6,242.6 L107.8,241.3 L104.4,243.8 L102.4,242.9 L102.4,239.3 L107.5,237.9 L103.6,234.3 L104.4,227.7 L102.1,222.1 L104.4,216.0 L101.4,215.2 L101.1,213.1 L102.9,210.8 L99.3,207.4 L98.1,197.1 L95.9,194.4 L98.4,190.5 L97.9,188.4 L93.8,188.3 L95.5,183.7 L100.4,181.5 L100.6,180.3 L94.6,180.3 L97.6,177.8 L98.1,175.1 L97.7,173.9 L94.0,172.9 L96.8,168.2 L93.5,161.4 L94.8,160.5 L90.8,156.0 L90.8,151.8 L87.7,146.8 L82.5,143.9 L77.5,136.5 L73.5,133.1 L68.6,133.5 L67.5,128.3 L66.7,129.2 L65.2,128.3 L68.1,121.8 L67.8,116.9 L64.0,113.5 L63.0,115.4 L61.2,114.3 L60.2,110.9 L57.7,109.7 L57.6,104.1 L54.7,102.2M136.7,262.9 L132.9,256.4 L132.1,243.0 L126.9,237.7 L130.3,238.2 L132.4,236.7 L131.8,232.4 L134.5,234.1 L135.6,228.6 L140.4,225.6 L140.4,223.3 L145.7,219.5 L144.9,216.5 L145.7,214.2 L148.1,215.7 L149.5,215.2 L148.3,213.6 L150.4,201.4 L146.1,182.0 L144.2,179.1 L148.7,177.0 L148.5,175.1 L146.5,173.4 L148.7,172.6 L147.3,171.2 L149.5,168.2 L148.7,163.0 L153.3,160.4 L154.3,156.3 L157.8,153.2 L164.0,151.5 L172.9,135.2 L176.1,136.5 L177.2,136.4 L177.3,133.5 L184.6,134.8 L188.1,133.7 L190.1,130.9 L189.4,127.6 L194.9,125.6 L195.1,124.2 L193.1,123.2 L193.8,121.3 L196.8,121.5 L196.1,119.6 L199.4,114.5 L199.4,110.0 L201.4,110.1 L203.6,106.6 L205.1,107.2 L209.7,104.9 L209.0,100.4 L211.5,97.9 L213.4,91.8M606.2,117.2 L609.4,107.6 L610.7,86.3 L612.4,77.1 L617.6,65.2 L620.9,63.2 L621.1,61.4M620.0,-18.9 L621.8,-15.0 L620.3,-15.8 L622.5,-0.3 L621.1,1.5 L622.5,1.5 L621.1,12.0 L619.7,13.0 L620.3,14.5 L618.4,17.6 L619.5,20.7 L617.1,24.3 L617.3,30.2 L619.6,38.7 L617.3,41.9 L620.0,52.0 L618.8,54.6 L621.1,61.4M606.2,117.3 L603.1,125.7 L603.7,129.2M109.7,579.5 L108.2,573.8 L108.2,563.8 L105.6,562.0 L103.6,557.4 L104.2,541.9 L102.9,533.9 L94.6,525.2 L92.9,521.7 L92.4,515.9 L94.0,512.3 L92.0,505.4 L92.3,497.8 L95.4,490.4 L100.6,486.0 L102.6,481.9 L101.0,474.3 L103.7,462.9 L102.9,459.2 L110.6,442.3 L110.9,433.5 L114.1,427.9 L121.9,419.2 L126.5,408.2 L133.7,402.7 L138.2,396.3 L145.0,382.3 L144.0,367.8 L145.7,362.0 L144.2,357.6 L147.5,351.9 L149.5,344.5 L151.5,342.5 L150.4,332.7 L154.1,327.1 L151.5,323.6 L150.2,318.9 L153.3,309.8 L152.4,299.7 L149.5,291.6 L145.0,284.2 L146.7,269.5"/>
+    <clipPath id="z6-clip"><use href="#z6-land"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="900" height="560" fill="var(--map-sea)"/>
+  <use href="#z6-land" fill="var(--map-desert)"/>
+  <use href="#z6-land" fill="none" stroke="var(--map-stroke)" stroke-width="0.9"/>
+  <use href="#z6-lakes" fill="var(--map-sea)" stroke="var(--map-stroke)" stroke-width="0.6"/>
+  <use href="#z6-rivers" fill="none" stroke="var(--map-river)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g font-size="13" font-style="italic" fill="var(--ink-soft)" paint-order="stroke" stroke="var(--map-sea)" stroke-width="3" stroke-linejoin="round">
+    <text x="154" y="38" font-size="14.5" font-weight="400" fill="var(--ink-soft)">지중해</text>
+    <text x="313" y="444" text-anchor="end" font-size="12" font-weight="400" fill="var(--ink-soft)">수에즈만</text>
+    <text x="518" y="520" text-anchor="end" font-size="12" font-weight="400" fill="var(--ink-soft)">아카바만</text>
+  </g>
+<g font-size="12.5" font-style="italic" fill="var(--ink-soft)" paint-order="stroke" stroke="var(--map-desert)" stroke-width="3" stroke-linejoin="round">
+    <text x="126" y="361" font-size="12.5" font-weight="400" fill="var(--ink-soft)">나일강</text>
+    <text x="626" y="19" font-size="12.5" font-weight="400" fill="var(--ink-soft)">요단강</text>
+    <text x="401" y="330" font-size="12.5" font-weight="400" fill="var(--ink-soft)">시나이 반도</text>
+    <text x="599" y="120" text-anchor="end" font-size="12" font-weight="400" fill="var(--ink-soft)">사해</text>
+  </g>
+  <defs>
+    <marker id="a6b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"/></marker>
+    <marker id="a6w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warn)"/></marker>
+  </defs>
+  <g fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linecap="round">
+    <path d="M230.5,206.6 C241.5,212.3 268.0,226.6 296.3,240.8 C324.7,254.9 364.0,275.6 400.6,291.5 C437.2,307.3 489.3,317.9 515.9,335.8 C542.4,353.8 550.6,376.0 559.8,399.2 C568.9,422.5 568.9,462.6 570.7,475.3" marker-end="url(#a6b)"/>
+    <path d="M439.0,460.0 C436.3,451.0 432.6,428.4 422.6,405.6 C412.5,382.7 399.7,349.6 378.7,323.2 C357.6,296.8 320.1,265.7 296.3,247.1 C272.6,228.5 246.0,217.6 236.0,211.6" stroke-dasharray="9 6" marker-end="url(#a6b)"/>
+  </g>
+  <path d="M225.0,209.1 C230.5,212.3 247.0,215.5 257.9,228.1 C268.9,240.8 281.2,267.2 290.9,285.2 C300.5,303.1 308.2,321.1 316.1,335.8 C324.0,350.6 328.2,360.1 338.0,373.9 C347.9,387.6 363.5,405.6 375.4,418.2 C387.3,430.9 399.1,442.1 409.4,449.9 C419.6,457.7 432.3,462.6 436.8,465.1" fill="none" stroke="var(--warn)" stroke-width="6" stroke-linecap="round" marker-end="url(#a6w)"/>
+  <circle cx="338.0" cy="373.9" r="4.5" fill="var(--ink-soft)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="375.4" cy="418.2" r="4.5" fill="var(--ink-soft)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="409.4" cy="449.9" r="4.5" fill="var(--ink-soft)" stroke="var(--surface)" stroke-width="1.5"/>
+  <g fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><circle cx="219.5" cy="209.1" r="6.5"/><circle cx="447.3" cy="470.3" r="6.5"/><circle cx="576.2" cy="487.9" r="6.5"/></g>
+<g paint-order="stroke" stroke="var(--surface)" stroke-width="4.5" stroke-linejoin="round">
+    <text x="209" y="214" text-anchor="end" font-size="14.5" font-weight="700" fill="var(--ink)">애굽 (고센)</text>
+    <text x="209" y="233" text-anchor="end" font-size="12.5" font-weight="400" fill="var(--ink-soft)">노예로 430년</text>
+    <text x="436" y="492" text-anchor="end" font-size="14.5" font-weight="700" fill="var(--ink)">시내산 (호렙산)</text>
+    <text x="436" y="511" text-anchor="end" font-size="12.5" font-weight="400" fill="var(--ink-soft)">11개월 머묾</text>
+    <text x="587" y="493" font-size="14.5" font-weight="700" fill="var(--ink)">미디안 광야</text>
+    <text x="587" y="512" font-size="12.5" font-weight="400" fill="var(--ink-soft)">모세가 40년 양을 침</text>
+    <text x="275" y="290" text-anchor="end" font-size="12" font-weight="400" fill="var(--ink-soft)">홍해를 건넘 (14장)</text>
+    <text x="329" y="378" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)">마라 (15장)</text>
+    <text x="366" y="422" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)">신 광야 (16장)</text>
+    <text x="413" y="439" font-size="12.5" font-weight="700" fill="var(--ink)">르비딤 (17장)</text>
+  </g>
+  <g font-size="14" font-weight="800" paint-order="stroke" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round">
+    <text x="445" y="270" fill="var(--blue)">①</text>
+    <text x="373" y="349" fill="var(--blue)">②</text>
+    <text x="291" y="317" fill="var(--warn)">③</text>
+  </g>
+  <g transform="translate(572,92)">
+    <rect x="0" y="0" width="316" height="206" rx="10" fill="var(--surface)" opacity=".92"/>
+    <text x="16" y="30" font-size="13.5" fill="var(--ink)">① 40세 모세가 애굽을 떠나 미디안으로</text>
+    <text x="16" y="58" font-size="13.5" fill="var(--ink)">② 80세에 하나님을 만나 애굽으로</text>
+    <text x="32" y="82" font-size="13" fill="var(--ink-soft)">→ 열 가지 재앙, 첫 번째 유월절</text>
+    <text x="16" y="110" font-size="13.5" fill="var(--ink)">③ 250만 명과 시내산 아래로 (2개월)</text>
+    <text x="16" y="140" font-size="14" font-weight="700" fill="var(--warn)">출애굽기는 줄 세 개면 끝</text>
+    <line x1="16" y1="176" x2="42" y2="176" stroke="var(--blue)" stroke-width="3.5"/>
+    <text x="50" y="181" font-size="13" fill="var(--ink-soft)">모세 혼자</text>
+    <line x1="140" y1="176" x2="166" y2="176" stroke="var(--warn)" stroke-width="6"/>
+    <text x="174" y="181" font-size="13" fill="var(--ink-soft)">250만 명과 함께</text>
+  </g>
+  <g transform="translate(40,528)" fill="var(--ink-soft)" font-size="12">
+    <rect x="0" y="0" width="113.8" height="5" fill="var(--surface)" stroke="var(--ink-soft)" stroke-width="1"/>
+    <rect x="0" y="0" width="56.9" height="5" fill="var(--ink-soft)"/>
+    <text x="0" y="19">0</text><text x="113.8" y="19" text-anchor="middle">100 km</text>
+  </g>
+  <g transform="translate(862,46)" stroke="var(--ink-soft)" fill="var(--ink-soft)">
+    <line x1="0" y1="22" x2="0" y2="-12" stroke-width="2"/><path d="M0,-18 L6,-6 L-6,-6 Z" stroke="none"/>
+    <text x="0" y="38" font-size="13" font-weight="700" text-anchor="middle" stroke="none" paint-order="stroke">N</text>
+  </g>
+    </svg>
+    <figcaption>그림 6. 출애굽기는 줄 세 개로 정리됩니다. 해안선과 강은 오늘날 기준입니다. 시내산·홍해를 건넌 곳·마라·신 광야·르비딤은 전통적인 남쪽 경로의 위치이며, 학자마다 의견이 다릅니다.</figcaption>
+  </figure>
+
+  <h3>줄 세 개, 40년 · 40년 · 40년 <span class="ts">188 · 51:10</span></h3>
+  <div class="lie">
+    <div class="l" style="border-top-color:var(--blue)"><div class="n" style="color:var(--blue)">줄 ① · 0~40세</div><b>애굽 → 미디안</b><span>왕궁에서 40년을 보낸 모세가 애굽 사람을 죽이고 미디안 광야로 도망갑니다.</span></div>
+    <div class="l" style="border-top-color:var(--blue)"><div class="n" style="color:var(--blue)">줄 ② · 40~80세</div><b>호렙 → 애굽</b><span>광야에서 40년 양을 치다가 80세에 떨기나무에서 하나님을 만나고 애굽으로 돌아갑니다.</span></div>
+    <div class="l" style="border-top-color:var(--warn)"><div class="n">줄 ③ · 80세~</div><b>애굽 → 시내산</b><span>열 가지 재앙 뒤 250만 명을 데리고 시내산 아래로 와서 11개월 머뭅니다.</span></div>
+  </div>
+  <p>목사님은 "출애굽기는 줄 세 개만 그으면 된다"며 다 같이 손으로 "짠, 짠, 짠" 그어 보게 합니다. 40년 동안 양하고만 살았으니, 모세가 하나님께 "나는 말을 잘 못합니다"(4:10) 하고 말한 것도 이해가 됩니다. <span class="ts">188 · 51:22</span></p>
+
+  <h3>정체성과 사명은 어디서 오는가 <span class="ts">188 · 52:12</span></h3>
+  <div class="grid">
+    <div class="card"><h4 style="color:var(--accent)">하나님을 만나면 ①</h4><p style="margin:0"><b>내가 누구인지</b> 알게 됩니다. — 정체성</p></div>
+    <div class="card"><h4 style="color:var(--accent)">하나님을 만나면 ②</h4><p style="margin:0"><b>내가 무엇을 해야 하는지</b> 알게 됩니다. — 사명</p></div>
+  </div>
+  <p>정체성과 사명은 내가 스스로 찾는 것이 아닙니다. 하나님을 만나야 생깁니다. "하나님을 만났습니까?"라고 물었을 때, 나는 누구이며 무엇을 해야 하는지를 분명하게 대답하는 사람이 하나님을 만난 사람입니다. <span class="ts">188 · 52:33</span></p>
+  <div class="quote">"내가 스스로 찾는 게 아니에요. 하나님을 만나야 정체성과 사명이 생기는 거예요."<span class="who">188 · 52:33</span></div>
+</section>
+
+<!-- ══════════ 1~18장 ══════════ -->
+<section id="s10">
+  <h2 class="sec"><span class="num">10</span>애굽에서 시내산까지 — 출애굽기 1~18장</h2>
+  <p class="sec-lead">사명을 받은 모세가 애굽에 들어가서 한 일을 출애굽기 순서대로 훑어봅니다. <span class="ts">188 · 52:53</span></p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:16%">장</th><th style="width:30%">사건</th><th>강의의 설명</th></tr></thead>
+    <tbody>
+      <tr><td>7~11장</td><td>열 가지 재앙</td><td>모세가 애굽에 들어가 사명을 따라 행한 일입니다.</td></tr>
+      <tr><td>12장</td><td><b>첫 번째 유월절</b></td><td>애굽에서 지킵니다. 예수님이 유월절 어린양으로 대신 죽으셔서 이루실 구원을 미리 보여 주는 <b>예표</b>(앞일을 미리 보여 주는 그림자)입니다. <span class="ts">188 · 53:47</span></td></tr>
+      <tr><td>13장</td><td>처음 난 것을 구별함</td><td>애굽에서는 장자가 죽었습니다. 히브리인과 애굽인의 생각으로는 장자가 죽으면 다 죽은 것입니다. 하나님 없으면 다 죽습니다. <span class="ts">188 · 54:11</span></td></tr>
+      <tr><td>13:17~</td><td>구름기둥과 불기둥</td><td>드디어 이동을 시작합니다.</td></tr>
+      <tr><td>14~15장</td><td>홍해를 건넘 · 모세의 노래</td><td>건넌 뒤 15장에서 모세가 긴 승리의 노래를 부릅니다. 마라에서는 <b>여호와 라파</b>(치료하시는 하나님, 15:26)를 만납니다.</td></tr>
+      <tr><td>16장</td><td>신 광야의 만나와 메추라기</td><td></td></tr>
+      <tr><td>17장</td><td>반석에서 물 · 아말렉과 싸움</td><td>아말렉은 광야 길에서 계속 이스라엘을 괴롭힙니다. 신약에서는 우리 안팎의 영적 전쟁으로 적용합니다. 마음속 싸움도 있고, 예배를 못 드리게 법을 바꾸는 나라와의 싸움도 있습니다. <span class="ts">188 · 55:07</span></td></tr>
+      <tr><td>18장</td><td>장인 이드로의 방문</td><td>이드로가 모세에게 조직을 만들라고 조언합니다. <b>18장까지가 시내산 아래 도착</b>입니다. <span class="ts">188 · 55:50</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="verse">
+    너희는 이르기를 이는 여호와의 유월절 제사라 여호와께서 애굽 사람에게 재앙을 내리실 때에 애굽에 있는 이스라엘 자손의 집을 넘으사 우리의 집을 구원하셨느니라 하라 하매 백성이 머리 숙여 경배하니라
+    <span class="ref">출애굽기 12:27</span>
+  </div>
+  <p>"우리의 집을 구원하셨다." 신약에서는 "주 예수를 믿으라 그리하면 너와 네 집이 구원을 받으리라"(행 16:31)로 이어집니다. <span class="ts">188 · 53:43</span></p>
+
+  <h3>2개월일까, 3개월일까 <span class="ts">188 · 56:21</span></h3>
+  <p>19장 1절은 이스라엘이 애굽을 떠난 지 "삼 개월"이 되던 때 시내 광야에 이르렀다고 적습니다. 이 말은 두 가지로 읽힙니다.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:30%">읽는 법</th><th>이동 기간</th></tr></thead>
+    <tbody>
+      <tr><td>셋째 달에 들어섰을 때</td><td><b>만 2개월</b>. 한글 개역 성경을 읽으면 이렇게 읽힙니다. 강의와 교재는 이쪽을 따릅니다.</td></tr>
+      <tr><td>석 달을 다 채웠을 때</td><td><b>만 3개월</b>. 뒤에 나오는 절기 날짜와 맞추기에는 이쪽이 더 잘 맞는다는 견해도 있습니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>목사님은 날짜를 중요하게 여기는 사람은 더 살펴보되, 이 공부에서는 예전부터 번역해 온 대로 2개월로 정리한다고 말합니다. <span class="ts">188 · 57:50</span></p>
+</section>
+
+<!-- ══════════ 시내산 언약 ══════════ -->
+<section id="s11">
+  <h2 class="sec"><span class="num">11</span>출애굽기 핵심 ① 시내산 언약</h2>
+  <p class="sec-lead">시내산에 도착하자마자 하나님이 가장 먼저 하신 일은 <b>언약</b>(하나님과 맺은 약속)입니다. 출애굽기 세 가지 핵심의 첫 번째입니다. <span class="ts">188 · 58:09</span></p>
+
+  <h3>독수리 날개로 업어 <span class="ts">188 · 58:16</span></h3>
+  <div class="verse">
+    내가 애굽 사람에게 어떻게 행하였음과 내가 어떻게 독수리 날개로 너희를 업어 내게로 인도하였음을 너희가 보았느니라
+    <span class="ref">출애굽기 19:4</span>
+  </div>
+  <p>애굽에서 시내산까지 온 것은 이스라엘의 힘이 아니었습니다. 하나님이 독수리 날개에 업어서 데려오셨습니다. 목사님은 여기서 불교와 기독교의 차이를 설명합니다. 불교는 수도와 정진으로 <b>스스로</b> 열반에 이릅니다. 우리의 구원은 스스로 할 수 없습니다. 하나님이 업어서 데려오신 것입니다. <span class="ts">188 · 58:35</span></p>
+
+  <h3>소유, 제사장 나라, 거룩한 백성 <span class="ts">188 · 59:00</span></h3>
+  <div class="verse">
+    세계가 다 내게 속하였나니 너희가 내 말을 잘 듣고 내 언약을 지키면 너희는 모든 민족 중에서 내 소유가 되겠고 너희가 내게 대하여 제사장 나라가 되며 거룩한 백성이 되리라 너는 이 말을 이스라엘 자손에게 전할지니라
+    <span class="ref">출애굽기 19:5~6</span>
+  </div>
+  <p>언약은 <b>"세계가 다 내게 속하였나니"</b>로 시작합니다. 아브라함에게 "너로 말미암아 모든 민족이 복을 얻을 것"이라 하신 약속과 같은 생각입니다. 이스라엘은 하나님의 <b>소유</b>, 곧 보배입니다. 그 보배는 두 가지 존재입니다. <b>제사장 나라</b>와 <b>거룩한 백성</b>입니다. <span class="ts">188 · 59:37</span></p>
+
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-labelledby="f7t">
+      <title id="f7t">제사장과 선지자의 방향 — 제사장은 백성을 데리고 하나님께, 선지자는 하나님의 뜻을 백성에게</title>
+      <rect width="900" height="330" fill="var(--surface)"/>
+      <defs>
+        <marker id="a7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+        <marker id="a7b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"/></marker>
+      </defs>
+      <!-- 제사장 -->
+      <text x="225" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent)">제사장</text>
+      <rect x="150" y="50" width="150" height="40" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>
+      <text x="225" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">하나님</text>
+      <circle cx="225" cy="150" r="17" fill="var(--accent)"/>
+      <text x="225" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--surface)">제사장</text>
+      <g fill="var(--ink-soft)" opacity=".8">
+        <circle cx="175" cy="210" r="11"/><circle cx="205" cy="214" r="11"/><circle cx="245" cy="214" r="11"/><circle cx="275" cy="210" r="11"/>
+        <circle cx="190" cy="244" r="11"/><circle cx="225" cy="248" r="11"/><circle cx="260" cy="244" r="11"/>
+      </g>
+      <path d="M225,128 L225,98" stroke="var(--accent)" stroke-width="3" marker-end="url(#a7a)"/>
+      <path d="M150,226 Q120,150 150,96" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#a7a)"/>
+      <path d="M300,226 Q330,150 300,96" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#a7a)"/>
+      <text x="225" y="290" text-anchor="middle" font-size="13.5" fill="var(--ink)">하나님을 바라보며 백성을 <tspan font-weight="800">데리고</tspan> 나아감</text>
+      <text x="225" y="312" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">백성도 함께 하나님을 바라봄</text>
+
+      <line x1="450" y1="30" x2="450" y2="300" stroke="var(--line)" stroke-width="1.5"/>
+
+      <!-- 선지자 -->
+      <text x="675" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="var(--blue)">선지자</text>
+      <rect x="600" y="50" width="150" height="40" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>
+      <text x="675" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">하나님</text>
+      <circle cx="675" cy="150" r="17" fill="var(--blue)"/>
+      <text x="675" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--surface)">선지자</text>
+      <g fill="var(--ink-soft)" opacity=".8">
+        <circle cx="625" cy="210" r="11"/><circle cx="655" cy="214" r="11"/><circle cx="695" cy="214" r="11"/><circle cx="725" cy="210" r="11"/>
+        <circle cx="640" cy="244" r="11"/><circle cx="675" cy="248" r="11"/><circle cx="710" cy="244" r="11"/>
+      </g>
+      <path d="M675,94 L675,126" stroke="var(--blue)" stroke-width="3" marker-end="url(#a7b)"/>
+      <path d="M675,172 L675,192" stroke="var(--blue)" stroke-width="3" marker-end="url(#a7b)"/>
+      <text x="675" y="290" text-anchor="middle" font-size="13.5" fill="var(--ink)">뒤로 돌아서서 하나님의 뜻을 백성에게 <tspan font-weight="800">전함</tspan></text>
+      <text x="675" y="312" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">방향이 제사장과 반대</text>
+    </svg>
+    <figcaption>그림 7. 제사장과 선지자는 서 있는 방향이 다릅니다. 이스라엘이 "제사장 나라"라는 말은 온 세계를 데리고 하나님께 나아갈 사명이 있다는 뜻입니다. <span class="ts">188 · 60:15</span></figcaption>
+  </figure>
+
+  <h3>제사장 나라 — 온 세계를 하나님께 <span class="ts">188 · 60:18</span></h3>
+  <p>제사장은 하나님의 백성을 데리고 지성소로 나아가는 사람입니다. 자기만 들어가는 것이 아닙니다. 하나님을 바라보고 서 있고, 백성도 함께 하나님을 바라봅니다. 선지자는 반대 방향입니다. 뒤로 돌아서서 하나님의 뜻을 백성에게 전합니다.</p>
+  <p>이스라엘이 제사장 나라가 된다는 것은 이런 뜻입니다. 세계가 다 하나님께 속했으니, <b>온 세계를 데리고 하나님께 가야 할 사명</b>이 이스라엘에게 있습니다. <span class="ts">188 · 60:53</span></p>
+
+  <h3>거룩한 백성 — 하나님 나라의 힘 <span class="ts">188 · 61:05</span></h3>
+  <p>그러려면 <b>거룩한 백성</b>이 되어야 합니다. 힘 있는 백성도, 돈 많은 백성도 아닙니다. 하나님 나라의 힘은 거룩입니다. "내가 거룩하니 너희도 거룩하라." 거룩은 하나님과 우리가 함께 나누는 <b>공유적 속성</b>입니다.</p>
+  <p>목사님은 처음에 이 말이 이해되지 않았다고 고백합니다. 하나님은 거룩하신데 우리가 어떻게 거룩할 수 있을까요? 강의의 답은 이렇습니다. 거룩은 <b>하나님을 하나님으로 인정하는 것</b>입니다. 그것을 인정하면 회개할 수밖에 없습니다. 하나님 앞에 서면 회개하게 됩니다. <span class="ts">188 · 61:33</span></p>
+  <div class="quote">"하나님의 나라의 힘이 뭐냐? 거룩이에요."<span class="who">188 · 61:15</span></div>
+  <div class="note">
+    <strong>배경 지식 — 공유적 속성</strong>
+    신학에서는 하나님의 성품을 두 가지로 나눕니다. 하나님만 가지신 것(스스로 계심, 어디에나 계심 등)은 <b>비공유적 속성</b>, 사람도 닮을 수 있는 것(거룩, 사랑, 지혜 등)은 <b>공유적 속성</b>이라고 부릅니다.
+  </div>
+</section>
+
+<!-- ══════════ 언약법 ══════════ -->
+<section id="s12">
+  <h2 class="sec"><span class="num">12</span>출애굽기 핵심 ② 언약법과 언약식</h2>
+  <p class="sec-lead">약속을 먼저 하시고, 그다음에 "내 나라의 법은 이렇다"고 알려 주십니다. <span class="ts">188 · 61:53</span></p>
+
+  <h3>십계명과 하위 법령 — 20~23장 <span class="ts">188 · 62:00</span></h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:18%">장</th><th>법</th></tr></thead>
+    <tbody>
+      <tr><td>20장</td><td><b>십계명</b> — 하나님 나라의 헌법입니다.</td></tr>
+      <tr><td>21장</td><td>종에 관한 법, 폭행에 관한 법</td></tr>
+      <tr><td>22장</td><td>배상에 관한 법</td></tr>
+      <tr><td>23장</td><td>공평에 관한 법. 가난한 사람을 위한 법의 중심에는 <b>안식년과 안식일</b>이 있습니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>왜 이렇게 자세한 법이 필요할까요? 백성은 하나님과의 관계로만 살 수 없습니다. 250만 명이 함께 어울려 사는 것은 <b>현실</b>이었습니다. 하나님은 그 현실에 맞는 법을 주셨습니다. <span class="ts">188 · 62:25</span></p>
+
+  <h3>피로 맺은 언약 — 24장 <span class="ts">188 · 62:58</span></h3>
+  <p>24장에서는 <b>언약식</b>을 합니다. 창세기와 같은 순서입니다. 창세기 12장에서 약속하시고, 15장에서 쪼갠 고기 사이로 지나가셨습니다. 출애굽기에서는 19장에서 언약을 세우시고, 20~23장에서 법을 주시고, 24장에서 짐승의 피를 백성에게 뿌리며 언약식을 합니다.</p>
+  <p>이 언약은 <b>피의 언약</b>, 생명을 걸고 시작한 언약입니다. 목사님은 선악과 이야기와 이어서 설명합니다. 아담과 하와가 선악과를 먹으면 죽어야 합니다. 죽은 그들을 살리려면 누군가 대신 죽어야 합니다. 삼위일체의 제2위이신 성자 예수님입니다. 하나님은 우리를 자유의지를 가진 하나님의 형상으로 만드시면서, 성자의 생명을 담보로 거셨습니다. 아브라함 언약도, 시내산 언약도 똑같이 생명을 담보로 합니다. 언약이 깨지면 우리만 죽는 것이 아니라 성자께서 죽으셔야 우리를 살리십니다. <span class="ts">188 · 63:37</span></p>
+  <div class="note warn">
+    목사님은 이것을 창세 전의 언약으로 설명하면서, 신학적으로는 논쟁이 많은 주제라고 덧붙입니다. <span class="ts">188 · 63:37</span>
+  </div>
+</section>
+
+<!-- ══════════ 성막 ══════════ -->
+<section id="s13">
+  <h2 class="sec"><span class="num">13</span>출애굽기 핵심 ③ 성막</h2>
+  <p class="sec-lead">25장부터는 읽기 힘든 대목이 나옵니다. 성막에 관한 자세한 규례입니다. <span class="ts">188 · 65:00</span></p>
+
+  <h3>신혼방을 차리는 마음으로 <span class="ts">188 · 65:20</span></h3>
+  <p>앞에서 하나님은 샤칸하신다고 했습니다. 어디에 샤칸하실까요? <b>성막</b>에 하십니다. 성막은 하나님이 임재하시는 장소입니다. 하나님은 법궤 위 두 그룹 사이에서 "너와 만나고" 말씀하시겠다고 하셨습니다(25:22).</p>
+  <p>목사님은 성막 부분을 <b>신혼방을 차리는 마음</b>으로 읽으라고 권합니다. 신혼집을 대충 마련하는 사람은 없습니다. 하나하나 생각하고 꾸밉니다. 하나님은 지금 이스라엘 진영 한가운데에 신혼방을 차리고 계십니다. 그곳에서 당신의 백성을 만나셔야 하기 때문입니다. <span class="ts">188 · 65:44</span></p>
+  <div class="quote">"하나님은 지금 이스라엘 백성들의 진중에 뭐를 차리시는 거예요? 신혼방을 차리시는 거예요. 왜? 그곳에서 내 백성을 만나셔야 되니까."<span class="who">188 · 66:03</span></div>
+
+  <h3>영광이 성막에 가득하다 <span class="ts">188 · 66:32</span></h3>
+  <div class="verse">
+    구름이 회막에 덮이고 여호와의 영광이 성막에 충만하매 모세가 회막에 들어갈 수 없었으니
+    <span class="ref">출애굽기 40:34~35</span>
+  </div>
+  <p>출애굽기는 성막이 완성되고 하나님의 영광이 그 안에 가득한 장면으로 끝납니다. 구름이 성막 위에서 떠오르면 이스라엘은 행진했습니다(40:36). 이렇게 출애굽기는 <b>언약, 법, 모형(성막)</b> 세 가지를 정리해 줍니다. <span class="ts">188 · 67:05</span></p>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-labelledby="f8t">
+      <title id="f8t">출애굽기 40장의 구조 — 1~18장 애굽에서 시내산까지, 19장 언약, 20~24장 법과 언약식, 25~40장 성막</title>
+      <rect width="900" height="300" fill="var(--surface)"/>
+      <!-- 1장 = 20px, x0 = 50 -->
+      <g font-size="11.5" fill="var(--ink-soft)" text-anchor="middle">
+        <text x="60" y="154">1</text><text x="400" y="154">18</text><text x="520" y="154">24</text><text x="840" y="154">40</text>
+      </g>
+      <rect x="50" y="90" width="360" height="42" rx="6" fill="var(--warn)" opacity=".8"/>
+      <text x="230" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">애굽 → 시내산 (2개월)</text>
+      <rect x="410" y="90" width="20" height="42" fill="var(--accent)"/>
+      <rect x="430" y="90" width="100" height="42" fill="var(--accent)" opacity=".7"/>
+      <rect x="530" y="90" width="320" height="42" rx="6" fill="var(--gold)" opacity=".75"/>
+      <text x="690" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">성막 (25~40장)</text>
+      <rect x="670" y="90" width="60" height="42" fill="var(--ink-soft)" opacity=".35"/>
+      <path d="M410,86 L410,60 L850,60 L850,86" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <text x="630" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--accent)">시내산 아래 약 11개월</text>
+      <g font-size="12.5" text-anchor="middle">
+        <text x="140" y="186" font-weight="700" fill="var(--ink)">1~4장</text>
+        <text x="140" y="204" fill="var(--ink-soft)">노예 · 모세 · 떨기나무</text>
+        <text x="310" y="186" font-weight="700" fill="var(--ink)">5~18장</text>
+        <text x="310" y="204" fill="var(--ink-soft)">재앙 · 유월절 · 홍해 · 광야</text>
+        <text x="420" y="236" font-weight="800" fill="var(--accent)">① 언약</text>
+        <text x="420" y="254" fill="var(--ink-soft)">19장</text>
+        <text x="520" y="186" font-weight="800" fill="var(--accent)">② 법 · 언약식</text>
+        <text x="520" y="204" fill="var(--ink-soft)">20~24장</text>
+        <text x="690" y="186" font-weight="800" fill="var(--gold)">③ 모형</text>
+        <text x="690" y="204" fill="var(--ink-soft)">하나님이 거하실 곳</text>
+        <text x="700" y="254" fill="var(--ink-soft)">32~34장 금송아지 사건</text>
+      </g>
+      <path d="M700,136 L700,238" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M420,136 L420,222" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="50" y1="140" x2="850" y2="140" stroke="var(--line)"/>
+    </svg>
+    <figcaption>그림 8. 출애굽기 40장의 구조. 아래 칸 수는 장(章)의 수에 비례합니다. 성막 부분 가운데 32~34장은 금송아지 사건입니다(배경 지식).</figcaption>
+  </figure>
+  <div class="note">
+    <strong>배경 지식 — 성막 부분의 짜임</strong>
+    25~31장은 성막을 어떻게 지을지에 대한 지시이고, 35~40장은 그 지시대로 실제로 짓는 이야기입니다. 그 사이 32~34장에는 백성이 금송아지를 만든 사건과 언약을 다시 세우는 이야기가 들어 있습니다. 강의에서는 이 부분을 따로 다루지 않았습니다.
+  </div>
+</section>
+
+<!-- ══════════ 민수기 ══════════ -->
+<section id="s14">
+  <h2 class="sec"><span class="num">14</span>민수기 — 땅을 찾아가는 책</h2>
+  <p class="sec-lead">두 번째 녹음은 교재 78쪽 민수기로 시작합니다. 출애굽기가 끝나도 이스라엘은 아직 시내산 아래에 있습니다. <span class="ts">189 · 00:09</span></p>
+
+  <h3>레위기는 다음 시간에 <span class="ts">189 · 00:18</span></h3>
+  <p>순서로는 출애굽기 다음이 레위기입니다. 레위기는 언약법과 성막에 관한 <b>하위 법령</b>(큰 법을 실제로 지키기 위한 세부 규칙)을 적은 책입니다. 그런데 오늘은 레위기를 공부하지 않습니다. 레위기는 약속의 땅에 들어가서 지킬 법이기 때문입니다. 그래서 약속의 땅에 들어가기 직전, 다음 시간에 공부합니다.</p>
+
+  <h3>이제 남은 것은 영토 <span class="ts">189 · 00:52</span></h3>
+  <p>하나님은 시내산에서 하실 일을 다 마치셨습니다. 이제 목적지를 향해 가야 합니다. 창세기는 국민을 만들었고, 출애굽기는 법과 주권을 주었습니다. 남은 것은 <b>영토</b>입니다. 민수기는 땅을 찾아가는 여정의 책입니다.</p>
+  <p>그 땅 가나안은 비어 있지 않았습니다. 여러 민족이 살고 있었습니다. 그래서 반드시 <b>병력</b>이 필요했습니다. 애굽에서 시내산까지는 하나님이 독수리 날개로 업어 오셨습니다. 시내산에서 가나안까지는 <b>전쟁</b>이 기다리고 있었습니다. <span class="ts">189 · 01:16</span></p>
+  <div class="grid">
+    <div class="card"><h4 style="color:var(--accent)">애굽 → 시내산</h4><p style="margin:0"><b>구원</b>. 하나님이 독수리 날개로 업어 오셨습니다.</p></div>
+    <div class="card"><h4 style="color:var(--warn)">시내산 → 가나안</h4><p style="margin:0"><b>하나님 나라를 이어 감</b>. 정탐하고 작전을 짜고 싸워야 합니다.</p></div>
+  </div>
+
+  <h3>"민수기" — 백성의 수를 세는 책 <span class="ts">189 · 01:49</span></h3>
+  <p>민수기(民數記)는 백성 민(民), 셀 수(數) 자를 씁니다. <b>20세 이상으로 싸움에 나갈 만한 사람</b>의 수를 세는 책입니다. 전쟁을 통해 약속의 땅을 찾아가야 하기 때문입니다.</p>
+
+  <h3>민수기는 세 지점 <span class="ts">189 · 02:09</span></h3>
+  <p>민수기를 이해하려면 지도 위의 세 지점을 알아야 합니다. <b>시내산, 가데스바네아, 모압 평지</b>입니다. 교재 79쪽에 이 세 지점을 직접 그려 보세요. <span class="ts">189 · 03:18</span></p>
+
+  <figure>
+    <svg viewBox="0 0 900 560" role="img" aria-labelledby="f9t">
+      <title id="f9t">민수기 지도 — 시내산, 가데스바네아, 모압 평지 세 지점과 정탐꾼의 길, 에돔을 돌아가는 길</title>
+  <rect x="0" y="0" width="900" height="560" fill="var(--map-sea)"/>
+  <use href="#z6-land" fill="var(--map-desert)"/>
+  <use href="#z6-land" fill="none" stroke="var(--map-stroke)" stroke-width="0.9"/>
+  <use href="#z6-lakes" fill="var(--map-sea)" stroke="var(--map-stroke)" stroke-width="0.6"/>
+  <use href="#z6-rivers" fill="none" stroke="var(--map-river)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g font-size="13" font-style="italic" fill="var(--ink-soft)" paint-order="stroke" stroke="var(--map-sea)" stroke-width="3" stroke-linejoin="round">
+    <text x="154" y="38" font-size="14.5" font-weight="400" fill="var(--ink-soft)">지중해</text>
+    <text x="313" y="444" text-anchor="end" font-size="12" font-weight="400" fill="var(--ink-soft)">수에즈만</text>
+    <text x="518" y="520" text-anchor="end" font-size="12" font-weight="400" fill="var(--ink-soft)">아카바만</text>
+  </g>
+<g font-size="12.5" font-style="italic" fill="var(--ink-soft)" paint-order="stroke" stroke="var(--map-desert)" stroke-width="3" stroke-linejoin="round">
+    <text x="126" y="361" font-size="12.5" font-weight="400" fill="var(--ink-soft)">나일강</text>
+    <text x="626" y="19" font-size="12.5" font-weight="400" fill="var(--ink-soft)">요단강</text>
+    <text x="401" y="330" font-size="12.5" font-weight="400" fill="var(--ink-soft)">시나이 반도</text>
+    <text x="599" y="120" text-anchor="end" font-size="12" font-weight="400" fill="var(--ink-soft)">사해</text>
+  </g>
+<g font-size="12.5" font-style="italic" fill="var(--ink-soft)" paint-order="stroke" stroke="var(--map-desert)" stroke-width="3" stroke-linejoin="round">
+    <text x="615" y="228" font-size="13.5" font-weight="700" fill="var(--ink-soft)">에돔</text>
+    <text x="639" y="139" font-size="13.5" font-weight="700" fill="var(--ink-soft)">모압</text>
+    <text x="752" y="16" font-size="13.5" font-weight="700" fill="var(--ink-soft)">암몬</text>
+    <text x="724" y="105" font-size="13.5" font-weight="700" fill="var(--ink-soft)">아모리(시혼)</text>
+    <text x="516" y="139" text-anchor="end" font-size="13.5" font-weight="700" fill="var(--ink-soft)">가나안</text>
+  </g>
+  <defs>
+    <marker id="a9w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--warn)"/></marker>
+    <marker id="a9a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  </defs>
+  <path d="M499.4,193.9 C504.9,186.9 521.9,167.5 532.3,152.1 C542.7,136.7 557.0,109.8 562.0,101.4" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round" marker-start="url(#a9a)" marker-end="url(#a9a)"/>
+  <path d="M452.2,462.6 C459.5,456.5 486.4,447.0 496.1,425.8 C505.8,404.7 510.2,369.9 510.4,335.8 C510.5,301.8 499.4,240.8 497.2,221.8" fill="none" stroke="var(--warn)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#a9w)"/>
+  <path d="M488,217 q-34,-6 -30,-30 q6,-26 34,-14 q24,16 4,34 q-26,16 -40,-8 q-10,-26 22,-34 q30,-4 34,22" fill="none" stroke="var(--warn)" stroke-width="2.2" opacity=".75"/>
+  <path d="M507.1,211.6 C513.1,221.8 534.9,251.8 543.3,272.5 C551.7,293.2 546.6,330.6 557.6,335.8 C568.5,341.1 591.4,321.1 609.1,304.2 C626.9,287.3 651.2,258.8 664.0,234.5 C676.8,210.2 685.1,180.6 686.0,158.4 C686.9,136.2 677.4,117.9 669.5,101.4 C661.6,84.9 643.9,66.5 638.8,59.6" fill="none" stroke="var(--warn)" stroke-width="4.5" stroke-dasharray="10 6" stroke-linecap="round" marker-end="url(#a9w)"/>
+  <circle cx="496.1" cy="425.8" r="4.5" fill="var(--ink-soft)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="570.2" cy="91.0" r="4.5" fill="var(--ink-soft)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="608.5" cy="48.0" r="4.5" fill="var(--ink-soft)" stroke="var(--surface)" stroke-width="1.5"/>
+  <g fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><circle cx="447.3" cy="470.3" r="6.5"/><circle cx="496.1" cy="202.8" r="6.5"/><circle cx="627.8" cy="53.2" r="6.5"/></g>
+  <g fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><circle cx="556.5" cy="344.7" r="5"/></g>
+<g paint-order="stroke" stroke="var(--surface)" stroke-width="4.5" stroke-linejoin="round">
+    <text x="458" y="475" font-size="14.5" font-weight="700" fill="var(--ink)">① 시내산</text>
+    <text x="458" y="494" font-size="12.5" font-weight="400" fill="var(--ink-soft)">1:1~10:10</text>
+    <text x="452" y="199" text-anchor="end" font-size="14.5" font-weight="700" fill="var(--ink)">② 가데스바네아</text>
+    <text x="452" y="218" text-anchor="end" font-size="12.5" font-weight="400" fill="var(--ink-soft)">바란 광야. 물샘이 있던 곳</text>
+    <text x="452" y="237" text-anchor="end" font-size="12.5" font-weight="400" fill="var(--ink-soft)">13장~20:13 · 38년을 맴돎</text>
+    <text x="641" y="55" font-size="14.5" font-weight="700" fill="var(--ink)">③ 모압 평지</text>
+    <text x="641" y="74" font-size="12.5" font-weight="400" fill="var(--ink-soft)">25~36장 · 요단강 동편</text>
+    <text x="547" y="363" text-anchor="end" font-size="14.5" font-weight="700" fill="var(--ink)">에시온게벨</text>
+    <text x="505" y="430" font-size="12.5" font-weight="400" fill="var(--ink-soft)">하세롯</text>
+    <text x="561" y="95" text-anchor="end" font-size="12.5" font-weight="400" fill="var(--ink-soft)">헤브론 · 에스골</text>
+    <text x="599" y="42" text-anchor="end" font-size="12.5" font-weight="400" fill="var(--ink-soft)">여리고</text>
+  </g>
+  <g transform="translate(572,388)">
+    <rect x="0" y="0" width="316" height="100" rx="10" fill="var(--surface)" opacity=".92"/>
+    <path d="M14,22 L44,22" stroke="var(--warn)" stroke-width="4.5"/><text x="54" y="27" font-size="13" fill="var(--ink)">출애굽 1세대 (시내산 → 가데스)</text>
+    <path d="M14,50 L44,50" stroke="var(--warn)" stroke-width="4.5" stroke-dasharray="8 5"/><text x="54" y="55" font-size="13" fill="var(--ink)">광야 2세대 (에돔을 돌아 모압으로)</text>
+    <path d="M14,78 L44,78" stroke="var(--accent)" stroke-width="3" stroke-dasharray="3 6"/><text x="54" y="83" font-size="13" fill="var(--ink)">정탐꾼 12명, 40일 (13장)</text>
+  </g>
+  <g transform="translate(40,528)" fill="var(--ink-soft)" font-size="12">
+    <rect x="0" y="0" width="113.8" height="5" fill="var(--surface)" stroke="var(--ink-soft)" stroke-width="1"/>
+    <rect x="0" y="0" width="56.9" height="5" fill="var(--ink-soft)"/>
+    <text x="0" y="19">0</text><text x="113.8" y="19" text-anchor="middle">100 km</text>
+  </g>
+  <g transform="translate(862,46)" stroke="var(--ink-soft)" fill="var(--ink-soft)">
+    <line x1="0" y1="22" x2="0" y2="-12" stroke-width="2"/><path d="M0,-18 L6,-6 L-6,-6 Z" stroke="none"/>
+    <text x="0" y="38" font-size="13" font-weight="700" text-anchor="middle" stroke="none" paint-order="stroke">N</text>
+  </g>
+    </svg>
+    <figcaption>그림 9. 민수기의 세 지점. 가데스바네아(아인 엘쿠데이라트)와 하세롯, 에돔을 돌아간 길은 전통적인 위치입니다. 가데스 옆의 꼬인 선은 38년 동안 그 주변을 맴돈 것을 나타냅니다.</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-labelledby="f10t">
+      <title id="f10t">민수기 36장의 구조 — 시내산 1장~10장 10절, 가데스바네아 10장 11절~20장 13절, 요단 동편으로 20장 14절~24장, 모압 평지 25~36장</title>
+      <rect width="900" height="300" fill="var(--surface)"/>
+      <!-- 1장 = 22px, x0 = 54 -->
+      <rect x="54" y="80" width="220" height="44" rx="6" fill="var(--accent)" opacity=".85"/>
+      <text x="164" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">① 시내산 아래</text>
+      <rect x="274" y="80" width="220" height="44" fill="var(--warn)" opacity=".85"/>
+      <text x="384" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">② 가데스바네아</text>
+      <rect x="494" y="80" width="88" height="44" fill="var(--warn)" opacity=".45"/>
+      <text x="538" y="107" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">요단 동편으로</text>
+      <rect x="582" y="80" width="264" height="44" rx="6" fill="var(--blue)" opacity=".85"/>
+      <text x="714" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="var(--surface)">③ 모압 평지</text>
+      <g font-size="11.5" fill="var(--ink-soft)" text-anchor="middle">
+        <text x="54" y="146">1장</text><text x="274" y="146">10:11</text><text x="494" y="146">20:14</text><text x="582" y="146">25장</text><text x="846" y="146">36장</text>
+      </g>
+      <g font-size="12.5" fill="var(--ink)">
+        <text x="60" y="180">· 두 번째 유월절</text><text x="60" y="200">· 인구 조사(계수)</text><text x="60" y="220">· 이동 작전(구름 · 나팔)</text>
+        <text x="280" y="180">· 정탐꾼 12명</text><text x="280" y="200">· "메뚜기 같으니"</text><text x="280" y="220">· 38년 동안 맴돎</text>
+        <text x="500" y="180">· 에돔이 길을 막음</text><text x="500" y="200">· 아모리 정복</text><text x="500" y="220">· 발람의 축복</text>
+        <text x="660" y="180">· 바알브올 사건</text><text x="660" y="200">· 모세의 마지막 설교(신명기)</text><text x="660" y="220">· 두 지파 반이 요단 동편 차지</text>
+      </g>
+      <text x="164" y="60" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">출애굽 1세대</text>
+      <text x="714" y="60" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--blue)">광야 2세대</text>
+      <text x="450" y="272" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">칸의 길이는 장의 수에 비례합니다. 바알브올 사건(25장)부터를 모압 평지의 이야기로 묶었습니다(강의).</text>
+    </svg>
+    <figcaption>그림 10. 민수기 36장의 구조. 세 지점에서 각각 세 가지 일이 일어납니다.</figcaption>
+  </figure>
+</section>
+
+<!-- ══════════ 시내산 아래 ══════════ -->
+<section id="s15">
+  <h2 class="sec"><span class="num">15</span>첫 번째 지점 — 시내산 아래</h2>
+  <p class="sec-lead">민수기를 펴도 이스라엘은 아직 시내산 아래에 있습니다. 앞에서 본 것처럼 출애굽기 끝부분과 민수기 앞부분은 시간이 겹칩니다. <span class="ts">189 · 02:33</span></p>
+
+  <h3>시내산 아래에서 한 세 가지 <span class="ts">189 · 04:00</span></h3>
+  <div class="lie">
+    <div class="l" style="border-top-color:var(--accent)"><div class="n" style="color:var(--accent)">하나</div><b>두 번째 유월절</b><span>첫 번째 유월절은 애굽에서 지켰습니다. 두 번째를 지켰다는 것은 출애굽한 지 만 1년이 되었다는 뜻입니다. 시간이 겹치는 증거입니다. (9장)</span></div>
+    <div class="l" style="border-top-color:var(--accent)"><div class="n" style="color:var(--accent)">둘</div><b>계수</b><span>20세 이상으로 싸움에 나갈 만한 모든 사람의 수를 셉니다. (1장)</span></div>
+    <div class="l" style="border-top-color:var(--accent)"><div class="n" style="color:var(--accent)">셋</div><b>이동 작전</b><span>250만 명이 그냥 움직일 수는 없습니다. 구름과 나팔 신호로 행진을 맞춥니다. (9:15~10:10)</span></div>
+  </div>
+
+  <h3>1장이 먼저일까, 9장이 먼저일까 <span class="ts">189 · 04:50</span></h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:20%">본문</th><th style="width:36%">날짜</th><th>일어난 일</th></tr></thead>
+    <tbody>
+      <tr><td>민수기 1:1</td><td>애굽에서 나온 후 <b>둘째 해 둘째 달</b> 첫째 날</td><td>인구 조사 명령</td></tr>
+      <tr><td>민수기 9:1</td><td>애굽에서 나온 후 <b>둘째 해 첫째 달</b></td><td>유월절을 지키라는 명령</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>시간으로는 9장이 먼저입니다. 그러나 책 이름이 "민수기"이니 <b>백성의 수를 센 일</b>을 맨 앞에 적었습니다. 우리가 시간 순서로 정리하면 <b>유월절 → 계수 → 이동 작전</b>입니다. <span class="ts">189 · 06:08</span></p>
+  <p>1~8장에는 각 지파의 수를 세는 이야기, 나실인의 법, 레위인을 어떻게 할지 같은 내용이 정리되어 있습니다. 9장 15절부터는 길을 안내하는 구름이 나오고, 10장 1절에는 "나팔 신호"라는 제목이 붙어 있습니다. 시내산 아래의 이야기는 <b>10장 10절까지</b>입니다. <span class="ts">189 · 07:53</span></p>
+  <div class="note">
+    <strong>이 그림을 가지고 읽어야 한다 <span class="ts">189 · 08:00</span></strong>
+    목사님은 이런 구조를 먼저 머리에 그리고 읽으라고 말합니다. 그러면 "이 이야기를 왜 여기 적어 놨지?" 하는 고민이 정리되고, 중간에 이해하기 어려운 대목도 잘 읽힙니다.
+  </div>
+</section>
+
+<!-- ══════════ 가데스바네아 ══════════ -->
+<section id="s16">
+  <h2 class="sec"><span class="num">16</span>두 번째 지점 — 가데스바네아</h2>
+  <p class="sec-lead">10장 11절, 둘째 해 둘째 달 20일에 구름이 성막에서 떠오릅니다. 드디어 출발입니다. <span class="ts">189 · 08:16</span></p>
+
+  <h3>바란 광야, 가데스바네아 <span class="ts">189 · 08:34</span></h3>
+  <p>목표 지점은 <b>바란 광야</b>입니다. 바란 광야는 넓은 지역을 가리키고, <b>가데스바네아</b>는 그 안의 중심 지점을 가리킵니다. 가는 길에 11장에서는 다베라에서 불평하다 불이 나고, 12장에서는 모세가 구스 여자를 아내로 맞은 일로 미리암이 벌을 받습니다. 12장 16절, 백성은 하세롯을 떠나 바란 광야에 진을 칩니다. <span class="ts">189 · 08:57</span></p>
+
+  <h3>정탐꾼 열두 명 — 13장 <span class="ts">189 · 09:29</span></h3>
+  <p>민수기가 정말 하고 싶은 이야기가 여기서부터입니다. 가데스바네아에서 정탐꾼 열두 명이 가나안으로 들어갑니다. 40일 뒤 돌아올 때 그들은 포도송이 하나를 <b>두 사람이 막대기에 꿰어 메고</b> 옵니다(13:23). 그만큼 그 땅은 젖과 꿀이 흐르는 땅이었습니다.</p>
+  <div class="verse">
+    모세에게 보고하여 이르되 당신이 우리를 보낸 땅에 간즉 과연 그 땅에 젖과 꿀이 흐르는데 이것은 그 땅의 과일이니이다 그러나 그 땅 거주민은 강하고 성읍은 견고하고 심히 클 뿐 아니라 거기서 아낙 자손을 보았으며
+    <span class="ref">민수기 13:27~28</span>
+  </div>
+  <p><b>"그러나"</b>가 문제였습니다. 젖과 꿀이 흐르지만 그 땅은 비어 있지 않았습니다. 남방에는 아말렉, 산지에는 헷·여부스·아모리, 해변과 요단 가에는 가나안 족속이 살았습니다(13:29). "그러나"라는 말이 나오는 순간 백성은 이미 술렁이기 시작했습니다. <span class="ts">189 · 10:41</span></p>
+  <p>갈렙은 백성을 조용히 시키고 "우리가 곧 올라가서 그 땅을 취하자. 능히 이기리라" 합니다. 그러나 함께 갔던 사람들은 그 땅을 <b>악평</b>(나쁘게 말함)합니다. <span class="ts">189 · 11:07</span></p>
+  <div class="verse">
+    거기서 네피림 후손인 아낙 자손의 거인들을 보았나니 우리는 스스로 보기에도 메뚜기 같으니 그들이 보기에도 그와 같았을 것이니라
+    <span class="ref">민수기 13:33</span>
+  </div>
+  <p>창세기 6장에 나온 <b>네피림</b>의 후손이 강력한 성을 쌓고 살고 있습니다. 목사님은 이 모습이 가인의 후손들이 쌓았던 성과 문명 사회와 닮았다고 말합니다. 견고한 세상을 보는 순간, 백성은 "하나님이 약속하신 땅은 맞지만 우리는 못 간다"고 결론 내립니다. <span class="ts">189 · 12:13</span></p>
+
+  <h3>여기서 포기하면 <span class="ts">189 · 12:42</span></h3>
+  <p>하나님은 아브라함에게 약속하셨고, 400년이 넘게 지났고, 애굽에서 건져 시내산까지 데려오셨고, 이제 가데스바네아까지 왔습니다. 여기서 가나안은 가까운 거리입니다. 여기서 포기하면 아브라함에게 하신 약속이 이루어지지 못하는 상황이 됩니다.</p>
+  <div class="note">
+    <strong>배경 지식 — 열하룻길</strong>
+    신명기 1장 2절은 "호렙산에서 세일산을 지나 가데스 바네아까지 열하룻길이었더라"라고 적습니다. 열하루면 갈 길을 이스라엘은 40년에 걸쳐 갔습니다.
+  </div>
+
+  <h3>"애굽으로 돌아가자" — 14장 <span class="ts">189 · 13:35</span></h3>
+  <p>온 회중이 밤새도록 통곡하며 모세와 아론을 원망합니다. "우리가 애굽 땅에서 죽었거나 이 광야에서 죽었으면 좋았을 것을! 애굽으로 돌아가는 것이 낫지 않으냐?" 말만 한 것이 아닙니다. "우리가 한 지휘관을 세우고 애굽으로 돌아가자"(14:4) 하며 구체적으로 돌아갈 계획까지 세웁니다.</p>
+
+  <h3>여호수아와 갈렙, 그리고 모세의 기도 <span class="ts">189 · 17:02</span></h3>
+  <p>여호수아와 갈렙은 옷을 찢으며 말합니다. "우리가 두루 다니며 정탐한 땅은 심히 아름다운 땅이라. 여호와께서 우리를 기뻐하시면 우리를 그 땅으로 인도하여 들이시고 그 땅을 우리에게 주시리라. <b>다만 여호와를 거역하지는 말라</b>"(14:7~9).</p>
+  <p>하나님은 "이 백성이 어느 때까지 나를 멸시하겠느냐" 하시며, 그들을 치고 모세로 더 크고 강한 나라를 만들겠다고 하십니다(14:11~12). 모세는 하나님과 논쟁하듯 기도합니다. "주께서 이 백성을 하나같이 죽이시면, 여러 나라가 여호와께서 맹세한 땅에 인도할 능력이 없어서 광야에서 죽였다고 할 것입니다"(14:15~16). 함께 데리고 가 달라는 기도입니다. <span class="ts">189 · 18:04</span></p>
+
+  <h3>40일이 40년으로 <span class="ts">189 · 18:41</span></h3>
+  <p>하나님은 여호수아와 갈렙 말고는 아무도 그 땅에 들어가지 못한다고 하십니다(14:30). 그들의 시체는 광야에 엎드러지고, 자녀들은 40년 동안 광야에서 방황하게 됩니다.</p>
+  <div class="verse">
+    너희가 그 땅을 정탐한 날 수인 사십 일의 하루를 일 년으로 쳐서 그 사십 년간 너희가 너희의 죄악을 담당할지니 너희는 그제서야 내가 싫어하면 어떻게 되는지를 알리라 하셨다 하라
+    <span class="ref">민수기 14:34</span>
+  </div>
+  <p>이것이 <b>40년 광야의 비밀</b>입니다. 백성은 그 뒤에도 하나님의 말씀을 어기고 억지로 올라갔다가 패합니다(14:40~45). <span class="ts">189 · 22:16</span></p>
+</section>
+
+<!-- ══════════ 메뚜기 · 먹다 죽는 ══════════ -->
+<section id="s17">
+  <h2 class="sec"><span class="num">17</span>메뚜기 신앙과 먹다 죽는 인생</h2>
+  <p class="sec-lead">목사님은 가데스바네아 사건에서 우리가 조심해야 할 것 두 가지를 꺼냅니다. <span class="ts">189 · 22:24</span></p>
+
+  <div class="lie">
+    <div class="l"><div class="n">조심할 것 ①</div><b>메뚜기 신앙</b><span>세상 앞에 서면 언제나 나는 작다고 생각하는 신앙입니다.</span></div>
+    <div class="l"><div class="n">조심할 것 ②</div><b>먹다 죽는 인생</b><span>정체성과 사명을 잃고 먹고사는 일로 끝나는 인생입니다.</span></div>
+  </div>
+
+  <h3>① 세상은 언제나 커 보인다 <span class="ts">189 · 14:15</span></h3>
+  <div class="quote">"세상은 언제나 커 보입니다. 세상은 언제나 견고해 보입니다. 하나님의 나라는 작은 자들의 나라입니다."<span class="who">189 · 14:15</span></div>
+  <p>하나님의 나라는 세상 나라를 못 이길 것처럼 보입니다. 그러나 그 작은 자들이 결국 로마를 무너뜨렸습니다. 하나님의 약속과 믿음의 눈으로 보지 못하면 우리는 언제나 작고, 언제나 메뚜기이고, 세상을 절대 이길 수 없습니다.</p>
+  <p>예수님은 "세상에서는 너희가 환난을 당하나 담대하라. 내가 세상을 이기었노라"(요 16:33) 하셨습니다. 목사님은 이 말씀이 논리로는 모순이라고 말합니다. 예수님이 세상을 이기셨다면 제자들은 환난을 당하지 않아야 맞기 때문입니다. 그 모순을 넘어서는 힘이 <b>믿음</b>입니다. "세상을 이기는 승리는 이것이니 우리의 믿음이니라"(요일 5:4). <span class="ts">189 · 15:02</span></p>
+
+  <h3>본 것도 많고 아는 것도 많았는데 <span class="ts">189 · 15:37</span></h3>
+  <p>이스라엘은 믿음의 증거를 많이 가지고 있었습니다. 열 가지 재앙, 홍해에 애굽 군대가 잠기는 모습, 구름기둥과 불기둥, 만나와 메추라기, 반석에서 터진 물. 시내산에서는 모세의 얼굴에 빛나는 영광과 두 돌판도 보았습니다. 아브라함·이삭·야곱에게 하신 약속도 다 알고 있었습니다.</p>
+  <p>그런데 반대편에 거인들이 서 있는 현실 앞에서, 본 것과 아는 것이 힘없이 무너졌습니다. 왜일까요? <b>믿음과 결부시키지 않았기 때문</b>입니다. 내가 아는 성경 내용이 내 삶의 실제가 되도록 믿음과 묶지 않으니, 믿음의 힘이 전혀 나타나지 않습니다. <span class="ts">189 · 16:37</span></p>
+  <div class="verse">
+    그러나 들은 바 그 말씀이 그들에게 유익하지 못한 것은 듣는 자가 믿음과 결부시키지 아니함이라
+    <span class="ref">히브리서 4:2 (배경 지식 — 강의의 표현과 같은 구절)</span>
+  </div>
+
+  <h3>② 38년 동안 물샘 주변을 맴돌다 <span class="ts">189 · 19:20</span></h3>
+  <p>가데스바네아에는 <b>물샘</b>이 있었습니다. 출애굽 1세대는 그 뒤 38년 동안 이 물샘을 중심으로 주변을 맴돌며 삽니다. 민수기 13장부터 20장 13절까지가 그 이야기입니다. 먹고살 만은 했습니다. 하나님이 징계로 그 자리에서 다 죽이신 것이 아닙니다. "그냥 거기서 먹고 살다가 광야에서 끝나라" 하신 것입니다. 목사님은 이것이 하나님이 함부로 휘두르신 폭력이 아니라고 말합니다. 하나님 앞에서 정체성과 사명을 잃어버린 사람은 결국 먹다가 죽는 것으로 끝납니다. <span class="ts">189 · 19:36</span></p>
+
+  <h3>잘 먹고 잘 물려주면 성공일까 <span class="ts">189 · 20:29</span></h3>
+  <div class="verse">
+    그들은 이 세상에서 그들의 분깃을 받았고 주의 재물로 그들의 배를 채우니 그들은 자녀로 만족하고 그들의 남은 산업을 그들의 어린 아이들에게 물려 주는 자니이다
+    <span class="ref">시편 17:14</span>
+  </div>
+  <p>잘 먹고, 재산을 늘리고, 자녀를 잘 키우고, 남은 재산을 물려주면 잘 산 것 아닐까요? 시편은 이것을 "세상 사람들"의 모습으로 그립니다. 하나님은 그 목적으로 우리를 부르지도, 짓지도 않으셨습니다. 하나님을 떠난 사람들은 그것을 위해 삽니다. 문제는 <b>하나님 나라 백성조차</b> 그것을 위해 산다는 것입니다. "하나님, 힘 있으시니 제 사업 좀 잘되게 해 주세요. 제 자식 좋은 데 보내 주세요." 그것도 하나님이 주시는 복입니다. 그러나 그것이 하나님 자체는 아니고, 하나님 백성이 사는 최종 목적도 아닙니다. <span class="ts">189 · 21:15</span></p>
+
+  <h3>"성공하면 헌신하겠습니다" <span class="ts">189 · 22:33</span></h3>
+  <p>목사님은 선교 단체를 이끄는 한 목사님의 이야기를 전합니다. 선교의 소명을 받고 훈련을 받은 많은 사람이 "사업에 성공하면 반드시 선교에 이렇게 헌신하겠습니다"라고 다짐했습니다. 그 약속을 다 모으면 10층짜리 건물을 사고도 남을 것이라고 합니다. 그런데 전제가 모두 "내가 돈 벌면"입니다. 삶의 목적이 바뀌지 않으면 어렵습니다.</p>
+
+  <h3>믿음 없으면 인생은 다 두렵다 <span class="ts">189 · 23:33</span></h3>
+  <p>삶의 이유가 하나님께로 오지 않으면 다 두렵습니다. 사람들은 주식에서 조금 성공하면, 아파트값이 오를 때 2억쯤 남기면 두려움이 사라질 거라고 생각합니다. 목사님은 단호하게 말합니다.</p>
+  <div class="quote">"어차피 믿음 없으면 인생은 다 두렵다."<span class="who">189 · 24:05</span></div>
+  <p>자녀를 키우는 일도 두렵습니다. 목사님은 개척 시절, 초등학교 1학년 딸들을 혼자 학교에 걸어 보내기가 두려웠던 이야기를 합니다. 우리 삶의 환경은 두려움으로 가득합니다. 하나님의 부르심에 응답하지 않고 소극적으로 살면, 결국 먹다가 죽는 인생으로 끝납니다. <span class="ts">189 · 24:13</span></p>
+
+  <h3>그 땅에 남겨 두신 이유 <span class="ts">189 · 26:03</span></h3>
+  <p>"너희는 먼저 그의 나라와 그의 의를 구하라"(마 6:33). 하나님 나라는 이미 우리 가운데 임했습니다. 그 나라를 살아 내어 하나님 나라가 지금 눈에 보이게 하는 것, 교회와 성도로서 그렇게 사는 것이 하나님이 우리를 이 땅에 남겨 두신 이유입니다. 이것이 분명하지 않으면 날마다 사는 이유가 흔들리고, 경제적으로 조금만 어려워도 두려움이 찾아옵니다. <span class="ts">189 · 26:14</span></p>
+</section>
+
+<!-- ══════════ 가데스를 떠나 ══════════ -->
+<section id="s18">
+  <h2 class="sec"><span class="num">18</span>가데스를 떠나 — 에돔, 아모리, 발람</h2>
+  <p class="sec-lead">20장 14절부터 이스라엘은 약속의 땅으로 다시 움직일 준비를 합니다. 38년이 지나 출애굽 1세대는 광야에서 다 쓰러졌습니다. 이제 <b>출애굽 2세대</b>의 때입니다. <span class="ts">189 · 27:12</span></p>
+
+  <h3>에돔이 길을 막다 <span class="ts">189 · 27:38</span></h3>
+  <p>모세는 가데스에서 에돔 왕에게 사신을 보냅니다. "당신의 형제 이스라엘이 말합니다. 우리가 밭이나 포도원으로 지나가지 않고 우물물도 마시지 않고 왕의 큰길로만 지나가겠습니다"(20:14~17). 에돔은 길을 양보하지 않습니다. 하나님은 이스라엘을 바로 올려 보내지 않으시고, 에돔 땅을 빙 돌아 올라가게 하십니다. 돌아가는 길 때문에 백성은 또 원망하고, 불뱀 사건(21장)이 일어납니다. <span class="ts">189 · 29:45</span></p>
+
+  <h3>선택받지 못한 자도 잘 산다 <span class="ts">189 · 28:26</span></h3>
+  <p><b>에돔</b>은 야곱의 형 <b>에서</b>의 후손입니다. 선택받지 못한 쪽입니다. 그런데 에돔은 민족을 이루어 잘 살았습니다. 선택받은 야곱의 후손이 애굽에서 종살이할 때, 에돔은 바위산에 성을 쌓고 왕궁을 짓고 "누구도 우리를 넘보지 못한다"고 교만할 만큼 탄탄하게 살았습니다.</p>
+  <div class="quote">"선택 안 받은 자도 일반 은총 안에서 잘 살아요."<span class="who">189 · 29:22</span></div>
+  <p>그러니 헷갈리지 말라고 목사님은 말합니다. 하나님을 안 믿어도 잘 살 수 있습니다. 예수를 믿어도 고난이 있고, 안 믿어도 잘 삽니다. 여기에는 정해진 규칙이 없습니다. 다만 에돔은 하나님의 주권 앞에 전혀 굽히지 않았습니다. <span class="ts">189 · 29:29</span></p>
+  <div class="note">
+    <strong>배경 지식 — 일반 은총</strong>
+    하나님이 믿는 사람과 믿지 않는 사람 모두에게 베푸시는 은혜를 <b>일반 은총</b>이라고 합니다. 해와 비, 건강, 재능, 사회 질서 같은 것입니다. 구원으로 이끄는 은혜는 <b>특별 은총</b>이라고 부릅니다.
+  </div>
+
+  <h3>요단 동편의 네 민족 <span class="ts">189 · 30:27</span></h3>
+  <p>21장 21절, 이스라엘은 아모리 왕 시혼에게도 사자를 보내 지나가게 해 달라고 합니다. 목사님은 지도 위에 <b>아래에서 위로</b> 네 민족을 써 보게 합니다.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:22%">민족</th><th style="width:30%">누구의 후손</th><th>이스라엘과의 관계</th></tr></thead>
+    <tbody>
+      <tr><td><b>에돔</b> (맨 아래)</td><td>에서</td><td>야곱의 형제 민족. 길을 내주지 않음</td></tr>
+      <tr><td><b>모압</b></td><td>롯과 큰딸</td><td>아브라함의 조카 롯에게서 나온 민족. 발락이 발람을 부름</td></tr>
+      <tr><td><b>암몬</b></td><td>롯과 작은딸</td><td>모압과 함께 롯에게서 나온 민족</td></tr>
+      <tr><td><b>아모리</b> (위쪽에 길게)</td><td>가나안 족속</td><td>약속의 땅으로 가려면 반드시 지나야 하는 곳. 시혼을 이기고 요단 동편을 얻음</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>저주하러 왔다가 축복한 발람 — 22~24장 <span class="ts">189 · 31:11</span></h3>
+  <p>모압 왕 <b>발락</b>은 선지자 <b>발람</b>을 불러 이스라엘을 저주하게 합니다. 발람은 돈을 받고 와서 세 번이나 저주하려 합니다. 가는 길에는 나귀까지 나서서 막습니다. 그런데 입을 열 때마다 저주가 아니라 <b>축복</b>이 나옵니다.</p>
+  <div class="verse">
+    하나님이 저주하지 않으신 자를 내가 어찌 저주하며 여호와께서 꾸짖지 않으신 자를 내가 어찌 꾸짖으랴 … 이 백성은 홀로 살 것이라 그를 여러 민족 중의 하나로 여기지 않으리로다 … 나는 의인의 죽음을 죽기 원하며 나의 종말이 그와 같기를 바라노라
+    <span class="ref">민수기 23:8~10</span>
+  </div>
+  <p>발람은 자기 마지막이 이스라엘 같기를 바랍니다. 두 번째 축복에서는 이렇게 말합니다. "하나님은 사람이 아니시니 거짓말을 하지 않으시고 인생이 아니시니 후회가 없으시도다"(23:19). "야곱의 허물을 보지 아니하시며 이스라엘의 반역을 보지 아니하시는도다. 여호와 그들의 하나님이 그들과 함께 계시니"(23:21). <span class="ts">189 · 32:57</span></p>
+  <div class="verse">
+    내가 그를 보아도 이 때의 일이 아니며 내가 그를 바라보아도 가까운 일이 아니로다 한 별이 야곱에게서 나오며 한 규가 이스라엘에서 일어나서 모압을 이쪽에서 저쪽까지 쳐서 무찌르고 또 셋의 자식들을 다 멸하리로다
+    <span class="ref">민수기 24:17</span>
+  </div>
+  <p>"가까운 일이 아니다", 먼 미래의 일입니다. <b>한 별, 한 규</b>(왕이 손에 드는 지팡이)는 가까이는 다윗을, 멀리는 메시아를 가리키는 예언으로 봅니다. 야곱이 유다 지파를 축복할 때도 "규"라는 말이 나옵니다(창 49:10). <span class="ts">189 · 34:00</span></p>
+</section>
+
+<!-- ══════════ 모압 평지 ══════════ -->
+<section id="s19">
+  <h2 class="sec"><span class="num">19</span>세 번째 지점 — 모압 평지</h2>
+  <p class="sec-lead">에시온게벨로 내려갔다가 에돔과 모압을 빙 돌아 요단강 동편 <b>모압 평지</b>에 도착합니다. 25~36장이 모압 평지의 이야기입니다. 여기서도 세 가지 일이 일어납니다. <span class="ts">189 · 35:20</span></p>
+
+  <h3>① 바알브올 사건 — 25장 <span class="ts">189 · 36:13</span></h3>
+  <p>발람의 저주는 실패했습니다. 그런데 31장 16절에 "발람의 꾀"라는 말이 나옵니다. 25장과 이어 보면 발람의 꾀는 이것이었습니다. 저주할 수 없으니 <b>죄를 짓게 만들자.</b> 이스라엘이 싯딤에 머물 때 모압 여자들과 음행하게 한 것입니다.</p>
+  <p>가나안 땅에는 이미 바알과 아세라를 섬기는 종교가 퍼져 있었습니다. 그 제사에는 신전에 속한 여자들이 있었고, 제사는 집단적인 성적 타락으로 이루어졌습니다. 목사님은 묻습니다. 광야에서 40년 가까이 함께 걸어온 여자들과, 처음 보는 곱게 꾸민 여자들 가운데 누가 더 예뻐 보였을까요? 이스라엘 남자들은 또다시 <b>눈에 보기 좋은 대로</b> 따라갔습니다. 지난 시간에 본 "하나님의 아들들"과 같은 모습입니다. 그 결과 염병(전염병)이 돌았습니다. <span class="ts">189 · 37:30</span></p>
+  <div class="verse">
+    그러므로 말하라 내가 그에게 내 평화의 언약을 주리니 그와 그의 후손에게 영원한 제사장 직분의 언약이라 그가 그의 하나님을 위하여 질투하여 이스라엘 자손을 위하여 속죄하였음이니라
+    <span class="ref">민수기 25:12~13</span>
+  </div>
+  <p>아론의 손자 <b>비느하스</b>는 음행하는 사람들을 심판했고, 영원한 제사장 직분의 언약을 받습니다. 이스라엘 가운데는 하나님을 떠나 자기 욕망대로 살려는 마음이 끊임없이 있었습니다. <span class="ts">189 · 39:09</span></p>
+
+  <h3>② 모세의 마지막 무대 — 신명기 설교 <span class="ts">189 · 39:30</span></h3>
+  <p>모세는 약속의 땅에 들어가지 못합니다. 직접적인 이유는 므리바에서 지팡이로 반석을 친 일입니다(민 20장). 목사님은 신학적인 이유도 설명합니다.</p>
+  <div class="grid">
+    <div class="card"><h4 style="color:var(--ink-soft)">모세</h4><p style="margin:0"><b>율법의 대표</b>. 약속의 땅은 율법으로 들어가는 곳이 아닙니다.</p></div>
+    <div class="card"><h4 style="color:var(--accent)">여호수아</h4><p style="margin:0">이름의 발음이 <b>예수</b>와 같습니다. 약속의 땅은 <b>믿음으로</b> 들어갑니다.</p></div>
+  </div>
+  <p>신약에서도 약속의 땅에 들어가는 길은 오직 예수 그리스도를 믿는 믿음입니다. 광야에서도 믿음 없는 사람들은 다 죽었습니다. 하나님 나라의 영광은 믿음을 통해 들어간다는 것을 보여 줍니다. <span class="ts">189 · 40:05</span></p>
+  <div class="note">
+    <strong>배경 지식 — 여호수아와 예수</strong>
+    히브리어 "예호슈아"(여호수아)는 "여호와는 구원이시다"라는 뜻입니다. 이 이름을 헬라어로 옮긴 것이 "이에수스", 곧 예수입니다.
+  </div>
+
+  <p>모세는 들어가고 싶었습니다. 하나님께 들어가게 해 달라고 간청했지만 하나님은 허락하지 않으셨습니다. 모압 평지에 앉아 있는 사람들은 <b>출애굽 2세대와 3세대</b>입니다. 모세는 가데스에서 한 번 실패한 경험이 있었습니다. 그래서 이들에게 하나님의 법을 다시 설명해 주고 싶었습니다. 그것이 <b>신명기</b>입니다. 신명기는 설교입니다. <span class="ts">189 · 40:41</span></p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:24%">신명기 설교</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>앞부분</td><td>하나님이 여기까지 어떻게 인도하셨는지, 역사에 어떻게 개입하셨는지</td></tr>
+      <tr><td>가운데</td><td>레위기에 나타난 하나님의 법을 다시 설명함. "그 땅에 들어가서 이렇게 살아야 한다"</td></tr>
+      <tr><td>뒷부분</td><td>말씀대로 살면 복(<b>그리심산</b>), 말씀대로 살지 않으면 저주(<b>에발산</b>). 순종을 선택하라고 촉구함</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>목사님은 설교를 마무리할 때 늘 "말씀대로 살면 복이 있고, 말씀대로 살지 않으면 심판이 있다"며 선택을 던진다고 말합니다. 모세도 그렇게 했습니다. 이것이 모세의 <b>고별 설교</b>입니다. 이 설교를 마치고 모세는 죽습니다. 모세의 시신은 발견되지 않습니다. 목사님은 시신이 남았다면 백성이 모세를 우상으로 삼았을 것이라고 봅니다. 신명기는 다음 시간에 자세히 봅니다. <span class="ts">189 · 41:52</span></p>
+
+  <h3>③ 두 지파 반이 요단 동편을 차지하다 — 32장 <span class="ts">189 · 42:49</span></h3>
+  <p>르우벤 지파, 갓 지파, 므낫세 반 지파는 "요단을 건너가지 않고 여기 이 땅을 차지하겠습니다"라고 합니다. 요단 동편 땅에 만족한 것입니다. 모세는 땅을 주되 조건을 붙입니다. 약속의 땅에 들어갈 때 전쟁에서 <b>맨 앞에 서서</b> 함께 싸우라는 것입니다. 그들이 그렇게 하겠다고 약속하고 요단 동편을 차지합니다. <span class="ts">189 · 43:15</span></p>
+</section>
+
+<!-- ══════════ 정리 ══════════ -->
+<section id="s20">
+  <h2 class="sec"><span class="num">20</span>정리 — 하나님이 다스리시는 나라</h2>
+  <p class="sec-lead">교재 82쪽으로 오늘을 정리합니다. <span class="ts">189 · 43:35</span></p>
+
+  <div class="note gold">
+    <strong>교재 82쪽 요약</strong>
+    하나님은 창조주로서 왕이시고 온 세상을 다스리셔야 합니다. 그런데 이 왕권에 도전하는 힘 있는 자들이 생겨났습니다. 그들이 왕이 되어 흘러가는 인류 역사 속에서, 하나님은 당신의 나라 하나를 세우기로 하셨습니다. 그 나라가 이스라엘입니다. 하나님은 아브라함을 부르시고, 이삭과 야곱을 거쳐 열두 지파를 만드셨습니다. 출애굽기에 와 보니 그들은 250만 명의 <b>국민</b>이 되어 있었습니다. 역설적이게도 노예 상태였습니다. 하나님은 "너희는 세상의 노예가 아니라 내 백성이다"라는 것을 구원으로 보여 주셨습니다. 그리고 그 백성을 다스리기 위해 <b>법</b>을 주셨습니다.
+  </div>
+
+  <h3>신본정치 — 주권이 하나님께 있는 나라 <span class="ts">189 · 45:02</span></h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:26%"></th><th>대한민국</th><th>하나님의 나라</th></tr></thead>
+    <tbody>
+      <tr><td>주권은 누구에게</td><td>국민</td><td><b>하나님</b> — <b>신본정치</b>(하나님이 다스리시는 정치)</td></tr>
+      <tr><td>세상의 생각</td><td colspan="2">신 아래 있는 것은 어둠 속에 있는 것이다. 신 없이 사람이 스스로 신이 되어 마음껏 사는 세상이 가장 좋다. 양심의 가책도, 신적 존재도 싫다. <span class="ts">189 · 45:21</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>하나님은 현실이셨습니다. 이스라엘은 실제로 존재하는 <b>유형 국가</b>(눈에 보이는 나라)였고, 나라가 유지되려면 법이 있어야 했습니다. <span class="ts">189 · 44:44</span></p>
+
+  <h3>싸워서 얻는 땅 <span class="ts">189 · 45:48</span></h3>
+  <p>가나안은 정탐하고, 작전을 짜고, 싸워야 얻을 수 있는 땅이었습니다. 오늘 하나님 나라를 넓혀 가는 일도 그냥 되지 않습니다. 하나님의 법대로 방법을 연구해야 합니다. 어떻게 하나님 말씀대로 살아갈지, 교회가 어떻게 세워져야 세상이 하나님 나라의 영광을 보고 교회로 돌아올지 고민해야 합니다.</p>
+  <p>예전에는 세상이 교회를 부러워했습니다. 목사님의 어머니도 교회에 다니시기 전에 "너희는 술도 안 먹고 교회 가서 뭐 하냐"고 하셨습니다. 세상은 교회가 서로 사랑하는 모습을 부러워했습니다. 지금은 "싸우려면 예배당 가서 싸워라"라는 말을 듣습니다. 세상이 교회의 탐욕을 알아 버렸습니다. 구원도 받고 이 세상의 복도 다 받으려 하기 때문입니다. 예수님은 "너희가 서로 사랑하면 이로써 모든 사람이 너희가 내 제자인 줄 알리라"(요 13:35) 하셨습니다. <span class="ts">189 · 46:15</span></p>
+
+  <h3>민수기의 핵심 <span class="ts">189 · 47:14</span></h3>
+  <p>하나님이 주시려 한 땅을 이스라엘이 "안 가겠다"고 한 사건, 그것이 민수기의 핵심입니다. 하나님은 단호하셨습니다. 출애굽 1세대는 가데스바네아에서 38년 동안 먹다가 끝났습니다. 광야 2세대라는 새 회중이 생겼고, 모세는 그들을 데리고 요단 동편까지 왔습니다.</p>
+
+  <h3>노종(늙은 종) 모세의 걱정 <span class="ts">189 · 47:45</span></h3>
+  <p>모세는 이미 알고 있었습니다. 이 백성이 그 땅에 들어가서 배부르고 등 따뜻해지면 하나님을 버릴 것이라는 것을요(신 31:20). 출애굽 여정 내내 모세는 이스라엘이 얼마나 악한지 보았습니다. 하나님이 이스라엘이 더 착해서 구원하신 것이 아닙니다. 하나님은 그들의 죄인 됨과 <b>노예 근성</b>을 다 아셨습니다.</p>
+  <div class="verse">
+    우리가 애굽에 있을 때에는 값없이 생선과 오이와 참외와 부추와 파와 마늘들을 먹은 것이 기억나거늘
+    <span class="ref">민수기 11:5</span>
+  </div>
+  <p>왜 애굽에서는 공짜로 먹었을까요? <b>노예였기 때문</b>입니다. "우리 집 노예가 되어 주면 밥은 잘 주겠다"는 것입니다. 목사님은 이 장면에 깊은 상징이 있다고 말합니다. 죄의 종으로 사는 것이 더 몸에 익숙합니다. 광야에 나와 자유민으로 사는 것은 어색합니다. 하나님과 함께, 생명의 성령의 법을 따라 내가 결정하며 살아야 하기 때문입니다. 차라리 누가 "9시 출근, 6시 퇴근" 하고 딱 정해 주는 것이 편합니다. <span class="ts">189 · 48:57</span></p>
+
+  <h3>왜 하라는지 알고 따라야 <span class="ts">189 · 49:28</span></h3>
+  <p>목사님은 한국 교회 리더십도 같은 문제가 있다고 말합니다. 성장하는 교회의 목회자는 대개 카리스마형입니다. "이렇게 해라. 40일 특별새벽기도 해라." 하고 나면 뿌듯합니다. 그런 목회자는 성도와 하나님 사이에 서고 싶어 하고, 자기가 성도와 다른 특별한 존재라는 생각을 심어 줍니다. 목사님은 말씀을 가르치고 내려오면 편안한 친구처럼 지내는 목사가 성경이 말하는 목회자라고 봅니다. 목사가 하라고 하면, <b>왜 하라고 하는지</b> 성도가 알아야 합니다. <span class="ts">189 · 50:01</span></p>
+
+  <h3>마지막 정리 <span class="ts">189 · 50:38</span></h3>
+  <ul>
+    <li>하나님은 우리의 고통, 우리의 문제, 우리의 아픔과 상처를 <b>아십니다.</b></li>
+    <li>하나님은 역사 밖에 계시지 않고 역사 안에 <b>샤칸</b>하십니다. 내 삶에도 임재하시고 다스리십니다.</li>
+    <li>그러므로 세상을 두려워하지 마십시오. 갈렙처럼 "이 산지를 내게 주소서"(수 14:12)라고 고백하십시오.</li>
+    <li>"담배 안 피웁니다, 술 안 먹습니다"가 신앙의 최종 지점이 아닙니다. 사회 속에서 하나님 나라 백성으로 살며, 그 다스림의 영광을 드러내는 사람이 하나님 나라 백성입니다. <span class="ts">189 · 51:12</span></li>
+  </ul>
+</section>
+
+<!-- ══════════ 한 장 ══════════ -->
+<section id="s21">
+  <h2 class="sec"><span class="num">21</span>한 장으로 보는 오늘 강의</h2>
+  <p class="sec-lead">그림 11은 오늘 다룬 사건을 시간 순서대로 놓은 연대표입니다.</p>
+
+  <div class="table-scroll">
+  <figure style="min-width:860px">
+    <svg viewBox="0 0 900 330" role="img" aria-labelledby="f11t">
+      <title id="f11t">출애굽기와 민수기 연대표 — 모세의 출생부터 모압 평지까지</title>
+      <rect width="900" height="330" fill="var(--surface)"/>
+      <line x1="40" y1="160" x2="870" y2="160" stroke="var(--ink-soft)" stroke-width="2.5"/>
+      <rect x="40" y="148" width="250" height="24" rx="4" fill="var(--ink-soft)" opacity=".12"/>
+      <rect x="290" y="148" width="270" height="24" rx="4" fill="var(--accent)" opacity=".15"/>
+      <rect x="560" y="148" width="310" height="24" rx="4" fill="var(--warn)" opacity=".15"/>
+      <g font-size="12.5" font-weight="800" text-anchor="middle">
+        <text x="165" y="196" fill="var(--ink-soft)">모세 0~80세</text>
+        <text x="425" y="196" fill="var(--accent)">출애굽기 · 첫 1년</text>
+        <text x="715" y="196" fill="var(--warn)">민수기 · 2년째~40년째</text>
+      </g>
+      <g fill="var(--surface)" stroke-width="3">
+        <circle cx="60" cy="160" r="7" stroke="var(--ink-soft)"/>
+        <circle cx="150" cy="160" r="7" stroke="var(--blue)"/>
+        <circle cx="240" cy="160" r="7" stroke="var(--blue)"/>
+        <circle cx="310" cy="160" r="7" stroke="var(--warn)"/>
+        <circle cx="400" cy="160" r="7" stroke="var(--accent)"/>
+        <circle cx="510" cy="160" r="7" stroke="var(--gold)"/>
+        <circle cx="590" cy="160" r="7" stroke="var(--accent)"/>
+        <circle cx="660" cy="160" r="7" stroke="var(--warn)"/>
+        <circle cx="760" cy="160" r="7" stroke="var(--warn)"/>
+        <circle cx="850" cy="160" r="7" stroke="var(--blue)"/>
+      </g>
+      <g font-size="12.5" text-anchor="middle" fill="var(--ink)">
+        <text x="60" y="128" font-weight="700">모세 출생</text><text x="60" y="110" fill="var(--ink-soft)">출 2장</text>
+        <text x="150" y="232" font-weight="700">40세 도망</text><text x="150" y="250" fill="var(--ink-soft)">애굽 → 미디안</text>
+        <text x="240" y="128" font-weight="700">80세 떨기나무</text><text x="240" y="110" fill="var(--ink-soft)">출 3장 · 호렙</text>
+        <text x="310" y="232" font-weight="700">열 재앙 · 유월절</text><text x="310" y="250" fill="var(--ink-soft)">출 7~12장</text>
+        <text x="400" y="128" font-weight="700">시내산 도착</text><text x="400" y="110" fill="var(--ink-soft)">출 19장 · 2개월</text>
+        <text x="510" y="232" font-weight="700">성막 완성</text><text x="510" y="250" fill="var(--ink-soft)">출 40장 · 2년째 1월</text>
+        <text x="590" y="128" font-weight="700">계수 · 출발</text><text x="590" y="110" fill="var(--ink-soft)">민 1, 10장 · 2년째 2월</text>
+        <text x="660" y="232" font-weight="700">가데스 정탐</text><text x="660" y="250" fill="var(--ink-soft)">민 13~14장</text>
+        <text x="760" y="128" font-weight="700">38년 광야</text><text x="760" y="110" fill="var(--ink-soft)">1세대가 쓰러짐</text>
+        <text x="880" y="232" font-weight="700" text-anchor="end">모압 평지</text><text x="880" y="250" fill="var(--ink-soft)" text-anchor="end">민 25~36장 · 신명기</text>
+      </g>
+      <text x="450" y="300" text-anchor="middle" font-size="12" fill="var(--ink-soft)">점 사이의 간격은 실제 시간의 비율이 아닙니다. 모세의 생애는 40년 · 40년 · 40년(행 7:23, 30, 36)으로 나뉩니다.</text>
+    </svg>
+    <figcaption>그림 11. 출애굽기와 민수기 연대표. 화면이 좁으면 좌우로 밀어서 보세요.</figcaption>
+  </figure>
+  </div>
+
+  <div class="note gold">
+    <strong>이 그림을 말로 풀면 이렇게 됩니다</strong>
+    70명이었던 이스라엘은 애굽에서 250만 명의 국민이 되었지만, 정권이 바뀌어 노예가 되었습니다. 애굽의 왕자로 자란 모세는 "나는 누구인가"를 묻다가 40세에 애굽을 떠났고, 80세에 떨기나무에서 "스스로 있는 자" 하나님을 만나 정체성과 사명을 얻었습니다. 하나님은 독수리 날개로 백성을 시내산까지 업어 오셔서 언약을 맺고, 법을 주시고, 성막에 임재하셨습니다. 민수기에서 이스라엘은 싸워서 땅을 얻어야 했지만, 가데스바네아에서 메뚜기 신앙에 빠져 38년을 먹다가 끝났습니다. 광야 2세대는 에돔을 돌아 모압 평지까지 왔고, 모세는 그곳에서 마지막 설교를 남겼습니다.
+  </div>
+</section>
+
+<!-- ══════════ 용어 ══════════ -->
+<section id="s22">
+  <h2 class="sec"><span class="num">22</span>핵심 용어 카드</h2>
+  <p class="sec-lead">오늘 나온 말 중에 뜻을 모르면 막히는 것들입니다.</p>
+
+  <div class="term">
+    <div class="t"><b>국가의 세 요소</b><span>국민, 주권, 영토. 창세기는 국민, 출애굽기는 법과 주권, 민수기는 영토를 다룹니다.</span></div>
+    <div class="t"><b>경혈</b><span>한의학에서 누르면 몸 전체에 반응이 오는 급소. 출애굽기의 경혈은 떨기나무 장면(3장)입니다.</span></div>
+    <div class="t"><b>힉소스</b><span>요셉 시대에 애굽을 다스렸다고 강의가 설명하는 셈 계열 외국 세력입니다.</span></div>
+    <div class="t"><b>미스라임</b><span>함의 아들(창 10:6)이자 애굽을 부르는 히브리어 이름. 애굽 본토 사람들입니다.</span></div>
+    <div class="t"><b>하트셉수트</b><span>남장을 하고 다스린 애굽의 여왕. 강의는 모세를 건진 "바로의 딸"로 봅니다.</span></div>
+    <div class="t"><b>바로</b><span>애굽 왕을 부르는 칭호. 이름이 아니라 우리말의 "왕"과 같습니다.</span></div>
+    <div class="t"><b>스스로 있는 자</b><span>출애굽기 3:14. 하나님이 모세에게 알려 주신 이름입니다. "앞으로의 일을 통해 내가 누구인지 알게 되리라"는 뜻으로도 읽습니다.</span></div>
+    <div class="t"><b>여호와(야훼)</b><span>하나님의 고유한 이름. 헬라어 성경에서는 "주"(퀴리오스)로 옮겼습니다.</span></div>
+    <div class="t"><b>엘로힘 · 엘 엘욘 · 엘 샤다이</b><span>"엘"이 붙은 하나님의 이름들. 강의는 초월에 계신 하나님을 나타내는 이름으로 설명합니다.</span></div>
+    <div class="t"><b>샤칸</b><span>히브리어로 "머물다, 거하다". 하나님이 역사와 백성 가운데 임재하심을 뜻합니다. 성막(미쉬칸)과 같은 말에서 나왔습니다.</span></div>
+    <div class="t"><b>에고 에이미</b><span>헬라어로 "나는 ~이다". 예수님이 "나는 길이요 진리요 생명이니"처럼 자신을 밝히실 때 쓰신 말입니다.</span></div>
+    <div class="t"><b>시내산 언약</b><span>출애굽기 19장. 이스라엘이 하나님의 소유, 제사장 나라, 거룩한 백성이 된다는 약속입니다.</span></div>
+    <div class="t"><b>제사장 나라</b><span>온 세계를 데리고 하나님께 나아갈 사명을 받은 나라입니다.</span></div>
+    <div class="t"><b>공유적 속성</b><span>하나님의 성품 가운데 사람도 닮을 수 있는 것. 거룩이 그 예입니다.</span></div>
+    <div class="t"><b>언약법 · 언약식</b><span>십계명과 하위 법령(20~23장), 그리고 피를 뿌려 언약을 확정한 의식(24장)입니다.</span></div>
+    <div class="t"><b>성막</b><span>하나님이 백성 가운데 머무시려고 짓게 하신 이동식 성소. 강의는 "신혼방"에 비유합니다.</span></div>
+    <div class="t"><b>예표</b><span>앞으로 올 일을 미리 보여 주는 그림자. 유월절 어린양은 예수님의 예표입니다.</span></div>
+    <div class="t"><b>계수</b><span>사람 수를 세는 것. 민수기에서는 20세 이상 싸움에 나갈 만한 남자를 셉니다.</span></div>
+    <div class="t"><b>가데스바네아</b><span>바란 광야 안의 물샘이 있던 곳. 정탐꾼을 보낸 곳이자 38년을 맴돈 곳입니다.</span></div>
+    <div class="t"><b>메뚜기 신앙</b><span>세상 앞에 서면 언제나 나는 작다고 여기는 신앙. 민수기 13:33에서 나온 말입니다.</span></div>
+    <div class="t"><b>네피림 · 아낙 자손</b><span>가나안에 살던 거인들. 정탐꾼들이 보고 두려워했습니다.</span></div>
+    <div class="t"><b>일반 은총</b><span>믿는 사람과 믿지 않는 사람 모두에게 주시는 하나님의 은혜. 에돔이 잘 산 것도 여기에 해당합니다.</span></div>
+    <div class="t"><b>바알브올 사건</b><span>모압 평지에서 이스라엘이 모압 여자들과 음행하고 바알을 섬긴 사건(민 25장). 발람의 꾀였습니다.</span></div>
+    <div class="t"><b>신본정치</b><span>주권이 하나님께 있어 하나님이 다스리시는 정치. 하나님 나라 이스라엘의 정치 형태입니다.</span></div>
+    <div class="t"><b>두 지파 반</b><span>르우벤, 갓, 므낫세 반 지파. 요단 동편 땅을 차지하는 대신 전쟁에서 맨 앞에 서기로 했습니다.</span></div>
+  </div>
+</section>
+
+<!-- ══════════ 인용 ══════════ -->
+<section id="s23">
+  <h2 class="sec"><span class="num">23</span>목사님 말씀 그대로</h2>
+  <p class="sec-lead">오늘 강의에서 특별히 기억해 둘 말들입니다.</p>
+
+  <div class="quote">"믿어진다는 게 복이고, 믿어진다는 게 은혜란 말이에요."<span class="who">188 · 03:45</span></div>
+  <div class="quote">"한 사람의 영웅을 통해서 일하시는 것이 아니라 하나님께서 사실 방법들이 기다리고 있다는 거예요."<span class="who">188 · 33:43</span></div>
+  <div class="quote">"내가 스스로 찾는 게 아니에요. 하나님을 만나야 정체성과 사명이 생기는 거예요."<span class="who">188 · 52:33</span></div>
+  <div class="quote">"하나님의 나라의 힘이 뭐냐? 거룩이에요."<span class="who">188 · 61:15</span></div>
+  <div class="quote">"하나님은 지금 이스라엘 백성들의 진중에 뭐를 차리시는 거예요? 신혼방을 차리시는 거예요."<span class="who">188 · 66:03</span></div>
+  <div class="quote">"세상은 언제나 커 보입니다. 세상은 언제나 견고해 보입니다. 하나님의 나라는 작은 자들의 나라입니다."<span class="who">189 · 14:15</span></div>
+  <div class="quote">"왜 실패하느냐? 믿음과 결부시키지 않는 거예요."<span class="who">189 · 16:37</span></div>
+  <div class="quote">"어차피 믿음 없으면 인생은 다 두렵다."<span class="who">189 · 24:05</span></div>
+  <div class="quote">"선택 안 받은 자도 일반 은총 안에서 잘 살아요."<span class="who">189 · 29:22</span></div>
+</section>
+
+<!-- ══════════ 그려보기 ══════════ -->
+<section id="s24">
+  <h2 class="sec"><span class="num">24</span>직접 그려보기</h2>
+  <p class="sec-lead">교재 77쪽과 79쪽에 직접 그려 보세요. <b>눈으로 읽지 말고 손으로 쓰세요.</b></p>
+
+  <h3>연습 ① 출애굽기 — 줄 세 개 (교재 77쪽)</h3>
+  <ol>
+    <li>왼쪽 위에 <b>지중해</b>, 아래쪽 가운데에 거꾸로 된 V 모양의 <b>시나이 반도</b>를 그립니다. 반도 왼쪽이 수에즈만, 오른쪽이 아카바만입니다.</li>
+    <li>왼쪽 위 나일강 삼각주 동쪽에 <b>애굽(고센)</b>, 반도 남쪽 끝 근처에 <b>시내산(호렙산)</b>, 아카바만 오른쪽에 <b>미디안</b>을 찍습니다.</li>
+    <li>줄 ① 애굽 → 미디안 (40세, 혼자)</li>
+    <li>줄 ② 시내산 → 애굽 (80세, 점선)</li>
+    <li>줄 ③ 애굽 → 홍해 → 시내산 (250만 명, 굵게). 옆에 "2개월 + 11개월"이라고 씁니다.</li>
+  </ol>
+
+  <h3>연습 ② 민수기 — 세 지점 (교재 79쪽)</h3>
+  <ol>
+    <li>연습 ①의 지도에 <b>사해</b>와 <b>요단강</b>을 더 그립니다.</li>
+    <li>세 지점에 동그라미를 칩니다. ① <b>시내산</b> ② <b>가데스바네아</b>(시나이 반도 북동쪽) ③ <b>모압 평지</b>(사해 북쪽 끝 동편)</li>
+    <li>① → ② 화살표를 긋고, ② 옆에 꼬불꼬불한 선과 함께 "38년"이라고 씁니다.</li>
+    <li>② → 에시온게벨로 내려갔다가 사해 동쪽으로 돌아 ③으로 가는 점선을 긋습니다.</li>
+    <li>사해 동쪽에 <b>아래에서 위로</b> 에돔 · 모압 · 암몬 · 아모리를 씁니다.</li>
+  </ol>
+
+  <h3>연습 ③ 세 지점에서 일어난 일 채우기</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th style="width:22%">지점</th><th>일어난 일 세 가지</th></tr></thead>
+    <tbody>
+      <tr><td>① 시내산 아래</td><td style="color:var(--ink-soft)">________ · ________ · ________</td></tr>
+      <tr><td>② 가데스바네아</td><td style="color:var(--ink-soft)">________ · ________ · ________</td></tr>
+      <tr><td>③ 모압 평지</td><td style="color:var(--ink-soft)">________ · ________ · ________</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:14.5px;color:var(--ink-soft)">정답은 그림 10에 있습니다.</p>
+
+  <h3>연습 ④ 1분 동안 소리 내어 설명하기</h3>
+  <ol>
+    <li>국가의 세 요소와 창세기 · 출애굽기 · 민수기의 관계</li>
+    <li>모세가 애굽에서 도망갈 수밖에 없었던 세 가지 까닭</li>
+    <li>"스스로 있는 자"와 샤칸이 무슨 뜻인가</li>
+    <li>출애굽기의 세 가지 핵심</li>
+    <li>메뚜기 신앙과 먹다 죽는 인생</li>
+    <li>모세가 약속의 땅에 들어가지 못한 신학적 이유</li>
+  </ol>
+</section>
+
+<!-- ══════════ 점검 ══════════ -->
+<section id="s25">
+  <h2 class="sec"><span class="num">25</span>스스로 점검 · 다음 시간 예고</h2>
+  <p class="sec-lead">답을 먼저 떠올린 다음 눌러서 확인하세요.</p>
+
+  <details>
+    <summary>1. 창세기 · 출애굽기 · 민수기는 국가의 세 요소 가운데 각각 무엇을 다룹니까?</summary>
+    <p>창세기는 <b>국민</b>, 출애굽기는 <b>법(주권)</b>, 민수기는 <b>영토</b>입니다.</p>
+  </details>
+
+  <details>
+    <summary>2. 출애굽기가 끝날 때 이스라엘은 어디에 있습니까? 출애굽한 지 얼마나 지났습니까?</summary>
+    <p><b>시내산 아래</b>에 있습니다. 2개월 이동하고 시내산 아래에서 약 11개월을 지냈습니다. 시내산을 떠나는 것은 출애굽한 지 약 13개월 뒤입니다. 그래서 출애굽기 끝과 민수기 앞부분은 시간이 겹칩니다.</p>
+  </details>
+
+  <details>
+    <summary>3. 강의는 출애굽기 1장 8절 "요셉을 알지 못하는 새 왕"을 어떻게 설명합니까?</summary>
+    <p><b>정권이 바뀌었다</b>는 뜻입니다. 요셉이 총리였을 때는 셈 계열 힉소스가 애굽을 다스렸습니다. 그 뒤 함의 후손이 다시 정권을 잡고, 번성한 히브리인이 반란을 일으킬까 두려워 노예로 삼았습니다.</p>
+  </details>
+
+  <details>
+    <summary>4. 왕자였던 모세가 애굽 사람 하나를 죽이고 도망가야 했던 까닭 세 가지는?</summary>
+    <p>① 정권이 바뀌어 히브리인이 경계받는 상황 ② 하트셉수트의 양자로서 투트모세 3세 쪽과 왕위를 다투는 정치 상황 ③ "나는 히브리인"이라는 자기 인식. 애굽 사람을 죽인 일이 알려지면 왕궁에서는 공격받고, 동족은 모세를 받아들이지 않았습니다.</p>
+  </details>
+
+  <details>
+    <summary>5. 출애굽기 3장 7절에서 하나님의 동사 세 개는 무엇이고, 무엇을 보여 줍니까?</summary>
+    <p><b>보고, 듣고, 알고.</b> 모세는 하나님이 계셔도 역사에 끼어들지 않으신다고 생각했습니다. 그러나 하나님은 처음부터 백성의 고통을 보고, 부르짖음을 듣고, 근심을 알고 계셨습니다.</p>
+  </details>
+
+  <details>
+    <summary>6. 모세는 하나님이 이미 자신을 알려 주셨는데 왜 또 이름을 물었습니까?</summary>
+    <p>"아브라함·이삭·야곱의 하나님"은 모세에게 조상에게서 들은 하나님이었지 <b>내 하나님</b>이 아니었기 때문입니다. 성경에서 이름은 존재를 뜻합니다. 모세는 "당신은 실제로 어떤 분이십니까?"라고 물은 것입니다.</p>
+  </details>
+
+  <details>
+    <summary>7. "스스로 있는 자"를 미래형으로 옮기면 어떤 뜻이 됩니까? 샤칸은 무슨 뜻입니까?</summary>
+    <p>"앞으로 일어날 일들을 통해서 너희는 내가 누구인지를 알게 될 것이다." <b>샤칸</b>은 "머물다, 거하다"라는 뜻입니다. 하나님은 초월에만 계시지 않고 역사 속에 들어와 임재하십니다. 구약에서는 성막과 성전, 절정은 예수 그리스도, 지금은 성령으로 그렇게 하십니다.</p>
+  </details>
+
+  <details>
+    <summary>8. 출애굽기의 세 가지 핵심은 무엇이며 각각 몇 장에 나옵니까?</summary>
+    <p>① <b>시내산 언약</b>(19장) — 소유, 제사장 나라, 거룩한 백성 ② <b>언약법과 언약식</b>(20~24장) — 십계명과 하위 법령, 피의 언약식 ③ <b>성막</b>(25~40장) — 하나님이 백성 가운데 머무실 곳</p>
+  </details>
+
+  <details>
+    <summary>9. 제사장과 선지자는 서 있는 방향이 어떻게 다릅니까? "제사장 나라"는 무슨 뜻입니까?</summary>
+    <p>제사장은 하나님을 바라보며 백성을 <b>데리고</b> 하나님께 나아갑니다. 선지자는 돌아서서 하나님의 뜻을 백성에게 <b>전합니다</b>. 제사장 나라는 온 세계를 데리고 하나님께 나아갈 사명을 가진 나라라는 뜻입니다.</p>
+  </details>
+
+  <details>
+    <summary>10. 민수기 1장(둘째 해 둘째 달)이 9장(둘째 해 첫째 달)보다 앞에 기록된 까닭은?</summary>
+    <p>책 이름이 "민수기", 곧 백성의 수를 세는 책이기 때문입니다. 시간 순서로는 <b>유월절 → 계수 → 이동 작전</b>이지만, 계수를 맨 앞에 적었습니다.</p>
+  </details>
+
+  <details>
+    <summary>11. 가데스바네아에서 이스라엘이 실패한 까닭은 무엇이며, 그 결과는 무엇이었습니까?</summary>
+    <p>정탐꾼들이 젖과 꿀이 흐르는 땅을 보고도 "그러나" 거인들 앞에서 "우리는 메뚜기 같다"고 했습니다. 본 것과 아는 것을 <b>믿음과 결부시키지 않았습니다</b>. 그 결과 정탐한 40일의 하루를 1년으로 쳐서 40년 동안 광야를 떠돌고, 출애굽 1세대는 광야에서 다 죽었습니다.</p>
+  </details>
+
+  <details>
+    <summary>12. "먹다 죽는 인생"이란 무엇입니까? 시편 17편 14절은 무엇을 말합니까?</summary>
+    <p>정체성과 사명을 잃고 먹고사는 일로 끝나는 인생입니다. 시편 17편 14절은 자녀로 만족하고 남은 재산을 물려주는 것을 "세상 사람들"의 모습으로 그립니다. 그것도 복이지만, 하나님 백성이 사는 최종 목적은 아닙니다.</p>
+  </details>
+
+  <details>
+    <summary>13. 모압 평지에서 일어난 세 가지 일은?</summary>
+    <p>① <b>바알브올 사건</b> — 발람의 꾀로 모압 여자들과 음행함(25장) ② <b>모세의 마지막 설교</b> — 신명기 ③ <b>두 지파 반</b>(르우벤·갓·므낫세 반)이 요단 동편을 차지함(32장)</p>
+  </details>
+
+  <details>
+    <summary>14. 강의는 모세가 약속의 땅에 들어가지 못한 신학적 이유를 무엇이라고 합니까?</summary>
+    <p>모세는 <b>율법의 대표</b>이기 때문입니다. 약속의 땅은 율법이 아니라 <b>믿음으로</b> 들어갑니다. 그래서 예수와 같은 이름을 가진 <b>여호수아</b>가 백성을 이끌고 들어갑니다.</p>
+  </details>
+
+  <h3>이번 주에 해 볼 것</h3>
+  <div class="grid">
+    <div class="card">
+      <h4 style="color:var(--accent)">① 출애굽기 하루 저녁 통독</h4>
+      <p style="margin:0">유튜브의 성경 읽기 영상을 1.5배속으로 틀고, 눈으로 본문을 따라가며 출애굽기를 한 번에 읽어 보세요. 읽은 뒤 줄 세 개 지도를 그려 봅니다.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent)">② 나는 누구이며, 무엇을 해야 하는가</h4>
+      <p style="margin:0">"하나님을 만났습니까?"라는 질문에 내 정체성과 사명을 한 문장씩 적어 보세요. 적기 어렵다면 그 부분이 지금 하나님께 물어야 할 질문입니다.</p>
+    </div>
+  </div>
+
+  <div class="note gold">
+    <strong>다음 시간에는</strong>
+    이스라엘은 지금 요단강 동편 모압 평지에 있습니다. 다음 시간에는 약속의 땅에 들어가기 직전, 오늘 미뤄 둔 <b>레위기</b>와 모세의 마지막 설교 <b>신명기</b>를 살펴봅니다. 약속의 땅에 들어가서 하나님 나라 백성으로 어떻게 살아야 하는지를 배웁니다. <span class="ts">189 · 00:45</span> <span class="ts">189 · 41:52</span>
+  </div>
+</section>
+
+<footer>
+  <p><b>6일차 — 국민을 만들었으니 법도 제정하고 영토도 주겠다</b><br>
+  원본 녹음: 새로운 녹음 188.m4a (68분) · 새로운 녹음 189.m4a (53분)<br>
+  전사본: transcript/188.txt · transcript/189.txt<br>
+  본문의 <span class="ts">188 · 00:00</span> 표시는 해당 내용이 나오는 녹음 위치입니다.<br>
+  성경 구절은 개역개정을 기준으로 옮겼습니다. "배경 지식" 상자는 강의에 없는 내용을 보충한 것입니다.</p>
+</footer>
+
+</div>
+
+<button class="theme-toggle" id="tt">◐ 화면 밝기 전환</button>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('tt');
+  var saved=null;
+  try{ saved=localStorage.getItem('bs-theme'); }catch(e){}
+  if(saved){ root.setAttribute('data-theme',saved); }
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){ cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem('bs-theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
