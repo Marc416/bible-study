@@ -1,6 +1,7 @@
 """6일차 지도. 실행: python3 tools/maps/day6.py 6일차/index.html"""
 import sys
 from mapkit import *
+import tribes as T
 
 
 def small_dot(P, p, r=4.5):
@@ -112,7 +113,12 @@ def f9():
     return wrap(s)
 
 
-MAPS = dict(f6=f6, f9=f9)
+# ───────────── f12 : 두 지파 반 — 요단 동편 (민 32장) ─────────────
+def f12():
+    return T.tribe_map('t6', only=['reuben', 'gad', 'manasseh_e'], dan_move=False)
+
+
+MAPS = dict(f6=f6, f9=f9, f12=f12)
 
 
 if __name__ == '__main__':

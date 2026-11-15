@@ -415,7 +415,9 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td><code>day2.py</code></td><td>2일차 지도 6장. 새 일차는 이 파일을 복사해 <code>dayN.py</code>로 만듭니다.</td></tr>
       <tr><td><code>day4.py</code></td><td>4일차 지도 1장(메소포타미아와 약속의 땅, FULL 투영)</td></tr>
       <tr><td><code>day5.py</code></td><td>5일차 지도 1장(아라랏에서 애굽까지, NORTH 투영)</td></tr>
-      <tr><td><code>day6.py</code></td><td>6일차 지도 2장(출애굽기 줄 세 개, 민수기 세 지점, ZOOM 투영)</td></tr>
+      <tr><td><code>day6.py</code></td><td>6일차 지도 3장(출애굽기 줄 세 개, 민수기 세 지점은 ZOOM 투영 · 두 지파 반은 CANAAN 투영)</td></tr>
+      <tr><td><code>day7.py</code></td><td>7일차 지도 2장(여호수아의 정복은 CONQ 투영 · 열두 지파 땅 분배는 CANAAN 투영)</td></tr>
+      <tr><td><code>tribes.py</code></td><td>열두 지파 경계 다각형(위경도), 지파 색(<code>--tribe-1</code>~<code>12</code>), 땅 넓이 계산, 지파 지도 한 장(<code>tribe_map</code>). <code>python3 tools/maps/tribes.py</code>로 넓이 표를 출력합니다</td></tr>
       <tr><td><code>guide.py</code></td><td>이 절의 표준 베이스맵</td></tr>
       <tr><td><code>preview.py</code></td><td>지도를 한 장씩 라이트·다크로 캡처해 겹침을 확인합니다(헤드리스 Chrome).</td></tr>
     </tbody>
@@ -430,6 +432,8 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td><b>FULL</b></td><td>경도 29.3~50.3°, 위도 27.0~38.0°</td><td>고대 근동 전체. 애굽~메소포타미아를 오가는 지도</td></tr>
       <tr><td><b>ZOOM</b></td><td>경도 29.9~38.1°, 위도 27.7~32.25°</td><td>시나이 반도·가나안 확대. 출애굽·광야 여정</td></tr>
       <tr><td><b>NORTH</b></td><td>경도 29.3~50.3°, 위도 29.7~40.4°</td><td>FULL을 북쪽으로 옮긴 범위. 아라랏산이 나오는 창세기 지도</td></tr>
+      <tr><td><b>CANAAN</b></td><td>경도 33.85~39.15°, 위도 30.65~33.45°</td><td>가나안 땅 전체. 열두 지파 지도. 오른쪽 사막 자리에 표를 넣습니다(<code>tribes.py</code>)</td></tr>
+      <tr><td><b>CONQ</b></td><td>경도 34.0~37.55°, 위도 31.28~33.15°</td><td>요단강~갈릴리 확대. 여호수아의 정복 전쟁(<code>day7.py</code>)</td></tr>
     </tbody>
   </table>
   </div>
@@ -463,6 +467,17 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td>르비딤</td><td>28.700</td><td>33.630</td><td>와디 페이란(전통적 위치). 반석의 물, 아말렉 전투(출 17장)</td></tr>
       <tr><td>하세롯</td><td>28.890</td><td>34.420</td><td>아인 후드라(전통적 위치). 시내산에서 가데스로 가는 길(민 11~12장)</td></tr>
       <tr><td>여리고</td><td>31.871</td><td>35.444</td><td>요단강 서편. 모압 평지 맞은편</td></tr>
+      <tr><td>길갈</td><td>31.860</td><td>35.500</td><td>여리고 동쪽(위치 논쟁 중, 대략). 요단을 건넌 뒤 첫 진</td></tr>
+      <tr><td>아이</td><td>31.917</td><td>35.262</td><td>엣텔(et-Tell). 여호수아 7~8장</td></tr>
+      <tr><td>기브온</td><td>31.847</td><td>35.185</td><td>엘집(el-Jib). 해와 달이 멈춘 전투(수 10장)</td></tr>
+      <tr><td>라기스</td><td>31.565</td><td>34.849</td><td>텔 라기스. 남부 전투</td></tr>
+      <tr><td>드빌</td><td>31.420</td><td>34.970</td><td>헤브론 남서쪽(위치 논쟁 중). 남부 전투</td></tr>
+      <tr><td>메롬 물가</td><td>33.000</td><td>35.450</td><td>갈릴리 북쪽(전통적 위치, 대략). 북부 전투(수 11장)</td></tr>
+      <tr><td>하솔</td><td>33.017</td><td>35.568</td><td>텔 하솔. 북부 가나안의 중심 성읍</td></tr>
+      <tr><td>실로</td><td>32.055</td><td>35.289</td><td>회막을 세우고 일곱 지파의 땅을 제비 뽑은 곳(수 18장)</td></tr>
+      <tr><td>단(라이스)</td><td>33.249</td><td>35.652</td><td>텔 단. 단 지파가 옮겨 간 곳(삿 18장)</td></tr>
+      <tr><td>므깃도</td><td>32.585</td><td>35.185</td><td>해변 길이 이스르엘 골짜기로 들어가는 길목</td></tr>
+      <tr><td>가사 · 욥바</td><td>31.50 · 32.05</td><td>34.46 · 34.75</td><td>해변 길의 남쪽 지점들</td></tr>
     </tbody>
   </table>
   </div>
@@ -477,7 +492,7 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
 
   <div class="note warn">
     <strong>정확하게 그리되, 불확실한 것은 밝힙니다</strong>
-    ① 해안선·강은 <b>오늘날 기준</b>입니다. 현대에 만든 댐 호수는 넣지 않습니다. ② 위치가 확정되지 않은 곳(시내산·가데스바네아·고센·홍해 건넌 지점)은 전통적 위치를 쓰고 캡션에 그렇게 적습니다. ③ 이동 경로는 직선으로 긋지 않고, 실제로 다닌 길(강·비옥한 초승달·왕의 대로)을 따라 그립니다. ④ 축척 막대와 방위표를 넣습니다. ⑤ 초승달·메소포타미아 같은 영역 표시는 <b>반투명 색</b>으로 칠하고, <code>base_use(under=...)</code>로 넣어 강·해안선 <b>아래</b>에 깝니다. 영역이 지형을 가리면 어디인지 알아볼 수 없습니다.
+    ① 해안선·강은 <b>오늘날 기준</b>입니다. 현대에 만든 댐 호수는 넣지 않습니다. ② 위치가 확정되지 않은 곳(시내산·가데스바네아·고센·홍해 건넌 지점)은 전통적 위치를 쓰고 캡션에 그렇게 적습니다. ③ 이동 경로는 직선으로 긋지 않고, 실제로 다닌 길(강·비옥한 초승달·왕의 대로)을 따라 그립니다. ④ 축척 막대와 방위표를 넣습니다. ⑤ 초승달·메소포타미아 같은 영역 표시는 <b>반투명 색</b>으로 칠하고, <code>base_use(under=...)</code>로 넣어 강·해안선 <b>아래</b>에 깝니다. 영역이 지형을 가리면 어디인지 알아볼 수 없습니다. ⑥ 지파 경계처럼 성경에 지명으로만 적힌 경계는 성서 지도책들의 일반적인 그림을 위경도로 옮긴 <b>근사값</b>입니다. 캡션에 그렇게 적고, 넓이에는 "근사"를 붙입니다. 요단강 쪽 경계는 <code>tribes.river()</code>로 동서 지파가 같은 선을 쓰게 합니다.
   </div>
 </section>
 
@@ -633,6 +648,22 @@ mlx_whisper --model mlx-community/whisper-large-v3-turbo \
       <tr><td class="wrong">고빌설교</td><td class="right">고별 설교</td></tr>
       <tr><td class="wrong">두 집합안</td><td class="right">두 지파 반</td></tr>
       <tr><td class="wrong">요와 라파</td><td class="right">여호와 라파</td></tr>
+      <tr><td class="wrong">내 위기 / 네 위기 / 뇌위기 / 내비기 / 레윅</td><td class="right">레위기</td></tr>
+      <tr><td class="wrong">보증 · 폭제제 · 폭건제 / 속제일</td><td class="right">소제 · 속죄제 · 속건제 / 속죄일</td></tr>
+      <tr><td class="wrong">안식령 / 기년 / 루키 / 루시</td><td class="right">안식년 / 희년 / 룻기 / 룻</td></tr>
+      <tr><td class="wrong">고아와 가부 / 전년병 · 젊연병 / 낙엽 / 한설병 / 유출별</td><td class="right">고아와 과부 / 전염병 / 나병 / 한센병 / 유출병</td></tr>
+      <tr><td class="wrong">가난 / 가난 종교 / 가난한 땅</td><td class="right">가나안 / 가나안 종교 / 가나안 땅</td></tr>
+      <tr><td class="wrong">해렘 / 해렴 / 니무로</td><td class="right">헤렘 / 니므롯</td></tr>
+      <tr><td class="wrong">바울과 아스다로스 / 바알화아스다로 / 아사라 / 크모스</td><td class="right">바알과 아스다롯 / 아세라 / 그모스</td></tr>
+      <tr><td class="wrong">모합형제 / 모하편지 / 모합어냐</td><td class="right">모압 평지 / 모압 언약</td></tr>
+      <tr><td class="wrong">요수하 / 요소와 / 요소아 / 요수아</td><td class="right">여호수아</td></tr>
+      <tr><td class="wrong">길 가요 / 길가래 / 기부원 / 메론물가</td><td class="right">길갈 / 기브온 / 메롬 물가</td></tr>
+      <tr><td class="wrong">호개 / 언약계</td><td class="right">홍해 / 언약궤</td></tr>
+      <tr><td class="wrong">문화세 / 에브라인 / 베나민 / 스블론 / 이사갈 / 시몬지파</td><td class="right">므낫세 / 에브라임 / 베냐민 / 스불론 / 잇사갈 / 시므온 지파</td></tr>
+      <tr><td class="wrong">설룩 / 11조 / 멸기세대기</td><td class="right">성읍 / 십일조 / 멜기세덱</td></tr>
+      <tr><td class="wrong">래위 / 레윈 / 레이첩 / 레윈 척</td><td class="right">레위인 / 레위인의 첩</td></tr>
+      <tr><td class="wrong">애봇 / 애복 / 드라빙</td><td class="right">에봇 / 드라빔</td></tr>
+      <tr><td class="wrong">기도원의 아들 / 아비멜레기 / 감남나무</td><td class="right">기드온의 아들 / 아비멜렉 / 감람나무</td></tr>
     </tbody>
   </table>
   </div>
@@ -644,6 +675,7 @@ mlx_whisper --model mlx-community/whisper-large-v3-turbo \
     <br>4일차 녹음 180·181에서는 "마", "70" 같은 한 글자가 30분 넘게 반복되었습니다. 4분 단위로 잘라 <code>--condition-on-previous-text False</code> 옵션을 주고 다시 전사하면 해결됩니다.
     <br>5일차 녹음 184·185는 처음부터 4분 단위로 잘라 같은 옵션으로 전사했고, 반복 구간이 생기지 않았습니다.
     <br>6일차 녹음 188·189도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다.
+    <br>7일차 녹음 192·193도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다.
   </div>
 
   <h3>인용할 때</h3>
