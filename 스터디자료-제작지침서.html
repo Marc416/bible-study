@@ -272,7 +272,7 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td>⑤</td><td><b>흐름 따라가기</b></td><td>본문. 강의 순서를 그대로 따라 소제목으로 쪼갭니다. 각 소제목마다 작은 지도·도표를 곁들입니다.</td></tr>
       <tr><td>⑥</td><td><b>연대표</b></td><td>오늘 다룬 사건을 시간순으로 배치한 가로 또는 세로 타임라인.</td></tr>
       <tr><td>⑦</td><td><b>핵심 용어 카드</b></td><td>지명·인물·낯선 단어를 카드로. 뜻 + 오늘 왜 나왔는지 한 줄.</td></tr>
-      <tr><td>⑧</td><td><b>목사님 말씀 그대로</b></td><td>강의에서 특히 기억할 표현을 인용 상자로. 전사본에서 가져오되 말버릇은 다듬습니다.</td></tr>
+      <tr><td>⑧</td><td><b>목사님 말씀 그대로</b></td><td>강의에서 특히 기억할 표현을 인용 상자로. 전사본에서 가져오되 말버릇은 다듬습니다. 다른 강사가 강의한 날은 "강사님 말씀 그대로"로 바꾸고 맨 앞에 그 사실을 밝힙니다(8일차).</td></tr>
       <tr><td>⑨</td><td><b>직접 그려보기</b></td><td>빈 지도 또는 그리는 순서 목록. 강의가 "따라 그리라"고 한 그대로.</td></tr>
       <tr><td>⑩</td><td><b>스스로 점검</b></td><td>질문 5~8개. 답은 <code>&lt;details&gt;</code>로 접어 둡니다. 마지막에 다음 시간 예고.</td></tr>
     </tbody>
@@ -417,6 +417,7 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td><code>day5.py</code></td><td>5일차 지도 1장(아라랏에서 애굽까지, NORTH 투영)</td></tr>
       <tr><td><code>day6.py</code></td><td>6일차 지도 3장(출애굽기 줄 세 개, 민수기 세 지점은 ZOOM 투영 · 두 지파 반은 CANAAN 투영)</td></tr>
       <tr><td><code>day7.py</code></td><td>7일차 지도 2장(여호수아의 정복은 CONQ 투영 · 열두 지파 땅 분배는 CANAAN 투영)</td></tr>
+      <tr><td><code>day8.py</code></td><td>8일차 지도 4장(룻기 · 길르앗 야베스 전쟁 · 다윗의 도피는 이 파일 안의 RUTH · JABESH · DAVID 투영 · 두 덩어리 왕정은 CANAAN 투영에 tribes.py 경계를 두 색으로 묶어 칠함)</td></tr>
       <tr><td><code>tribes.py</code></td><td>열두 지파 경계 다각형(위경도), 지파 색(<code>--tribe-1</code>~<code>12</code>), 땅 넓이 계산, 지파 지도 한 장(<code>tribe_map</code>). <code>python3 tools/maps/tribes.py</code>로 넓이 표를 출력합니다</td></tr>
       <tr><td><code>guide.py</code></td><td>이 절의 표준 베이스맵</td></tr>
       <tr><td><code>preview.py</code></td><td>지도를 한 장씩 라이트·다크로 캡처해 겹침을 확인합니다(헤드리스 Chrome).</td></tr>
@@ -434,6 +435,7 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td><b>NORTH</b></td><td>경도 29.3~50.3°, 위도 29.7~40.4°</td><td>FULL을 북쪽으로 옮긴 범위. 아라랏산이 나오는 창세기 지도</td></tr>
       <tr><td><b>CANAAN</b></td><td>경도 33.85~39.15°, 위도 30.65~33.45°</td><td>가나안 땅 전체. 열두 지파 지도. 오른쪽 사막 자리에 표를 넣습니다(<code>tribes.py</code>)</td></tr>
       <tr><td><b>CONQ</b></td><td>경도 34.0~37.55°, 위도 31.28~33.15°</td><td>요단강~갈릴리 확대. 여호수아의 정복 전쟁(<code>day7.py</code>)</td></tr>
+      <tr><td><b>RUTH · JABESH · DAVID</b></td><td>경도 34.45~36.35° · 34.6~36.6° · 34.35~36.05°</td><td>룻기(베들레헴~모압) · 길르앗 야베스 전쟁 · 다윗의 도피(유다 남쪽). <code>day8.py</code> 안에 정의</td></tr>
     </tbody>
   </table>
   </div>
@@ -478,6 +480,13 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td>단(라이스)</td><td>33.249</td><td>35.652</td><td>텔 단. 단 지파가 옮겨 간 곳(삿 18장)</td></tr>
       <tr><td>므깃도</td><td>32.585</td><td>35.185</td><td>해변 길이 이스르엘 골짜기로 들어가는 길목</td></tr>
       <tr><td>가사 · 욥바</td><td>31.50 · 32.05</td><td>34.46 · 34.75</td><td>해변 길의 남쪽 지점들</td></tr>
+      <tr><td>베들레헴</td><td>31.705</td><td>35.200</td><td>룻기의 무대, 다윗의 고향</td></tr>
+      <tr><td>기브아</td><td>31.823</td><td>35.231</td><td>텔 엘풀. 사울의 집(삼상 11:4)</td></tr>
+      <tr><td>베섹</td><td>32.32</td><td>35.39</td><td>키르벳 이브지크(대략). 사울이 군대를 모은 곳(삼상 11:8)</td></tr>
+      <tr><td>길르앗 야베스</td><td>32.40</td><td>35.65</td><td>요단 동편(위치 논쟁 중, 대략). 암몬에 포위된 성읍(삼상 11장)</td></tr>
+      <tr><td>랍바</td><td>31.954</td><td>35.934</td><td>요르단 암만. 암몬의 도성</td></tr>
+      <tr><td>가드 · 아둘람</td><td>31.70 · 31.65</td><td>34.85 · 35.00</td><td>텔 에스사피 · 아둘람 굴(대략). 다윗의 도피(삼상 21~22장)</td></tr>
+      <tr><td>엔게디 · 시글락</td><td>31.46 · 31.39</td><td>35.39 · 34.68</td><td>사해 서안 · 블레셋 남쪽(시글락은 위치 논쟁 중). 삼상 24 · 27장</td></tr>
     </tbody>
   </table>
   </div>
@@ -664,6 +673,21 @@ mlx_whisper --model mlx-community/whisper-large-v3-turbo \
       <tr><td class="wrong">래위 / 레윈 / 레이첩 / 레윈 척</td><td class="right">레위인 / 레위인의 첩</td></tr>
       <tr><td class="wrong">애봇 / 애복 / 드라빙</td><td class="right">에봇 / 드라빔</td></tr>
       <tr><td class="wrong">기도원의 아들 / 아비멜레기 / 감남나무</td><td class="right">기드온의 아들 / 아비멜렉 / 감람나무</td></tr>
+      <tr><td class="wrong">루키 / 룩기 / 루티 / 루스 · 루시 · 루트</td><td class="right">룻기 / 룻</td></tr>
+      <tr><td class="wrong">다이스 / 다위땅 / 다이 이야기</td><td class="right">다윗 / 다윗 왕 / 다윗 이야기</td></tr>
+      <tr><td class="wrong">요수화 / 온리엘 · 온네일 / 갈레버</td><td class="right">여호수아 / 옷니엘 / 갈렙</td></tr>
+      <tr><td class="wrong">쇼팩핑 / 부모고 저지스</td><td class="right">쇼프팀 / Judges</td></tr>
+      <tr><td class="wrong">겨강가 / 종신소욕 불유구 · 종심소요불육 / 40의 부록 / 선자</td><td class="right">격양가 / 종심소욕불유구 / 40의 불혹 / 천자</td></tr>
+      <tr><td class="wrong">베덜레엠 / 기온 / 고아스 · 부하스 / 에브라스</td><td class="right">베들레헴 / 기룐 / 보아스 / 에브랏</td></tr>
+      <tr><td class="wrong">헬스론 / 암비나답 / 다마일 · 사말 / 오나 / 베네스</td><td class="right">헤스론 / 암미나답 / 다말 / 오난 / 베레스</td></tr>
+      <tr><td class="wrong">길러압 야베스 · 길라암 야겟 / 안문 · 암원</td><td class="right">길르앗 야베스 / 암몬</td></tr>
+      <tr><td class="wrong">사월 · 사올 · 사우람 / 기론보험 / 골리아트</td><td class="right">사무엘 또는 사울(문맥) / 기름 부음 / 골리앗</td></tr>
+      <tr><td class="wrong">해막 / 신로 / 나시린 / 엘가 제사장</td><td class="right">성막 / 실로 / 나실인 / 엘리 제사장</td></tr>
+      <tr><td class="wrong">레브론 / 바하나와 레가베어 / 이스보셋</td><td class="right">헤브론 / 바아나와 레갑 / 이스보셋</td></tr>
+      <tr><td class="wrong">바울의 시편 / 10편 · 110급 / 요하이율법</td><td class="right">다윗의 시편 / 시편 · 119편 / 여호와의 율법</td></tr>
+      <tr><td class="wrong">은약 / 성정 / 배리 통치자</td><td class="right">언약 / 성전 / 대리 통치자</td></tr>
+      <tr><td class="wrong">아둘랑굴 / 녹당 / 아이멜렉</td><td class="right">아둘람 굴 / 놉 땅 / 아히멜렉</td></tr>
+      <tr><td class="wrong">열한기상하 · 11기 상하 / 아하방 / 고레스 침념</td><td class="right">열왕기상하 / 아합 / 고레스 칙령</td></tr>
     </tbody>
   </table>
   </div>
@@ -675,7 +699,7 @@ mlx_whisper --model mlx-community/whisper-large-v3-turbo \
     <br>4일차 녹음 180·181에서는 "마", "70" 같은 한 글자가 30분 넘게 반복되었습니다. 4분 단위로 잘라 <code>--condition-on-previous-text False</code> 옵션을 주고 다시 전사하면 해결됩니다.
     <br>5일차 녹음 184·185는 처음부터 4분 단위로 잘라 같은 옵션으로 전사했고, 반복 구간이 생기지 않았습니다.
     <br>6일차 녹음 188·189도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다.
-    <br>7일차 녹음 192·193도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다.
+    <br>7일차 녹음 192·193도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다.<br>8일차 녹음 194·195도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다. 195의 처음 1분 30초는 강의 전 잡담이라 버렸습니다.
   </div>
 
   <h3>인용할 때</h3>
