@@ -418,6 +418,7 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td><code>day6.py</code></td><td>6일차 지도 3장(출애굽기 줄 세 개, 민수기 세 지점은 ZOOM 투영 · 두 지파 반은 CANAAN 투영)</td></tr>
       <tr><td><code>day7.py</code></td><td>7일차 지도 2장(여호수아의 정복은 CONQ 투영 · 열두 지파 땅 분배는 CANAAN 투영)</td></tr>
       <tr><td><code>day8.py</code></td><td>8일차 지도 4장(룻기 · 길르앗 야베스 전쟁 · 다윗의 도피는 이 파일 안의 RUTH · JABESH · DAVID 투영 · 두 덩어리 왕정은 CANAAN 투영에 tribes.py 경계를 두 색으로 묶어 칠함)</td></tr>
+      <tr><td><code>day9.py</code></td><td>9일차 지도 2장(나라가 둘로는 CANAAN 투영에 남유다 = 유다 · 베냐민으로 묶어 칠하고 금송아지 표시 · 엘리야의 길은 ELIJAH 투영)</td></tr>
       <tr><td><code>tribes.py</code></td><td>열두 지파 경계 다각형(위경도), 지파 색(<code>--tribe-1</code>~<code>12</code>), 땅 넓이 계산, 지파 지도 한 장(<code>tribe_map</code>). <code>python3 tools/maps/tribes.py</code>로 넓이 표를 출력합니다</td></tr>
       <tr><td><code>guide.py</code></td><td>이 절의 표준 베이스맵</td></tr>
       <tr><td><code>preview.py</code></td><td>지도를 한 장씩 라이트·다크로 캡처해 겹침을 확인합니다(헤드리스 Chrome).</td></tr>
@@ -436,6 +437,7 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td><b>CANAAN</b></td><td>경도 33.85~39.15°, 위도 30.65~33.45°</td><td>가나안 땅 전체. 열두 지파 지도. 오른쪽 사막 자리에 표를 넣습니다(<code>tribes.py</code>)</td></tr>
       <tr><td><b>CONQ</b></td><td>경도 34.0~37.55°, 위도 31.28~33.15°</td><td>요단강~갈릴리 확대. 여호수아의 정복 전쟁(<code>day7.py</code>)</td></tr>
       <tr><td><b>RUTH · JABESH · DAVID</b></td><td>경도 34.45~36.35° · 34.6~36.6° · 34.35~36.05°</td><td>룻기(베들레헴~모압) · 길르앗 야베스 전쟁 · 다윗의 도피(유다 남쪽). <code>day8.py</code> 안에 정의</td></tr>
+      <tr><td><b>ELIJAH</b></td><td>경도 30.0~40.6°, 위도 28.0~33.85°</td><td>시돈~호렙산. 엘리야의 길(<code>day9.py</code> 안에 정의)</td></tr>
     </tbody>
   </table>
   </div>
@@ -487,6 +489,9 @@ footer{margin-top:72px; padding-top:24px; border-top:1px solid var(--line); colo
       <tr><td>랍바</td><td>31.954</td><td>35.934</td><td>요르단 암만. 암몬의 도성</td></tr>
       <tr><td>가드 · 아둘람</td><td>31.70 · 31.65</td><td>34.85 · 35.00</td><td>텔 에스사피 · 아둘람 굴(대략). 다윗의 도피(삼상 21~22장)</td></tr>
       <tr><td>엔게디 · 시글락</td><td>31.46 · 31.39</td><td>35.39 · 34.68</td><td>사해 서안 · 블레셋 남쪽(시글락은 위치 논쟁 중). 삼상 24 · 27장</td></tr>
+      <tr><td>시돈 · 사르밧</td><td>33.56 · 33.37</td><td>35.37 · 35.27</td><td>이세벨의 고향 · 엘리야가 과부 집에 머문 곳(왕상 17장)</td></tr>
+      <tr><td>갈멜산 · 이스르엘</td><td>32.67 · 32.557</td><td>35.09 · 35.33</td><td>엘무흐라까(전통적 위치) · 아합의 별궁. 왕상 18장</td></tr>
+      <tr><td>디셉</td><td>32.37</td><td>35.69</td><td>길르앗(위치 논쟁 중, 대략). 엘리야의 고향</td></tr>
     </tbody>
   </table>
   </div>
@@ -688,6 +693,15 @@ mlx_whisper --model mlx-community/whisper-large-v3-turbo \
       <tr><td class="wrong">은약 / 성정 / 배리 통치자</td><td class="right">언약 / 성전 / 대리 통치자</td></tr>
       <tr><td class="wrong">아둘랑굴 / 녹당 / 아이멜렉</td><td class="right">아둘람 굴 / 놉 땅 / 아히멜렉</td></tr>
       <tr><td class="wrong">열한기상하 · 11기 상하 / 아하방 / 고레스 침념</td><td class="right">열왕기상하 / 아합 / 고레스 칙령</td></tr>
+      <tr><td class="wrong">사과 / 사과의 관점 / 종속목농 · 종소목록</td><td class="right">사가 / 사가의 관점(사관) / 종속 목록</td></tr>
+      <tr><td class="wrong">여로고함 · 요로호함 · 여러 보암 / 르로보함 · 로고암 / 르바스</td><td class="right">여로보암 / 르호보암 / 느밧</td></tr>
+      <tr><td class="wrong">잠원 / 가가서 / 솔로혼 / 아비싹</td><td class="right">잠언 / 아가서 / 솔로몬 / 아비삭</td></tr>
+      <tr><td class="wrong">아흡 · 아압 / 오무리 / 심으리 / 다이사 / 아달라 · 아닐야</td><td class="right">아합 / 오므리 / 시므리 / 바아사 / 아달랴</td></tr>
+      <tr><td class="wrong">바할 / 앙세라 / 페리키아 / 수로보니아</td><td class="right">바알 / 아세라 / 페니키아(베니게) / 수로보니게</td></tr>
+      <tr><td class="wrong">길러아세우가 하는 디셉사람 / 사르박 가부 / 갈매산 · 갈멸장 / 로젠라무</td><td class="right">길르앗에 우거하는 디셉 사람 / 사르밧 과부 / 갈멜산 / 로뎀 나무</td></tr>
+      <tr><td class="wrong">하사일 / 베타나시 · 베나다스 / 예호 / 요시아(요아스를 숨김)</td><td class="right">하사엘 / 벤하닷 / 예후 / 요아스</td></tr>
+      <tr><td class="wrong">오바나 · 오바다 / 아무스 / 니노에 · 니너에 / 에스케일 / 시더기야</td><td class="right">오바댜 / 아모스 / 니느웨 / 에스겔 / 시드기야</td></tr>
+      <tr><td class="wrong">아수르 · 아스루 / 몰록 / 금오스 / 아스타로</td><td class="right">앗수르 / 몰렉 / 그모스 / 아스다롯</td></tr>
     </tbody>
   </table>
   </div>
@@ -699,7 +713,7 @@ mlx_whisper --model mlx-community/whisper-large-v3-turbo \
     <br>4일차 녹음 180·181에서는 "마", "70" 같은 한 글자가 30분 넘게 반복되었습니다. 4분 단위로 잘라 <code>--condition-on-previous-text False</code> 옵션을 주고 다시 전사하면 해결됩니다.
     <br>5일차 녹음 184·185는 처음부터 4분 단위로 잘라 같은 옵션으로 전사했고, 반복 구간이 생기지 않았습니다.
     <br>6일차 녹음 188·189도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다.
-    <br>7일차 녹음 192·193도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다.<br>8일차 녹음 194·195도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다. 195의 처음 1분 30초는 강의 전 잡담이라 버렸습니다.
+    <br>7일차 녹음 192·193도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다.<br>8일차 녹음 194·195도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다. 195의 처음 1분 30초는 강의 전 잡담이라 버렸습니다.<br>9일차 녹음 196·197도 같은 방식으로 전사했고, 반복 구간이 생기지 않았습니다.
   </div>
 
   <h3>인용할 때</h3>
